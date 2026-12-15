@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SaveTrace</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/RecoverDesk.ico</ApplicationIcon>
+    <Description>SaveTrace — The File Time Machine</Description>
+    <AssemblyTitle>SaveTrace — The File Time Machine</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RecoverDesk.Core/RecoverDesk.Core.csproj" />
+    <InternalsVisibleTo Include="RecoverDesk.UiChecks" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Resource Include="Assets/RecoverDesk.ico;Assets/Header.png;Assets/Emblem.png;Assets/Splash.png" />
+  </ItemGroup>
+  <Target Name="SaveTraceBundleInventory" DependsOnTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle"
+          Condition="'$(InventoryPath)' != ''">
+    <WriteLinesToFile File="$(InventoryPath)" Lines="@(FilesToBundle->'%(FullPath)|%(RelativePath)|%(NuGetPackageId)|%(NuGetPackageVersion)')" Overwrite="true" Encoding="UTF-8"/>
+  </Target>
+</Project>

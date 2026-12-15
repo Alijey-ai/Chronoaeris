@@ -1,0 +1,50 @@
+<Window x:Class="RecoverDesk.App.CompareWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SaveTrace  ·  Smart Compare" Width="960" Height="596" MinWidth="680" MinHeight="430"
+ WindowStartupLocation="CenterOwner" Foreground="{DynamicResource Ink}" Background="{DynamicResource Canvas}" ShowInTaskbar="False" Icon="Assets/RecoverDesk.ico">
+ <Grid Background="{DynamicResource Canvas}"><DockPanel Margin="22">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+        <CheckBox x:Name="OnlyChanges" DockPanel.Dock="Right" Click="Refresh" VerticalAlignment="Center"/>
+        <Border DockPanel.Dock="Left" Width="44" Height="44" Background="{DynamicResource Pale}" CornerRadius="13" Margin="0,0,14,0">
+            <Path Style="{StaticResource Icon}" Stroke="{DynamicResource Accent}" Width="23" Height="23" Data="{StaticResource IconCompare}"/>
+        </Border>
+        <StackPanel>
+            <TextBlock FontWeight="SemiBold" FontSize="24" Text="Smart Compare"/>
+            <TextBlock x:Name="Summary" Foreground="{DynamicResource Muted}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+    </DockPanel>
+    <TextBlock DockPanel.Dock="Bottom" x:Name="Limits" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,14,0,0"/>
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="14" Padding="1,6">
+      <DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="12,9,12,15">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Path Style="{StaticResource Icon}" HorizontalAlignment="Left" Data="{StaticResource IconTrace}" Stroke="{DynamicResource Muted}"/>
+            <Border Grid.Column="1" Height="3" Margin="0,0,12,-12" VerticalAlignment="Bottom" Background="{DynamicResource Orbit}" CornerRadius="1.5"/>
+            <Border Grid.Column="2" Height="3" Margin="0,0,0,-12" VerticalAlignment="Bottom" Background="#48C9B0" CornerRadius="1.5"/>
+            <TextBlock x:Name="First" Grid.Column="1" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="Second" Grid.Column="2" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Accent}"/>
+        </Grid>
+        <ListBox x:Name="Differences" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                    <Border BorderBrush="{DynamicResource Rule}" BorderThickness="0,1,0,0"><ContentPresenter/></Border>
+                </ControlTemplate></Setter.Value></Setter>
+            </Style></ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate><DataTemplate>
+                <Grid MinHeight="49">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="12" VerticalAlignment="Center"/>
+                    <Border x:Name="LeftCell" Grid.Column="1" BorderBrush="{DynamicResource Line}" BorderThickness="1,0"><TextBlock Text="{Binding Left}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12" LineHeight="20"/></Border>
+                    <Border x:Name="RightCell" Grid.Column="2"><TextBlock Text="{Binding Right}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12" LineHeight="20"/></Border>
+                </Grid>
+                <DataTemplate.Triggers><DataTrigger Binding="{Binding Changed}" Value="True">
+                    <Setter TargetName="LeftCell" Property="Background" Value="{DynamicResource RedWash}"/>
+                    <Setter TargetName="RightCell" Property="Background" Value="{DynamicResource GreenWash}"/>
+                </DataTrigger></DataTemplate.Triggers>
+            </DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+ </DockPanel></Grid>
+</Window>

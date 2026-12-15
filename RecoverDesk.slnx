@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RecoverDesk.App/RecoverDesk.App.csproj" />
+    <Project Path="src/RecoverDesk.Core/RecoverDesk.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RecoverDesk.Tests/RecoverDesk.Tests.csproj" />
+    <Project Path="tests/RecoverDesk.UiChecks/RecoverDesk.UiChecks.csproj" />
+  </Folder>
+</Solution>

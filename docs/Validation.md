@@ -1,0 +1,42 @@
+# Local qualification · 3.0.0-rc.5
+
+Local Windows x64, SDK 10.0.405, PowerShell 7, runtime packs 10.0.16. The badges reflect this computer on 2026-12-15. Hosted Actions have not run. The Release build passed 36/36 core tests and 8/8 integration copy checks on generated inputs. The WPF checks include English and French, both themes, reduced motion, resizing, preview, sorting, recovery and restored settings. Word, Excel and AutoCAD reopened the seven corresponding copies. The PDF received byte verification only.
+
+The [independent synthetic qualification](Qualification-DNA.md) is the release gate. The new holdout reached 100% precision and recall on 2,520 synthetic pairs. External validation remains pending. The table below documents the earlier generator for regression comparison. See [security](Security-review.md), [licensing](License-review.md) and [dependencies](Dependency-audit.md).
+
+Run from a safe workstation only. Use the WPF checks for the [synthetic demo](File-Intelligence.md). See [benchmark procedures](Compilation.md) for the first interactive response and package comparison.
+
+```powershell
+dotnet build RecoverDesk.slnx -c Release
+./scripts/Measure-IndependentDna.ps1 -Output artifacts/independent -Enforce
+./scripts/Measure-IndependentDna.ps1 -Output artifacts/holdout -Audit -Enforce
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --scan-endurance
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna development
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna validation
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --million
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --filesystem
+dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/demo
+./scripts/Apply-LocalUpdate.ps1 -SelfTest
+./scripts/Publish.ps1
+./scripts/Measure-Portable.ps1 -Isolated -Executable release/SaveTrace.exe -Output artifacts/startup.json
+```
+
+| Set | TP | FP | TN | FN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Development |256|0|256|0|100%|100%|100%|
+| Held out |1024|0|1024|0|100%|100%|100%|
+
+[Per-format development results](development.csv) · [Per-format validation results](validation.csv). Each split uses unique seeds and alternate layouts from the same generator. Cases include renamed versions, exact copies, shared templates and partial overlaps. These earlier splits are now regression sets. Minimal format samples do not represent independent customer data or native DWG. Zero observed false positives does not imply zero risk.
+
+Benchmark synthetic metadata and generated files separately. The million-row command includes first, cached and unseen negative terms. The desktop probe requires the installed shortcut. Run it only after deployment on a healthy workstation.
+
+```powershell
+./scripts/Measure-Interactive.ps1 -DesktopShortcut -Output artifacts/shortcut.json
+$env:SAVETRACE_EXTENDED_TEST='long'
+dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/stress --stress
+```
+
+The long mode runs 1,800 cycles with ten superseded searches per final query. The scan endurance test verified 424,448 hashes over 90 seconds under concurrent load. Multi-day behaviour remains open.
+
+Minimal NTFS, FAT32 and exFAT image fixtures recovered matching reference bytes through the transfer primitive. The public export operation refused same-disk output. No physical-device qualification or clean runtime-free Windows acceptance. See [limits](Support.md).

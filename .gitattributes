@@ -1,0 +1,11 @@
+# Maintain file hashes for the audited inputs and byte-exact upstream notices.
+licenses/* -text whitespace=-trailing-space,cr-at-eol
+THIRD-PARTY-NOTICES.txt -text whitespace=-trailing-space,cr-at-eol
+docs/rc5/* -text
+src/RecoverDesk.Core/FileDna.cs -text
+src/RecoverDesk.Core/Landmarks.cs -text
+tests/RecoverDesk.Tests/AuditBatch.cs -text
+tests/RecoverDesk.Tests/IndependentDna.cs -text
+scripts/Measure-IndependentDna.ps1 -text
+*.png binary
+*.ico binary

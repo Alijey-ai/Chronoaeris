@@ -1,0 +1,10 @@
+split,format,TP,FP,TN,FN,precision,recall,F1
+development,txt,32,0,32,0,1.00000,1.00000,1.00000
+development,cs,32,0,32,0,1.00000,1.00000,1.00000
+development,docx,32,0,32,0,1.00000,1.00000,1.00000
+development,xlsx,32,0,32,0,1.00000,1.00000,1.00000
+development,pdf,32,0,32,0,1.00000,1.00000,1.00000
+development,dxf,32,0,32,0,1.00000,1.00000,1.00000
+development,bmp,32,0,32,0,1.00000,1.00000,1.00000
+development,bin,32,0,32,0,1.00000,1.00000,1.00000
+development,GLOBAL,256,0,256,0,1.00000,1.00000,1.00000

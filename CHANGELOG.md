@@ -1,0 +1,70 @@
+# SaveTrace
+
+## 3.0.0-rc.5 · Repository preparation
+
+- Hardened exclusions for recovery data, dumps, private settings and archives.
+- Scoped MIT to original project code and documentation and consolidated the upstream notices.
+- Normalized whitespace in four source files.
+
+## 3.0.0-rc.5 · 2026-12-15 · Internal qualification
+
+- Distinguished distributed records and binary windows from shared headers. Kept exact matching on full SHA-256 and length.
+- Added independent synthetic lineage checks, a regression for shifted bytes, and an extended UI stress option.
+- Classified the application-specific and composite SBOM inputs and checked the WPF redistribution mapping.
+- Retained pre-release status pending hardware, clean Windows, distribution and account checks.
+
+## 3.0.0-rc.4 · 2026-12-15 · Internal qualification
+
+- Packaged the approved emblem as a transparent multi-resolution icon.
+- Reduced short document buffer allocations, blocked recovery into the application profile and handled transient index replacement failures.
+- Restricted public builds to inspection of forensic ranges. Added abrupt-shutdown, extended scan, shortcut and independent File DNA tests.
+- Retained candidate status after a recall of 82.00% against a 95% minimum.
+
+## 3.0.0-rc.3 · 2026-12-15 · Local candidate
+
+- Applied the supplied SaveTrace artwork to the Windows icon, startup screen, sidebar, themes and documentation.
+- Deferred Recovery, reused navigation controls and moved routine layout writes off the UI thread.
+- Reused verified indexes, added progressive search, a bounded page cache and a configurable scanner worker limit.
+- Added startup, stress and native icon checks. Public distribution remains on hold.
+
+## 3.0.0-rc.2 · 2026-12-15
+
+- English is the default for new profiles. Existing language and theme choices are retained.
+- Localized recovery filters, status labels, progress and dialogs. Added WPF checks for English and French, light and dark modes, label rendering and persistence.
+
+## 3.0.0-rc.1 · 2026-12-15
+
+- New orbital identity, timeline navigation, graph connectors, comparison and preview refinements.
+- Improved File DNA and added repeatable held-out evaluation. Added partition image readers, bilingual date filters and a dedicated Smart Shield view.
+- Strengthened index, archive and vault checks. Added interrupted-update regression tests and a bundle inventory. Local evaluation only.
+
+## 2.1.0-rc.1 · 2026-12-15 · Local validation only
+
+- Added on-demand File DNA, source-labelled Time Machine events, relationship review and ranked recovery candidates.
+- Added project grouping, a navigable graph, verified multi-file export and an itemized local report.
+- Added passive comparisons, per-file Smart Shield monitoring, optional project coverage and a read-only vault audit.
+- Added editable local French and English search expressions. Retained filename search, the existing vault format and desktop installation.
+- Image and resident MFT exports now require distinct, identifiable physical disks. Public release remains on hold.
+
+## 2.0.0-rc.2 · 2026-12-15 · Internal UI review
+
+- Manual 220/56 navigation with a 175 ms transition, Windows motion preference and reduced-motion support.
+- Responsive light and dark workspaces, filter controls, file actions, sorting and adjustable preview with selectable metadata.
+- Independent per-user layout file and WPF checks for resizing, interaction and recovery at 1100 × 720.
+- Public release remains on hold.
+
+## 2.0.0-rc.1 · 2026-12-15 · Internal review
+
+- Added a persistent metadata index, live file updates, query filters, opt-in text search, file inspection and duplicate comparison.
+- Added a timeline, Recycle Bin pair inspection, NTFS export analysis and PDF/JPEG carving from local working images.
+- Added a bilingual search interface, light and dark palettes, keyboard activation and a read-only investigation flag.
+- Migrated the desktop launcher and retained the original profile, vault format and recovery workflows.
+- Public distribution remains on hold. See the CTO review for measurement conditions and validation gaps.
+
+## RecoverDesk 1.0.0
+
+Local discovery, inspection and verified copying of AutoCAD, Excel, Word and PDF candidates. Optional backup vault and automatic protection.
+
+## 2026-12-15 · rc.5 documentation supplement
+
+Added bilingual release guidance, the component inventory, the pinned WPF and Windows Forms notices and reproduction digests. No change to the application binary.

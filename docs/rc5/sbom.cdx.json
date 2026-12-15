@@ -1,0 +1,5089 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "SaveTrace.exe",
+      "licenses": [
+        {
+          "license": {
+            "name": "SaveTrace internal evaluation and bundled third-party terms"
+          }
+        }
+      ],
+      "type": "application",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c68502cb5676b7bdcfbacb88575813d76f5c784cc92b281bcba6243a10035167"
+        }
+      ],
+      "name": "SaveTrace",
+      "version": "3.0.0-rc.5"
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "bundle/singlefilehost.exe",
+      "name": "singlefilehost.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e585b41cf7639d3c6373432c59b952428ce20f13fd017653877835778745436"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "description": "Application host patched with the product resources and integrated .NET runtime",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft .NET Library License",
+            "url": "https://dotnet.microsoft.com/en-us/dotnet_library_license.htm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.Encoding.Extensions.dll",
+      "name": "System.Text.Encoding.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7375caa5c23c4731f5d93a1821c1f0964172ac03e62817af2bfa5e8d7b1f84b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.Encoding.dll",
+      "name": "System.Text.Encoding.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3c7026385cf9216911ee10155d4250c3dca0171d8e1491013a47489a928f0f4"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.Encodings.Web.dll",
+      "name": "System.Text.Encodings.Web.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6dd4e9dfeeb69e5378516abca3b4642fd98690d19c00dc527194fce5e110570b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.Json.dll",
+      "name": "System.Text.Json.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3c59f0dddf6f83b5509024c83a1c0b1be87897c81056c8fee638eee1f6aa974"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.RegularExpressions.dll",
+      "name": "System.Text.RegularExpressions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c49c6ffe1dc7ba1497667c43c833242a0cedff1ae1427127e86758683cf40b46"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.AccessControl.dll",
+      "name": "System.Threading.AccessControl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b67431b3723cd87c6d6bd9c6fc54e90ab6ff9bb0a0a9f27ff84e1b6c18943eea"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Channels.dll",
+      "name": "System.Threading.Channels.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dfd89defc76e4483c56fd834a0e14a015b60aa16da9d698125d015265bb39ce0"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Overlapped.dll",
+      "name": "System.Threading.Overlapped.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b31b44ade89814d1be9ac8160456d7dca6cfd086c4300032b3b48785a5cc064"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Tasks.Dataflow.dll",
+      "name": "System.Threading.Tasks.Dataflow.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06bb50907e913882d4a1217c197174efb95874c9e08704814fc5d03069fe152a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Tasks.Extensions.dll",
+      "name": "System.Threading.Tasks.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0f735cdcba487b66dbd1bf99542b32c353d7477d66acf4b8d58364e486b3ed7"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Tasks.Parallel.dll",
+      "name": "System.Threading.Tasks.Parallel.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcdc332516e08b7309f8617b0a9ef2274c5eaf62460cc730c221f371cd2a3245"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Tasks.dll",
+      "name": "System.Threading.Tasks.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ab1ede08e270522facb0aef8b8210ea92cbf519f9bd95943ce2a02a5705ac88"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Thread.dll",
+      "name": "System.Threading.Thread.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7ddd093eeff1811e0be34045704289c52539449e1620283b2e234a3e8919f367"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.ThreadPool.dll",
+      "name": "System.Threading.ThreadPool.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae70db94a90476b2b188ecf4a3c287f76d9c911f956b04446b65b12017881bee"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.Timer.dll",
+      "name": "System.Threading.Timer.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27ef0b88703fc844148add74c0f982e3d4df0f121202dae9a2ae48e1153a9386"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Threading.dll",
+      "name": "System.Threading.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb460c3b9087202e8fa89b6fc20dcbf7d3b28846bddd541b4ea225050a82e89d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Transactions.Local.dll",
+      "name": "System.Transactions.Local.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5886396c531fbe48efe7b5afb8f3453ae3bb221a68ba8c1c05bba3ea42c65ada"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Transactions.dll",
+      "name": "System.Transactions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dc396835f05a257dbdf82d68a6608e5197f0aeee86eeed85b4d5cc82899bec1"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ValueTuple.dll",
+      "name": "System.ValueTuple.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93b307f8ddf8ed5dd3401813c4a6e41d74d2f65205b6e8e9ba3872db6fc870b1"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Web.HttpUtility.dll",
+      "name": "System.Web.HttpUtility.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b96c6e4e170c17a19f83fc2c9161f50fbf8d7344536b7b7ed64f6bcd3950066f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Web.dll",
+      "name": "System.Web.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "872cdd32d93d16ad7522ad9dba3784e8476ae441b2de63a981b2fe01710fbfcc"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.dll",
+      "name": "System.Windows.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5032076c92bf795f5a1931e9585f424b008972245240ec9e3b6fbe6b7a847f08"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.Linq.dll",
+      "name": "System.Xml.Linq.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfa50c36fa55e20093c3a6b189dca907ce6557f07d9c3dd6297f966ae846a935"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.ReaderWriter.dll",
+      "name": "System.Xml.ReaderWriter.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee97b68ecfa020908cb1be02831609ebfae7059c21017e2f702cce670c647638"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.Serialization.dll",
+      "name": "System.Xml.Serialization.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd52b693b1b17dec87bc9d4760524c8120e7907aaca481ddbdadedbc609c1e0e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.XDocument.dll",
+      "name": "System.Xml.XDocument.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84168de039f281f068d9cf5a50f13fbb07e422de664c5c923e91069592f2d626"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.XPath.XDocument.dll",
+      "name": "System.Xml.XPath.XDocument.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "05f5c62482609fa2668229ce5b5983841b0f084403dc0cc7599d44de8e89aecf"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Text.Encoding.CodePages.dll",
+      "name": "System.Text.Encoding.CodePages.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ea74fd6eef8fecc1c14befc99e9229d8fdf511f27df50e8eafdc5b1d762248dc"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ServiceProcess.dll",
+      "name": "System.ServiceProcess.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f687ecf1925213db396f7c6e96a23ff3ad40f2c7ee210f681fdc246d88167d1"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ServiceModel.Web.dll",
+      "name": "System.ServiceModel.Web.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3dcfdb84248d4e80754f4c3ab2ed1ea2c6030801fe37fc133cc432c68280bc6"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.dll",
+      "name": "System.Security.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4618f5e5ef6de49a86bd816b28cf54586d2ac8f619a46ae05aa9cb286ca7a157"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.CompilerServices.VisualC.dll",
+      "name": "System.Runtime.CompilerServices.VisualC.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "580788f5862636210d0b446fadab0df4b5326440d59abdaf8c79d96c2b658149"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Extensions.dll",
+      "name": "System.Runtime.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ab573e404b6f2dd11dc4f4ae6e249611a32cf71830af5c70fdbe972e752e598"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Handles.dll",
+      "name": "System.Runtime.Handles.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a1d71ab18160202b0f99a696e92c36ba66e3b7f447d481014c417ddc3c12b5d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.InteropServices.JavaScript.dll",
+      "name": "System.Runtime.InteropServices.JavaScript.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa3f9661862965e927bb0828ad6b79ad6155c52cb02453083092f57c1b444b3e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.InteropServices.RuntimeInformation.dll",
+      "name": "System.Runtime.InteropServices.RuntimeInformation.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d8721ca114d413d6642ecf869a33c4f858df634b3236b08eee67001cba63f72"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.InteropServices.dll",
+      "name": "System.Runtime.InteropServices.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d3afe98f0f2f174654274bc72d323879362827728c259c9b470f6312a05a5e84"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Intrinsics.dll",
+      "name": "System.Runtime.Intrinsics.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "569910b5ef642a0cc1e7eadb6fa33fb25d8d289884b0bd99abb432809abda0d2"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Loader.dll",
+      "name": "System.Runtime.Loader.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5822759ea7f6399001a785103ab6b48dd30b8ab8d69cc6445c580df95d55a11"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Numerics.dll",
+      "name": "System.Runtime.Numerics.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39a33c828e2e56d32e307a3602b5a206bc25fd2518b2e1eeaa0b40fc086c1b0c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Serialization.Formatters.dll",
+      "name": "System.Runtime.Serialization.Formatters.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9eaa4dd918e29230610e76a04b26f390641115125c2bdaeaa9ddc9e3b1f51c4d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Serialization.Json.dll",
+      "name": "System.Runtime.Serialization.Json.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6eba4c3834ffa9196358a2f7c58db81d2dd0e3249366fae3566ef4fe4be41260"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Serialization.Primitives.dll",
+      "name": "System.Runtime.Serialization.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f808c17cc047dc6bef2e68edf99bbf13395c14956ec47953acfaa19368581e17"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Serialization.Xml.dll",
+      "name": "System.Runtime.Serialization.Xml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24618865bca5d3d86fab422e7de0d2307272832bd1f4ae26e34811a3cc66b64d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.XPath.dll",
+      "name": "System.Xml.XPath.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67dac0221a6e1cb1f8295668c2487bef4189f4ce66bcc40d9ce6219aafc35f52"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.Serialization.dll",
+      "name": "System.Runtime.Serialization.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9da9e331df21b26b04228ea71c24feabcbfe5ae572c201c0af33d22bfc0f3b6d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.AccessControl.dll",
+      "name": "System.Security.AccessControl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47dca2ea360bfc6686b66745d4de221f20dffc0f60880f171d5baeadea76880c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Claims.dll",
+      "name": "System.Security.Claims.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d356e6bd354bfd766116b9c9dfb521b82f2a92582881ac2e2293c5c1e4f623e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Algorithms.dll",
+      "name": "System.Security.Cryptography.Algorithms.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "636271d6827e75157eb69ae0e0ba48245826e421f13656b6433c78b1425b3fb5"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Cng.dll",
+      "name": "System.Security.Cryptography.Cng.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed9355604e0a2e3347e5a8858810e1892435308d673a137bd0bbfefca1b40f85"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Csp.dll",
+      "name": "System.Security.Cryptography.Csp.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f78a662d3b2f17c6c28dd308bc010d297692ad9f0268dc418f49b7aac885d19f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Encoding.dll",
+      "name": "System.Security.Cryptography.Encoding.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6380b0256effb3dd22245069a690313b7ec6e6c49565b1dee9b7010ed8cd818"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.OpenSsl.dll",
+      "name": "System.Security.Cryptography.OpenSsl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b42210bdb327b09993ea92b8c76eab474098af76e9c908602532670c58d10c6e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Primitives.dll",
+      "name": "System.Security.Cryptography.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00a6680bf625636bd6458c383e6c84ed0401cc7839cd4e37537c387b251b5843"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.X509Certificates.dll",
+      "name": "System.Security.Cryptography.X509Certificates.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dbba167acc53070360d3ead80edecf8e02ac37f0a924d84e2a76a4696cdfa65"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.dll",
+      "name": "System.Security.Cryptography.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1625ced6d02af3d4affe248b138f16aa0e2380b2857d6bb6658ee4e009fb7c60"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Principal.Windows.dll",
+      "name": "System.Security.Principal.Windows.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95d07d57be624d3770ab16b08887352635957aa2e4d5ad6ac3446d838b47f2a3"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Principal.dll",
+      "name": "System.Security.Principal.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "73baf9b92c6ef52cac578c4bf6226e56bb18fdbbde52a3da5258d0dac332a6dd"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.SecureString.dll",
+      "name": "System.Security.SecureString.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b37186cbcda694eebd67859bb832f489ef4c837a8a95c912c49d805eef950513"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.dll",
+      "name": "System.Runtime.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5bddad245fc38ff9d9095451d2e69621d3ab5b3f98d2b340d36d9173dfbb196"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.XmlDocument.dll",
+      "name": "System.Xml.XmlDocument.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a0ea25d1fae394f841bc8d769084d7db552c988ebc39814eda09958695df700"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.XmlSerializer.dll",
+      "name": "System.Xml.XmlSerializer.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aeb06ec4f1df5b2ca25b3874e0e57251b36c6076679c364a67faf2dde2d0c98b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xml.dll",
+      "name": "System.Xml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "031566e2e2a234bab2778cf8d3601f7986196e016b5157d4e3d1fe0c2d938d1c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Drawing.Common.dll",
+      "name": "System.Drawing.Common.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e4aa2e975e03b171eb585209e094f3b31145bc8edc3d090d7c739192e954f1ac"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Drawing.Design.dll",
+      "name": "System.Drawing.Design.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce45e5b41e5a18b574f5a2ac8e2482c9f5d2927e3729920f89e1a2e4af14cc18"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Drawing.dll",
+      "name": "System.Drawing.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a076313bc335bf266bfa9a03fccc18b4b5f692029eabf6710aaf09689008ef3"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Formats.Nrbf.dll",
+      "name": "System.Formats.Nrbf.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18538535b192b0f82439102444cc2de91a2c8e1e165faf14eebe28d9b77c64f2"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Packaging.dll",
+      "name": "System.IO.Packaging.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14416076a33f120029894ad589771704b3784ba484f2a9f736eb1a8f59378f62"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Printing.dll",
+      "name": "System.Printing.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b45cfa4e87a33af58b38777865e4a6d90e1258ebe841fb5d41d3205fffa66a9"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.Windows.Core.dll",
+      "name": "System.Private.Windows.Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fd2f9fe18d526d6ef1762a0c4ca56d018af4c50d602d9de15cf1c3436c63cbd"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.Windows.GdiPlus.dll",
+      "name": "System.Private.Windows.GdiPlus.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1af3ebe07717c70791d4ab70db32d0fdc35f383cfe001683eae65ebbac0530b"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Resources.Extensions.dll",
+      "name": "System.Resources.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb9890f7a410b9a9142a9cd08a81f8a8b853068232c6c89ccd1588b9572039fe"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Pkcs.dll",
+      "name": "System.Security.Cryptography.Pkcs.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f46bec64cc8e0fe88ff0b6fb870a891a6309d61890f5a13b658bd610b7d628b"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.ProtectedData.dll",
+      "name": "System.Security.Cryptography.ProtectedData.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e52751400612f78238721e1e01703c627c0313b7c14c50cf2bfefc3887e51bd"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Cryptography.Xml.dll",
+      "name": "System.Security.Cryptography.Xml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cec81abd47bba6d1ee1b025db33f8330659006e41e2e202c3f7dd39140d68608"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Security.Permissions.dll",
+      "name": "System.Security.Permissions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cad13052a63623bec14b417fcd2d55b2c3b054914dce7e6c9d9cabbfa66fb780"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.DirectoryServices.dll",
+      "name": "System.DirectoryServices.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa46f38870fb3bdf52c794392a4047af3c961149c16a3e2ca74a05f1897c64e1"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Controls.Ribbon.dll",
+      "name": "System.Windows.Controls.Ribbon.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e7f2fc24db190c8e45c6a106121ff0906dc5684fa3fb235fa026e98aa9fdef7c"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Forms.Design.Editors.dll",
+      "name": "System.Windows.Forms.Design.Editors.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34668b0d5a864bf019c52f37fe7a0eacd5c2b121716c046ec59f73b08e2c8c8f"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Forms.Design.dll",
+      "name": "System.Windows.Forms.Design.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ea1be92ca07f9ccb6516069653f1341b1129720ca055c30c65056f5b3f4bcff"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Forms.Primitives.dll",
+      "name": "System.Windows.Forms.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd7bb5a484a0f2b79ba016d3da7864cdee56b76d0a1bc8c1ebfeaef79a6b3f4e"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Forms.dll",
+      "name": "System.Windows.Forms.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a3efcd45ec40fdd502b4c377e00e6bcf67416a62b9933aedb4ff092752653ed"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Input.Manipulations.dll",
+      "name": "System.Windows.Input.Manipulations.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e97733bfac9854e0328f1f8ff49b74b1f63f8f69cac62aacf1a049ae63c11d56"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Presentation.dll",
+      "name": "System.Windows.Presentation.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "19c923a5354ef4c01a4d680e08e7c988c93357688fec9e39eb2311669a5d2b3d"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Primitives.dll",
+      "name": "System.Windows.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbb61f59aa55c0ff34db2eaa3e3ed0fbf8b97cf07f82ac33fb633a21a1d7aa10"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Xaml.dll",
+      "name": "System.Xaml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "19090cf6a05fa9da829e6f00c7d163cb809b813504a262d96d962bac339b283e"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/UIAutomationClient.dll",
+      "name": "UIAutomationClient.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbae4e29ba49694054d5aa9f1570387f6f4fc6797e149e0a74e0f97ddc385927"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/UIAutomationClientSideProviders.dll",
+      "name": "UIAutomationClientSideProviders.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "350a03ebbe3f067da9e44e70b77234cd04dff383a395d0bb98aa7a97f9d9dbcf"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/UIAutomationProvider.dll",
+      "name": "UIAutomationProvider.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5a1d8a9bef1d647676f5a9cd040aebd46432cb4a443e0f4d1af988e7e1e21af"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/UIAutomationTypes.dll",
+      "name": "UIAutomationTypes.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "add4c1efe116ad5cecb57ddd18bf170a682517390ed50b8e80d58582e2a3d564"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/WindowsBase.dll",
+      "name": "WindowsBase.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0673e0942412798ee35204645c8ae3bc8da43e8992edeaf750f36c568856588d"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Windows.Extensions.dll",
+      "name": "System.Windows.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75c668ddc5f46ef2e67cc814bd6e5811088e7ca6135a7cfecf04177f39395a85"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Runtime.CompilerServices.Unsafe.dll",
+      "name": "System.Runtime.CompilerServices.Unsafe.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5c505d231c110d6c318d70e5003c05d0d25904965c01f9d86c41b5a2503b31e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.PerformanceCounter.dll",
+      "name": "System.Diagnostics.PerformanceCounter.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8674ad623f98973d62139d390808bf96cae2bb80242c0d005e74800155b8023"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.EventLog.Messages.dll",
+      "name": "System.Diagnostics.EventLog.Messages.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "654add0ee2547844895f383c3375ea599a85c71d8d94b328fbae0bf250a59f8b"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.dll",
+      "name": "System.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c34166c77c7c1e005787d74bb9663cd91e09dfcd0d24907373417958c5b51a4"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/mscorlib.dll",
+      "name": "mscorlib.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5f272efc9f96e37d18ef0972a31f2bb381be1f07b13cdabc4603778a12dceebe"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/netstandard.dll",
+      "name": "netstandard.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29329ca8d8c7260381327cd729b7018bab7ba10cff1ef01023bc94ce1d868eb3"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Accessibility.dll",
+      "name": "Accessibility.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60aa762a07b4b9c2567e0ff761d36b71add39992e5059eb09553ade72409b077"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/DirectWriteForwarder.dll",
+      "name": "DirectWriteForwarder.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "52b249213138473e2a97abfd3991d40c61557e78aa46ac87f5ed817d6c3a892e"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.VisualBasic.Forms.dll",
+      "name": "Microsoft.VisualBasic.Forms.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "540f2679c78afe5b0913e947dc2c71b75edb804baba5ecf2c92ca0a99f59e66c"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.VisualBasic.dll",
+      "name": "Microsoft.VisualBasic.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bf32809e975b5a1523a1eb66fc69244511a096c6bf7d93234f71e3f10d46d61f"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.Win32.Registry.AccessControl.dll",
+      "name": "Microsoft.Win32.Registry.AccessControl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f4d3eade0247acfee8c9a7aae3f7c492e028828910804c33c1c785804d4c259"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.Win32.SystemEvents.dll",
+      "name": "Microsoft.Win32.SystemEvents.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "622f7645c6975ef5a512cc94a7d61ddf9aad5498616aafdbf0ef1d054de00b25"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationCore.dll",
+      "name": "PresentationCore.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4bee9b28cd47f2438a515447dd8cd3f2791ddc196827a6df228bc8408764f9ff"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework-SystemCore.dll",
+      "name": "PresentationFramework-SystemCore.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4a1b3f7bfc6a5a710c87520365e0aa5b0733cc556a9688eb53100320e39578c"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework-SystemData.dll",
+      "name": "PresentationFramework-SystemData.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e93ff295c4067d14ae375de6f43f43d69fb484eb5daaf2a9297f39e13a32b6a1"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework-SystemDrawing.dll",
+      "name": "PresentationFramework-SystemDrawing.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fdbcc5201783d1af4fb88a48df8106e674721fe501abd0dfa31389f5fe9d896d"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.EventLog.dll",
+      "name": "System.Diagnostics.EventLog.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4179d800f22239bad353bd0133331f32f4d196328f4cba099451733aabe422f7"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework-SystemXml.dll",
+      "name": "PresentationFramework-SystemXml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af43ab0413e2bdbd289ed071859eb547f48b6280b2638a9c4c082a49d492162c"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Aero.dll",
+      "name": "PresentationFramework.Aero.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "46090cc6c232275dfd16c1b681cb08e31cdc74fd46ab0972fc0d7a060d8c7ef4"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Aero2.dll",
+      "name": "PresentationFramework.Aero2.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88d73b3e56d360305efdfd9a222b70c82cda98ca0f3e3f1a65cdffdf9537a49f"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.AeroLite.dll",
+      "name": "PresentationFramework.AeroLite.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d93c9288a8e9365d0baeea8aa74fad3f3b4212c8aa4534cce4ab11f6d924947"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Classic.dll",
+      "name": "PresentationFramework.Classic.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06d15f6bc405690bdd5a09416dccaa4e3194af8c2848785bedd3f381f87204f8"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Fluent.dll",
+      "name": "PresentationFramework.Fluent.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0dac41c507f61720c0bf7d78c44e966568cf782b95b495020aea7409f77aa866"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Luna.dll",
+      "name": "PresentationFramework.Luna.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5aba6dea1a2b29c1179f0bdc39fcb1e58de22be386e3caa4956ad062c114425"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.Royale.dll",
+      "name": "PresentationFramework.Royale.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c82d1cc859a9c8c5b6ea29d6e137b47527066b0d4374185875e965a462811dc6"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework.dll",
+      "name": "PresentationFramework.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "03db900e85058b023053693f7121e8a95567190484753582557f356e9daeedd1"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationUI.dll",
+      "name": "PresentationUI.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "52b55e0b67ef032d35606c13c4336d874ed57c2998a1ee02cb96af08d7c52079"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/ReachFramework.dll",
+      "name": "ReachFramework.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4791d990500dec8b6f91c591fa02ce1a0789bc616dc0131b0370399b9a085714"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.CodeDom.dll",
+      "name": "System.CodeDom.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9b865f2132b4f3015ca87dc8e532ba4db2ac3e7fa8c2373f6ebdfd62a7fb80e"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Configuration.ConfigurationManager.dll",
+      "name": "System.Configuration.ConfigurationManager.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37a6057f4610ede9f7cd66b7a02bc0ac51b0c3dd4d74adb6e8a36934fd199f5e"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Design.dll",
+      "name": "System.Design.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "033c8b07d24c1885878e0f6ba572957fa72f57926632644b343642419c59b383"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationFramework-SystemXmlLinq.dll",
+      "name": "PresentationFramework-SystemXmlLinq.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28d2afdb4177a79aca68e612be2c7dedf27b3bc99005ee076af39236fe8fa59c"
+        }
+      ],
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/SaveTrace.r2r.dll",
+      "name": "SaveTrace.r2r.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4587e3a2eb1fbfdfd7c10589b5ba4c9fe04181e16ceef4fb7ad0d8483f0c2def"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "description": "Composite ReadyToRun image of the managed inputs in this bundle. Retain the original framework notices.",
+      "licenses": [
+        {
+          "license": {
+            "name": "Composite image - SaveTrace internal evaluation and embedded framework terms per THIRD-PARTY.md"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Resources.Writer.dll",
+      "name": "System.Resources.Writer.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7dd74ee2c38a05eb5c0bed667616e2523e76300fb11c99749885eb8f9c1cc348"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Resources.Reader.dll",
+      "name": "System.Resources.Reader.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f178d56c490d14de67d98d8689fc0578660691bd84f3ad6cb38a8f3f186d636"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Collections.NonGeneric.dll",
+      "name": "System.Collections.NonGeneric.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "258f63247bd064dd37eaef699881037a439cdc4c049fd4bf9c6d04964ca2cd6c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Collections.Specialized.dll",
+      "name": "System.Collections.Specialized.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd3f77a22c5bbdbcf6412c9a91fe4954e81c3d479fd85251d7c9311c8710ab37"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Collections.dll",
+      "name": "System.Collections.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47610ca6491decbb133ecf6038d2cd5c2b021097fbdef71e66633bcebf80f585"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.Annotations.dll",
+      "name": "System.ComponentModel.Annotations.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87a1d7942d2b31774a11ee36ce1c3a2c067e4d8d10c6100434826fc9dcb89b2a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.DataAnnotations.dll",
+      "name": "System.ComponentModel.DataAnnotations.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "889ccbb5bba0212dde84bd11b60df65791573aefa25ed35aaec0c993c5048a51"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.EventBasedAsync.dll",
+      "name": "System.ComponentModel.EventBasedAsync.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57c2e577bfc4602642ea29003812f50e82c7b4384913aa811f54f510bf6c4182"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.Primitives.dll",
+      "name": "System.ComponentModel.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b0c7d03b843e1e93c4c98c27e079667eeebfb9ec05cf38f0cc0daacc1999227"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.TypeConverter.dll",
+      "name": "System.ComponentModel.TypeConverter.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6963e1b58681c5689842c5cfd0ab1e65329bd72c542bc80ccf68a418691394fc"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ComponentModel.dll",
+      "name": "System.ComponentModel.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3beade12919b4fa916246335c8be168e7968ed8c4fea4e7efc96df5e9755a70b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Configuration.dll",
+      "name": "System.Configuration.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5b84e2417d2b024867f89325a2e310453c29ec8a3e3fbada18e237f2f65a171"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Console.dll",
+      "name": "System.Console.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3dcc8b19bf8d7fb583572f867770e28abc255a2170393dc87a5cc3e529786d30"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Core.dll",
+      "name": "System.Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0b0a527b99de8f03d35c525dcbcd34957fbd60abe23aec50e4fed1ef75a4e7d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Data.Common.dll",
+      "name": "System.Data.Common.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff921bc8098b40dcfa2f5a3a430f194dc3372f34f2c05588597faf72700aa6b1"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Data.DataSetExtensions.dll",
+      "name": "System.Data.DataSetExtensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f15c74c54b6461716e8508dc33471175ebf3ed0eb050d4a3b69b3291ffb3291f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Data.dll",
+      "name": "System.Data.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d6920c7a140c9d3fe7270ac19a6ff5ccceca36cbca2186060e205e8506d7cad"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.Contracts.dll",
+      "name": "System.Diagnostics.Contracts.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3f7e6d40e504290bc7ba154eb7c58fc76b043f41cd77a61bce7feebabb903d56"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.Debug.dll",
+      "name": "System.Diagnostics.Debug.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbcd0f212f3b997991fb197ea60a6f273bcf884ba72fad8ee3b8157026f6ac97"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.DiagnosticSource.dll",
+      "name": "System.Diagnostics.DiagnosticSource.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5c838fc4e550ca82dda9098055c875c0ad5cef7724bc026d7a017eb03c3ada97"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.FileVersionInfo.dll",
+      "name": "System.Diagnostics.FileVersionInfo.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca160985a6c1a6f13cd792c11e1658c4ad9bc420c358bf2f84649ddeb0de2e06"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.Process.dll",
+      "name": "System.Diagnostics.Process.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41582c4e78454ab9a40951d1c055cae2058d8fcb183b616c60e57be2031f47a4"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.StackTrace.dll",
+      "name": "System.Diagnostics.StackTrace.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c21a71778c8429047b6f362d4a2b12d226d8bd66843bc1b8558206e1da0c743a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.TextWriterTraceListener.dll",
+      "name": "System.Diagnostics.TextWriterTraceListener.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a699ba5dc479d53b0b6df744f87930bc9721550cee56b624efdb0b7146a30df4"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.Tools.dll",
+      "name": "System.Diagnostics.Tools.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5e5abf2e03e3767230b2a1e44dfc9e87fd30c21ff8c93ae68a9e6cd52de7676b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.TraceSource.dll",
+      "name": "System.Diagnostics.TraceSource.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bf371dfc189a035d94a49ff414d9ce66957f55da4cc0b5ae5a00d4601d633b4f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Diagnostics.Tracing.dll",
+      "name": "System.Diagnostics.Tracing.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae9881eb28bb0253bdfffe4c7dc0c7dda11e36434183526baaa4efabd479d25a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Drawing.Primitives.dll",
+      "name": "System.Drawing.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b0535397bbf3889644b63ea7f7cf6bc66e8287f76d93b9cda5317ceb40f13fd"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Dynamic.Runtime.dll",
+      "name": "System.Dynamic.Runtime.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5e7f245bbb714adef637afb322f5cb084b814142869a8a562225ddab371e93f3"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Collections.Immutable.dll",
+      "name": "System.Collections.Immutable.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fda69f68be871537cdf7a1d6751b25f7dcc85db454aea9fa4e94065df94d29c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Collections.Concurrent.dll",
+      "name": "System.Collections.Concurrent.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9b4c0fed175be80871cb34709fe8ab7746e6cef6daaa7e008799122749c2d13"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Buffers.dll",
+      "name": "System.Buffers.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18a200985863a0cb423679216ea36c2739b7b3b77556fbd704f9be54175e464b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.AppContext.dll",
+      "name": "System.AppContext.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83e824d5137f9e10ba9491890d3f5b14f4cff820e3a7414b8c547d8d18c43c30"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/SaveTrace.runtimeconfig.json",
+      "name": "SaveTrace.runtimeconfig.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60da3dd0ebea57047d455bbe4d65027aa811bd4998d47ea9cd0e6111fed89815"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "SaveTrace internal evaluation - see LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/D3DCompiler_47_cor3.dll",
+      "name": "D3DCompiler_47_cor3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Windows SDK License",
+            "url": "https://learn.microsoft.com/legal/windows-sdk/license"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PenImc_cor3.dll",
+      "name": "PenImc_cor3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c04983e0a31ccffb3a331e21b99b02067c88ae0e7adee8d814d48804e1059c7"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/PresentationNative_cor3.dll",
+      "name": "PresentationNative_cor3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ee58932efbe967aa303f344295242ac0df86ac160ff7511e236ff7bca3af75a"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft .NET Library License",
+            "url": "https://dotnet.microsoft.com/en-us/dotnet_library_license.htm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/vcruntime140_cor3.dll",
+      "name": "vcruntime140_cor3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft .NET Library License",
+            "url": "https://dotnet.microsoft.com/en-us/dotnet_library_license.htm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/wpfgfx_cor3.dll",
+      "name": "wpfgfx_cor3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2df695da6dbc67e4c1edcd61755401289821f8c53814f3c0b9beb381229af12c"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft .NET Library License",
+            "url": "https://dotnet.microsoft.com/en-us/dotnet_library_license.htm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/Microsoft.VisualBasic.Forms.resources.dll",
+      "name": "fr/Microsoft.VisualBasic.Forms.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d1672754cb47c000053393da48c449301cd3161f9fedc1ade8dc3bcad5e8b01"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/PresentationCore.resources.dll",
+      "name": "fr/PresentationCore.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75098222aaad1a1f0533aa044d61f7d7fbe60f5b5d3dc74c00781b7c62eb10fd"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/PresentationFramework.resources.dll",
+      "name": "fr/PresentationFramework.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "686789cee8de05e4c2b08ee79c952077386ae6c4da88e1c6072d0ea43932d504"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/PresentationUI.resources.dll",
+      "name": "fr/PresentationUI.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c739724c84bb7359f350615693ced9f0e95c07621288b088d14e26d9b29587b2"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/ReachFramework.resources.dll",
+      "name": "fr/ReachFramework.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c360d434f5bbd2c4f782129e3d2f8487f3e5daaf0531e12d1ce6be4a36518b7b"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Windows.Controls.Ribbon.resources.dll",
+      "name": "fr/System.Windows.Controls.Ribbon.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d84dfdf9940d1ecb352406ae8b94321b9041f9f4dc9a4d7fb0739251cfcc0f8"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Windows.Forms.Design.resources.dll",
+      "name": "fr/System.Windows.Forms.Design.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4433006a8ddf467257bee774abf082ba1b5063fbe631f91d98b1492c646f8a5a"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Formats.Asn1.dll",
+      "name": "System.Formats.Asn1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d3b1cbce033fdd214b05abcd6a1a021bbdf2c3a37584ef123d2a8edc866b8e32"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Windows.Forms.Primitives.resources.dll",
+      "name": "fr/System.Windows.Forms.Primitives.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa99d9d2bc455cf658f54b23dc9090d29b5edbd5e9aed492d96bd18e772d6300"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Windows.Input.Manipulations.resources.dll",
+      "name": "fr/System.Windows.Input.Manipulations.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "993cce477a364a03fa28004e7b8f68b665ab1401aa5571e9f2fd7e22a3fa82c6"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Xaml.resources.dll",
+      "name": "fr/System.Xaml.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "166bba28febb1ca9b09fe6654b0a58559bfcda177ab58dc1947241b1c48b078b"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/UIAutomationClient.resources.dll",
+      "name": "fr/UIAutomationClient.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72b177a19b9a39922bd099296b8bae8861ab55d076e9eb0d42f7cc655f48af9c"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/UIAutomationClientSideProviders.resources.dll",
+      "name": "fr/UIAutomationClientSideProviders.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3f315a425bef15fff8999604257ce65dcd0f4969471e05c177fade8bbda142ce"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/UIAutomationProvider.resources.dll",
+      "name": "fr/UIAutomationProvider.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "473cf81011527976de4676c15de3d6b77a4d7d64d0c125ee60f58b59cb16373b"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/UIAutomationTypes.resources.dll",
+      "name": "fr/UIAutomationTypes.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36845278db4256862dddb9fc3082539e5badca4dbd433fdd89e8a81f71834038"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/WindowsBase.resources.dll",
+      "name": "fr/WindowsBase.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28e91f90f9df9cbf82225a302dcc71991b97b33903aa72c1051219fcb23bd453"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/RecoverDesk.Core.dll",
+      "name": "RecoverDesk.Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d9aedb2bb5d8425462607d2caeb4b23beb76a4aa4575c95bbef006d2eed69bd"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "SaveTrace internal evaluation - see LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/SaveTrace.dll",
+      "name": "SaveTrace.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d83073e6883e23cf3bfd114d19e0a537d0997d5590b10bc7d5088e8e7279449f"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "SaveTrace internal evaluation - see LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.CSharp.dll",
+      "name": "Microsoft.CSharp.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e428fdf8c85b5f67dcc017b3d1f52f406d65710c6cadf7fbcfa8094119d04437"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.VisualBasic.Core.dll",
+      "name": "Microsoft.VisualBasic.Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "361b650505492d4b8378d9f3170544342e74afd57a4a0fa63d85d11bf2bc4e68"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.Win32.Primitives.dll",
+      "name": "Microsoft.Win32.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0082b2c36b98df66787a9903faaa9849fcce7f5b6879a912c0079324eb31e60"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/Microsoft.Win32.Registry.dll",
+      "name": "Microsoft.Win32.Registry.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72cb21cf5aac632eb9ab7cd100b7337942a4a477663d05d60a239f0e4d2fab9a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/fr/System.Windows.Forms.resources.dll",
+      "name": "fr/System.Windows.Forms.resources.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b17e6c9fdce44208361efd73fdea2db4a521dd8efead431583e1d5776835107"
+        }
+      ],
+      "version": "10.0.16",
+      "group": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Formats.Tar.dll",
+      "name": "System.Formats.Tar.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a81dd9069b598a77d38f260762367509a2c09a3e1db435cff85ab8aaf8cc7d2"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Globalization.Calendars.dll",
+      "name": "System.Globalization.Calendars.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60757ca661bf8ecf2e8e6cb5c65e424529aa61b63008aa94b4e66e96a84af58d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Globalization.Extensions.dll",
+      "name": "System.Globalization.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eae10424bea20bcd08057c9e1b2e2197454a41f3045812ecfbf1d1ad1016e6cb"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Requests.dll",
+      "name": "System.Net.Requests.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3114fb49990a3ef0334a2d9c335eab2d6b5e03e42a9559661184787cc2ff1fec"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Security.dll",
+      "name": "System.Net.Security.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "71d0ea5ef8b1eeb2fd77e0b4f87453114dc738405644ed9cefb4f078ffd811f2"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.ServerSentEvents.dll",
+      "name": "System.Net.ServerSentEvents.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "97c5b2ab3101287ada74fbbdfd8ada51f0cdc99a29cd47c3af0ec870cbb9d146"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.ServicePoint.dll",
+      "name": "System.Net.ServicePoint.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf506fe4a0dacad85577d76e963e2e51d57db87e966a421cbb780ec3893be7cd"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Sockets.dll",
+      "name": "System.Net.Sockets.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1112197449cd150641f73b9c3d4fb25d878c193d413d38fb080fb740e0ce7c7"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.WebClient.dll",
+      "name": "System.Net.WebClient.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2e8773cb543d391474a971ce8fb5f7a3b218a68210c37791ae9c49ae794db87"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.WebHeaderCollection.dll",
+      "name": "System.Net.WebHeaderCollection.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d04e437078562f00d507f56657add89eda679acdd1d90c2393385a763316035"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.WebProxy.dll",
+      "name": "System.Net.WebProxy.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2162950a48324316c0372669617458d3c002e955b4ef3e4862a00dc1bb153dcb"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.WebSockets.Client.dll",
+      "name": "System.Net.WebSockets.Client.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a74fef560fa0c49172a7a2777172bb5c9666a48daa4af6383f33461c6cf1288f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.WebSockets.dll",
+      "name": "System.Net.WebSockets.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "999dafaea5b7f415fe4aa5af60ee0fe040b1a31d00553885eada9852192fd62a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.dll",
+      "name": "System.Net.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c94b2b6be07c956060c3cecf815f5eb4a39867b7fc850480432cb80255839903"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Numerics.Vectors.dll",
+      "name": "System.Numerics.Vectors.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "19990993d46c7f0db49fe850aca0a59c3631f5f49fbb6f660dc58669a4b088df"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Numerics.dll",
+      "name": "System.Numerics.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92d29ff684603e6019962322334cfdbad2206207582767903e07d21f1a0e8cf1"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Quic.dll",
+      "name": "System.Net.Quic.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40d7e4ce1fb99e91a87922694bf2cdaaabc2454907053d5580069168ae307f93"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.ObjectModel.dll",
+      "name": "System.ObjectModel.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b04e3530e285e812f9dd99763c8e070da4f90b20bcb552862f32cca6fe0e5804"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.DataContractSerialization.dll",
+      "name": "System.Private.DataContractSerialization.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c9bc8472ba3a48382ad0a1a87c6dd7db423304f9586ab797bf5a278c50a4781"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.Uri.dll",
+      "name": "System.Private.Uri.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0db24e31dc8f6e6e5a9bf2d0b2d784042d52cec5ad722fd9039061670d53ba9b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.Xml.Linq.dll",
+      "name": "System.Private.Xml.Linq.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d06f0000f3419782b874fcf3c854280ffa41d851af8d84d7892c709fbdbc5228"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.Xml.dll",
+      "name": "System.Private.Xml.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bded15ac699f024a77ebcd78cf8b88061970884d1d4e4299e602979c42bb6390"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.DispatchProxy.dll",
+      "name": "System.Reflection.DispatchProxy.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff064e0bb82f7362dd335f00a9bd8219dc3df2b1932c7377f791a8f907e350fe"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Emit.ILGeneration.dll",
+      "name": "System.Reflection.Emit.ILGeneration.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3eb9e84501d21669cb32da9f2e4a22778a557aa00de9dc4b771f7f10fc71d28"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Emit.Lightweight.dll",
+      "name": "System.Reflection.Emit.Lightweight.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21f8889ab29abc926b11816def1687dc509c163469bd097e02315c529a6dbb99"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Emit.dll",
+      "name": "System.Reflection.Emit.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "255a1997014cf0e0b51cac5cf15fe1a6377ad98f68567d972e08694caa9292a6"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Extensions.dll",
+      "name": "System.Reflection.Extensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f6f58696791ba0906bdc87b2903db494345b71fcd0a21b4622261b779c9e78b"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Metadata.dll",
+      "name": "System.Reflection.Metadata.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53af7a7011914f7b0c57f2575aba1a8aa5bf5124d9797d1fd6ba5d3371a77c46"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.Primitives.dll",
+      "name": "System.Reflection.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9592f98c089eda308f3156a86cec77f870d4c63368e6db013c2b32a9225c1922"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.TypeExtensions.dll",
+      "name": "System.Reflection.TypeExtensions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "022340399b71260c283c06297937e92dc33afeb0b308121387488369dcbf90a7"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Reflection.dll",
+      "name": "System.Reflection.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d339913708f02f184ab437082b7256ad608f981c89531cfd2dd275266c1ad8a8"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Private.CoreLib.dll",
+      "name": "System.Private.CoreLib.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f0142842c0d2ec149ec9465fa474ca24bbe634c84a171b5cfb6ce1908565519"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Resources.ResourceManager.dll",
+      "name": "System.Resources.ResourceManager.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d546adb57b64cc6619a3f69c3a85b05738fbe6f957198a4fba43c0682c16e80"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Primitives.dll",
+      "name": "System.Net.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0499b1adc39b1581689e59d5d5ad821e49f8860bf770158680e8e61acce7df69"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.NetworkInformation.dll",
+      "name": "System.Net.NetworkInformation.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7413c4eacbcaea7d4ae3817d0e285eae595617e3b5be1f3b3c0b529eef8dd32d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Globalization.dll",
+      "name": "System.Globalization.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5b13435fc66ac12824b6f5751d020738a0046efb0e279b3c2eeddc05f445c27"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Compression.Brotli.dll",
+      "name": "System.IO.Compression.Brotli.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac5aa096239fe5c1ac8d68b31722c9887f0d5eeb6f68af541c34c9f716f0341f"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Compression.FileSystem.dll",
+      "name": "System.IO.Compression.FileSystem.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94171705c8abab3055cae2beca9f9502f15e1b2080e8f2f968ddb98113ea4490"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Compression.ZipFile.dll",
+      "name": "System.IO.Compression.ZipFile.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb235ff5daf99991e18adf4d33d949f9b83b07073d31a19968282375a5b4aa4e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Compression.dll",
+      "name": "System.IO.Compression.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f475650de08e06595c567b5ca13ea6b6f0f4fe3a48647b1c253e74aa1787afee"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.FileSystem.AccessControl.dll",
+      "name": "System.IO.FileSystem.AccessControl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3bd69314990572cf6e272dbfdc75c2f403bef11161f22d42f05145e5a2eb6950"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.FileSystem.DriveInfo.dll",
+      "name": "System.IO.FileSystem.DriveInfo.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7242e86b55aa69d6c4263f1e90d6d6e8f567cec643fe6f21f289cb58b34e4997"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.FileSystem.Primitives.dll",
+      "name": "System.IO.FileSystem.Primitives.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d0632d3755c54ba26f86620bd5fb5c635687b9af2dc4279a9d8f61e2ed6e95e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.FileSystem.Watcher.dll",
+      "name": "System.IO.FileSystem.Watcher.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a03840b70c94f366f7576726ed7f7fccc5c0ab271b9d7d4d083914797e555c7"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.FileSystem.dll",
+      "name": "System.IO.FileSystem.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f72c4906a09f8c5f55a80469912d4d18dbae16dcb2795a56c71bb5fac144642c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.IsolatedStorage.dll",
+      "name": "System.IO.IsolatedStorage.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "804af9690df9f7f71e19755aaa3b7e93307b6b7a8f2b23f50a0255f4bfa2a2f8"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.MemoryMappedFiles.dll",
+      "name": "System.IO.MemoryMappedFiles.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "05d7ab5eed0f0fbe1a5ebedc03b523f88c3f07993f78d96025c717f015751984"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Pipelines.dll",
+      "name": "System.IO.Pipelines.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a2505ef3618b0409326034ff614123157585e8987fb6621dccf0e0dcd5365c6"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Ping.dll",
+      "name": "System.Net.Ping.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "901e1dece4660c7ed20fbb12df64d3b79ef956d0e6cb434966540e6955a9345c"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Pipes.AccessControl.dll",
+      "name": "System.IO.Pipes.AccessControl.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a5001f9a7ab67fbaa1b9e21ce7238147e2bcc4e174ba580e83dbfefec3075e6a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.UnmanagedMemoryStream.dll",
+      "name": "System.IO.UnmanagedMemoryStream.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5780abd460761d78ad3384f584e8669deea2682bb6c7970ee4b0c0b90a6c5db"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.dll",
+      "name": "System.IO.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c137b99dddaa9ac9250554b62ba29b0f58414f4bfca4d0d20ba917e4f2ed058d"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Linq.AsyncEnumerable.dll",
+      "name": "System.Linq.AsyncEnumerable.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0a73b5d6b8402c2451a39b956fb0429e72c9b49f24e14685790b26636f0ab44"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Linq.Expressions.dll",
+      "name": "System.Linq.Expressions.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b56cfcc44d87be7dd16fa6896cd8b030bb1a37cb0be29d2e7632d8cd61537236"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Linq.Parallel.dll",
+      "name": "System.Linq.Parallel.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba7fa6ef4171d4f4b9718b9ad19951466b128cc3ab3692b7ba9c8a9675276357"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Linq.Queryable.dll",
+      "name": "System.Linq.Queryable.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86fd3e2e2ad942a8d7b63e0c21caf4abffa6eeb92c09790dfcf3d432717aa78e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Linq.dll",
+      "name": "System.Linq.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6170bf0ab81ab85bae539f10b48090a93a11530f05cf0c167afd8faefb4db4d4"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Memory.dll",
+      "name": "System.Memory.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49b09b10015a9418e3abdade53b1b6ae7f447bb36998517051a28cadec08d969"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Http.Json.dll",
+      "name": "System.Net.Http.Json.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1e4f98a7ff0db556ad9d739cf76a4fab78c78313db0d1f32177db44ba229f8a"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Http.dll",
+      "name": "System.Net.Http.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11db75d1d3cf148219e3ef5c2ad24b1c4e6a9407507a69a5ebd37e79da8ba34e"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.HttpListener.dll",
+      "name": "System.Net.HttpListener.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eac8953d658663087600fa176efa6d08f7cdb841124a9703174d571488897c13"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.Mail.dll",
+      "name": "System.Net.Mail.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24ba3de2b800b3c18bf50daa5e3b1aa07d74db1df226443f84836de086271974"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.Net.NameResolution.dll",
+      "name": "System.Net.NameResolution.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36d5a07bb532dc0cf696f40409b36021c251491966147045f8a63d42131a65b5"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/System.IO.Pipes.dll",
+      "name": "System.IO.Pipes.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "562eb5b27474d1d01c467daf4d6a175ddfa1bb8d6c9761885c935bb1e6e2dfcc"
+        }
+      ],
+      "group": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "bundle/SaveTrace.deps.json",
+      "name": "SaveTrace.deps.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59fa827bcc5e6bbc09b011b46b89e40485adb6cca3b91e690337dbf5a8fed3a9"
+        }
+      ],
+      "version": "3.0.0-rc.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "SaveTrace internal evaluation - see LICENSE"
+          }
+        }
+      ]
+    }
+  ]
+}

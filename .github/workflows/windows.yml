@@ -1,0 +1,34 @@
+name: Windows validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build RecoverDesk.slnx -c Release -p:NuGetAuditMode=all
+      - run: dotnet package list --project RecoverDesk.slnx --vulnerable --include-transitive
+      - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
+      - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna validation
+      - run: dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/ui
+      - run: ./scripts/Apply-LocalUpdate.ps1 -SelfTest
+      - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/qualification
+      - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/audit -Audit -Enforce
+      - run: dotnet run --project tests/RecoverDesk.Tests -c Release -p:PublicRelease=true
+      - run: ./scripts/Publish.ps1 -PublicRelease
+      - run: |
+          $hash = (Get-FileHash release/SaveTrace.exe).Hash
+          $bom = Get-Content release/sbom.cdx.json -Raw | ConvertFrom-Json
+          if ($bom.metadata.component.hashes[0].content -ne $hash) { throw 'Invalid SBOM hash' }
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/gate -Enforce

@@ -30,3 +30,7 @@ The qualification found no outstanding critical or high-severity defect in the e
 ## rc.8 review
 
 [Vault assessment and reproduction](Vault-review.md). Keep the local update directory private. SHA-256 checks integrity against a trusted build, without publisher authentication. Treat exported reports, indexed paths and logs as sensitive. Passive parsers do not establish document safety. Use synthetic inputs in a disposable profile.
+
+## rc.9 review
+
+A valid manifest could previously allow rotation despite a damaged payload. Full verification now precedes rotation. XML part reads enforce length and CRC. Duplicate names and unsafe local-header paths are rejected in fragment inspection. Residual limits include shared-process parsing, multi-process directory races, visible file metadata and same-account compromise. [Review kit](Vault-review.md)

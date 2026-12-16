@@ -56,3 +56,7 @@ dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifac
 The long mode runs 1,800 cycles with ten superseded searches per final query. The scan endurance test verified 424,448 hashes over 90 seconds under concurrent load. Multi-day behaviour remains open.
 
 Minimal NTFS, FAT32 and exFAT image fixtures recovered matching reference bytes through the transfer primitive. The public export operation refused same-disk output. No physical-device qualification or clean runtime-free Windows acceptance. See [limits](Support.md).
+
+## rc.9 local measurements
+
+On 1.2 million synthetic entries the warm P95 measured 1.13 ms and unseen negative P95 48.78 ms. A separate 5,020-entry filesystem index took 101.75 ms to construct. [Office matrix](Qualification-DNA.md). No clean Windows 11 or dedicated physical-media qualification.

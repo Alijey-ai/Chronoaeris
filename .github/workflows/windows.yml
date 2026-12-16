@@ -28,6 +28,7 @@ jobs:
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna validation
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --office > artifacts/office.csv
+      - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --office-independent > artifacts/survey.csv
       - name: Filesystem integration and offline WPF recovery
         run: |
           dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --filesystem

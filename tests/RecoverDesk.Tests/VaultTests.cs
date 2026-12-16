@@ -50,6 +50,10 @@ internal static partial class Program
             File.WriteAllBytes(version.SourcePath,damaged);
             Throws<IOException>(()=>new Recovery().Copy(version,dest,false,default));
             Check(Directory.GetFiles(dest).Length==1 && vault.Verify(default)==(0,1));
+            var ring=Path.Combine(vault.EncryptedPath,VaultKeys.Name);
+            string before=HashFile(ring);
+            Throws<IOException>(()=>vault.InitializeOrRotate());
+            Check(HashFile(ring)==before);
         }
         foreach(int i in new[]{0,12,47,start-1,start,start+frame-1,bytes.Length-1})
         {

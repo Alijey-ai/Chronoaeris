@@ -100,7 +100,11 @@ public sealed class Vault(string path)
             using var current = Keys(false);
             if (current == null) { using var first = Keys(true); return; }
             foreach (string file in Items(EncryptedPath, default))
-                if (TryRead(file,current) == null) throw new IOException("Verify vault before rotation / Vérifiez le coffre");
+            {
+                using var input = SafeInput(file);
+                using var cipher = VaultCipher.Open(input,current,Path.GetFileNameWithoutExtension(file),out var record);
+                cipher.Restore(input,Stream.Null,record,default);
+            }
             current.Rotate(EncryptedPath);
         }
     }

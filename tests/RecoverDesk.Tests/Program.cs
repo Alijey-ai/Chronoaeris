@@ -20,10 +20,10 @@ internal static partial class Program
                 new Immediate<long>(n=>{ if(n==8192) Environment.Exit(73); }),default);
             return 1;
         }
-        if(args is ["--office"])
+        if(args is ["--office"] or ["--office-independent"])
         {
             var temp=Directory.CreateTempSubdirectory("RecoverDesk-test-").FullName;
-            try { OfficeHoldout(temp); } finally { DeleteScratch(temp); }
+            try { if(args[0]=="--office") OfficeHoldout(temp); else OfficeIndependent(temp); } finally { DeleteScratch(temp); }
             return 0;
         }
         if(args is ["--scan-endurance"])
@@ -73,6 +73,7 @@ internal static partial class Program
             ("Renommage, déconnexion, annulation et reconstruction", Run(Rebuild)),
             ("Doublons, préfixes et liens physiques", Run(Identical)),
             ("Contenu PDF/Office et rejet DTD", Run(TextFormats)),
+            ("ZIP Office incomplet, CRC et bornes", Run(OfficeFragmentChecks)),
             ("Notifications et rupture de journal", WatchChanges),
             ("Image, corbeille, USN, vérification et lecture seule", Run(Forensics)),
             ("Migration du profil RecoverDesk", Run(Migration)),

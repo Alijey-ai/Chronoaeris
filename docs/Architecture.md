@@ -53,3 +53,7 @@ Smart Shield passes stable local candidates to Vault. VaultKeys selects a DPAPI-
 ## rc.8
 
 The secondary Office signal is bounded and independent of full-hash identity. Tied or unknown dates cannot establish replacement order. Project exports retain the evidence class and user decisions. The workspace rejects stale comparison results. The index can choose the smallest compatible set of candidate pages. [Vault boundaries](Vault-review.md)
+
+## rc.9 bounded ZIP evidence
+
+File DNA can read [local ZIP32 records](../src/RecoverDesk.Core/OfficeFragments.cs) in memory when the directory ends early. The parser walks forward from offset zero, limits names and entries and requires a central header prefix. Only stored or deflated parts with explicit sizes qualify. Selected XML shares a 4 MiB budget and the normal depth and node limits. CRC errors discard evidence. There is no extraction to disk. The original file hash and partial classification are retained. The name index skips a second decoding pass for a single matched literal. Dynamic filter resources are rebound only when the state changes.

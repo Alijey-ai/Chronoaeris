@@ -12,6 +12,8 @@ Read the [format and recovery procedure](docs/Encryption.md) and [data inventory
 
 ## Signalement confidentiel
 
-La préversion rc.8 est diffusée en code source uniquement. Signalez un problème à Ali Jamil par un canal privé vérifié. Une fois le signalement privé GitHub activé, utilisez l’onglet Security. N’ouvrez jamais un ticket public contenant des détails sensibles, des chemins locaux, un document, un journal ou un secret. Joignez la version, l’environnement, l’effet observé et une reproduction synthétique minimale.
+La préversion rc.9 est diffusée en code source uniquement. Signalez un problème à Ali Jamil par un canal privé vérifié. Une fois le signalement privé GitHub activé, utilisez l’onglet Security. N’ouvrez jamais un ticket public contenant des détails sensibles, des chemins locaux, un document, un journal ou un secret. Joignez la version, l’environnement, l’effet observé et une reproduction synthétique minimale.
 
 Exécutez les essais sur un poste sain et isolé. Un réglage de l’application ne bloque pas les écritures du système. L’index, les originaux v1 et les exports restent en clair. Le coffre v2 utilise AES-256-GCM et DPAPI. Restreignez leur accès au compte utilisateur. N’ouvrez pas un fichier restauré non fiable. Les protections GitHub hébergées doivent être vérifiées avant diffusion.
+
+The rc.9 Office reader treats incomplete ZIPs as evidence only. CRC is not authentication. Rotation verifies payloads as well as headers. For disclosure, send a minimal synthetic reproducer and version through the private channel. Never attach keys, raw documents or an actual vault.

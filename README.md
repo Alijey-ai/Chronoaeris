@@ -5,7 +5,7 @@
 
 **Find. Trace. Recover. Preserve.**
 
-[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.8](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.8) · [English](README.md) · [Français](README.fr.md)
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.9](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.9) · [English](README.md) · [Français](README.fr.md)
 
 Which drawing did you send on Friday? A week later, the name has changed and three folders contain different revisions. CHRONOAERIS searches local files, connects likely versions and shows what changed before you copy a candidate to a safe destination.
 
@@ -82,10 +82,10 @@ File DNA scored **100% precision, recall and F1 on 6,968 labelled synthetic pair
 
 ## Privacy, contribution and terms
 
-File DNA is experimental. On a separate synthetic Office set, DOCX and XLSX each scored 450 TP, 500 TN, 0 FP and 50 FN (100% precision, 90% recall, 94.74% F1). All misses involved truncated ZIPs. Keep these results separate from the 6,968 reference pairs.
+File DNA remains experimental. The rc.8 Office replay now passes all 2,000 pairs, including 100 missing ZIP tails. On a new 2,400-pair synthetic set each of DOCX and XLSX had 540 TP, 600 TN, 0 FP and 60 FN (100% precision, 90% recall, 94.74% F1). All 120 misses had damaged member data. Evidence from intact parts of a truncated container cannot certify a usable document.
 
 The app has no telemetry or cloud index. Local metadata, recovered files and vault contents can be sensitive. New Smart Shield versions and manifests use AES-256-GCM with a Windows user-bound key. The index, v1 originals and restores remain readable. Losing the keys can permanently prevent recovery. See [migration, rotation and backup](docs/Encryption.md) and [privacy](PRIVACY.md). Restrict access and never execute untrusted recovered files. [Report a security issue privately](SECURITY.md).
 
 The [roadmap](docs/Roadmap.md) prioritizes independent validation, broader document coverage and preservation safeguards. [Contribute with synthetic examples](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release notes](RELEASE-NOTES.md)
 
-Original code and documentation © Ali Jamil under [MIT](LICENSE). The [working brand and artwork](BRAND.md) have separate terms. Trademark clearance remains pending. [Notices](THIRD-PARTY-NOTICES.txt) · [License inventory](LICENSE-INVENTORY.md) · [Source SBOM](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.8/Chronoaeris-3.0.0-rc.8-source.cdx.json)
+Original code and documentation © Ali Jamil under [MIT](LICENSE). The [working brand and artwork](BRAND.md) have separate terms. Trademark clearance remains pending. [Notices](THIRD-PARTY-NOTICES.txt) · [License inventory](LICENSE-INVENTORY.md) · [Source SBOM](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.9/Chronoaeris-3.0.0-rc.9-source.cdx.json)

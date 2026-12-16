@@ -22,3 +22,7 @@ With monitoring stopped and clients closed, copy the entire pre-migration folder
 - The sibling backup has its own keys but shares the disk and DPAPI account. It does not protect against device loss, account loss or a compromised session. No successful test on a rebuilt profile or different account. Losing every usable key makes decryption impossible.
 - Directory replay, deletion of complete entries and changes to advisory reports need an external inventory to detect. File sizes and access patterns remain observable. Storage exhaustion may stop a migration. Never delete plaintext automatically.
 - A separate portable key envelope could use a maintained Argon2id implementation with random salts, bounded versioned costs and authenticated wrapping. Password guessing, recovery tests, dependency licensing and independent review must be addressed first. No passphrase mechanism ships here.
+
+### rc.9 rotation regression
+
+The alteration loop snapshots the envelope digest, requests rotation after each corruption and requires both rejection and an unchanged envelope digest. This covers damage beyond the manifest, including a swapped block and a changed last tag. A same-profile restore does not establish portability. Consult [offsets and framing](Encryption.md).

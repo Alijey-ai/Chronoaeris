@@ -32,3 +32,9 @@ A proposed relationship is reviewable. A confirmed link records a user decision 
 Smart Shield stores new versions on local Windows storage with ACL support. Use NTFS for the vault even when source media use another filesystem. Legacy RecoverDesk-Vault is read-only. v2 requires the Windows DPAPI profile. [Backup, migration and verification](Encryption.md). The readable index and user-selected exports have separate privacy requirements.
 
 Smart Compare can show paragraph style identifiers, worksheet order, direct PDF page-object references for simple text, DXF entity counts and supported BMP pixels. PDF object IDs are not visual page numbers. No OCR, formula evaluation, CAD geometry or guaranteed Office lineage. [Office challenge](Qualification-DNA.md)
+
+| rc.9 input | Evidence | Limit |
+|---|---|---|
+| DOCX / XLSX with truncated ZIP directory | Complete CRC-checked parts in File DNA | Partial evidence only. No repair, encryption, ZIP64 or data descriptors in this fallback. |
+| Deleted records and signatures | Bounded offline image inspection | Experimental. A record does not establish recoverable content. Physical media remain unqualified. Stable and PublicRelease builds block experimental range export. |
+| Overwritten or TRIM-discarded regions | No content recovery | Preserve the source and use an independent destination. |

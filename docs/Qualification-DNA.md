@@ -74,3 +74,16 @@ File DNA is experimental. On a separate synthetic Office set, DOCX and XLSX each
 Run `dotnet run --project tests/RecoverDesk.Tests -c Release -- --office` on Windows. Standard output is a pair-level CSV with both input hashes. Metrics go to standard error. [Generator](../tests/RecoverDesk.Tests/OfficeHoldout.cs). Fifty new synthetic families per format each yield ten positives and ten controls. Pairs within families are correlated. These are generated OOXML parts, not an external field study. The large case includes XML padding. Labels reflect lineage even when the last 32 ZIP bytes are lost. Do not repair or lower a threshold to fit this set. Use fresh families for future tuning assessments.
 
 The two rc.7 misses in the separate ten-pair schedule exercise changed 48 of 72 rows, removing whole-row evidence near the start. The new [secondary signal](../src/RecoverDesk.Core/OfficeRows.cs) needs ordered mixed-content prefixes across both ends plus corroborating intact rows. It can only suggest a relationship. Both revisions now qualify, with 8 TP and 2 TN including the original controls. This is regression evidence only.
+
+## rc.9 independent survey challenge
+
+Run `dotnet run --project tests/RecoverDesk.Tests -c Release -- --office-independent`. The [generator](../tests/RecoverDesk.Tests/OfficeIndependent.cs) creates 60 distinct synthetic survey families for each format. Each has ten related variants and ten controls. The earlier Office set has become a regression test. The new set was scored after implementing fragment inspection. Neither is a field estimate.
+
+| Suite | Format | TP | FP | TN | FN | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| rc.8 replay | DOCX | 500 | 0 | 500 | 0 | 100% | 100% | 100% |
+| rc.8 replay | XLSX | 500 | 0 | 500 | 0 | 100% | 100% | 100% |
+| Survey | DOCX | 540 | 0 | 600 | 60 | 100% | 90% | 94.74% |
+| Survey | XLSX | 540 | 0 | 600 | 60 | 100% | 90% | 94.74% |
+
+The 240 positive survey directory truncations include unchanged and edited XML. All matched. All 120 positive payload corruptions failed CRC and were missed. These remain false negatives for lineage. The shared templates, similar text, overlapping rows, same formulas, relocation, renames, changed cells and paragraph edits are synthetic. The 2,400-row decision CSV reproduced SHA-256 CEDC3203A9C6DD35E31CF8BBA96838699ED17B11A772DDBEA18575C5F2954F35 on the tested Windows SDK and runtime. Keep these families out of subsequent tuning.

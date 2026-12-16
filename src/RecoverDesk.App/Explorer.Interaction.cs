@@ -124,11 +124,19 @@ public partial class Explorer
         _changing=false;
         RunQuery();
     }
+    private string? _filterSurface;
     private void UpdateFilters()
     {
-        int count=new[]{Hidden,Fuzzy,RegexMode,TextMode}.Count(c=>c.IsChecked==true);
-        Extra.Content=T("Filtres","Filters")+(count==0?"":" · "+count);
-        Extra.SetResourceReference(BackgroundProperty,Advanced.Visibility==Visibility.Visible||count>0?"Pale":"Surface");
+        int count=(Hidden.IsChecked==true?1:0)+(Fuzzy.IsChecked==true?1:0)+
+            (RegexMode.IsChecked==true?1:0)+(TextMode.IsChecked==true?1:0);
+        string label=T("Filtres","Filters")+(count==0?"":" · "+count);
+        if(!Equals(Extra.Content,label)) Extra.Content=label;
+        string surface=Advanced.Visibility==Visibility.Visible||count>0?"Pale":"Surface";
+        if(_filterSurface!=surface)
+        {
+            Extra.SetResourceReference(BackgroundProperty,surface);
+            _filterSurface=surface;
+        }
         Reset.Visibility=count>0 || Extension.Text.Length>0 || Kind.SelectedIndex>0 ||
             Date.SelectedIndex>0 || Size.SelectedIndex>0 ? Visibility.Visible:Visibility.Collapsed;
         ClearQuery.Visibility=Query.Text.Length>0?Visibility.Visible:Visibility.Collapsed;

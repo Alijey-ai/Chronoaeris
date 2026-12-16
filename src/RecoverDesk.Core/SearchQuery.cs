@@ -156,6 +156,8 @@ public sealed partial class SearchQuery
         return Accept(new(path,item.Length,item.When??DateTime.MinValue,item.When??DateTime.MinValue,item.Current?.Attributes??0));
     }
 
+    // The page reader already matched the longest literal on UTF-8 bytes.
+    internal bool NeedsNameDecode => _names.Count > (Needle.Length==0 ? 0 : 1);
     internal bool NameMatches(string folded) => _names.TrueForAll(test => test(folded));
     internal bool Accept(SearchItem item) => _filters.TrueForAll(test => test(item));
     internal bool ContentMatches(string text)

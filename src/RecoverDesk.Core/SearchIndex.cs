@@ -447,7 +447,7 @@ public sealed class SearchIndex(string directory)
                         else offsets.Add(new PageStart(offset,parentOffset,length-remaining.Length-record.Length));
                         recorded=true;
                     }
-                    if (!query.NameMatches(Encoding.UTF8.GetString(key))) continue;
+                    if (query.NeedsNameDecode && !query.NameMatches(Encoding.UTF8.GetString(key))) continue;
                     var leaf=Encoding.UTF8.GetString(record[(32+folded)..]);
                     if(leaf is "." or ".." || leaf.IndexOfAny(InvalidLeaf)>=0 || !Path.IsPathFullyQualified(parent))
                         throw new InvalidDataException("Index path");

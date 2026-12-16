@@ -60,3 +60,7 @@ Le distributeur doit encore confirmer ses droits et organiser l’acceptation de
 ## rc.8 scope
 
 No runtime, executable, native crypto library or password extension ships in the source ZIP. The build uses the Windows Desktop reference for ProtectedData. Runtime servicing, .NET Library terms, the Windows SDK mapping and the unmodified D3D redistributable still require separate confirmation before any binary publication. The Windows host supplies DPAPI. The project accepts no distribution or indemnification terms for downstream users. See [source packaging](scripts/New-SourcePackage.ps1).
+
+## rc.9 source scope
+
+Original code and documentation remain MIT. The reader uses platform compression, without a new third-party dependency. Preserve separate rights in BRAND.md and the upstream notices. Windows redistribution remains pending. The rc.5 component list is historical. Use the generated SBOM for a specific internal build.

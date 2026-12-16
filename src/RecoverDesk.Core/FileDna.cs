@@ -87,7 +87,11 @@ public static class FileDna
             }
             catch(Exception e) when(e is InvalidDataException or IOException or ArgumentException or
                 System.Xml.XmlException or OverflowException or RegexMatchTimeoutException or NotSupportedException)
-            { parts.Limited=true; integrity=RecoveryStatus.Suspect; }
+            {
+                if(data.AsSpan().StartsWith("PK\x03\x04"u8)) parts=new("ZIP");
+                parts.Limited=true;
+                integrity=RecoveryStatus.Suspect;
+            }
         }
         string shape=string.Join('\n',parts.Fields.Keys.Prepend(parts.Format).Append(parts.Lines.Count.ToString()));
         string structure=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(shape)));

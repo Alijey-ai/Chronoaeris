@@ -17,3 +17,5 @@ Mettez à jour les deux README et le journal des changements. Vérifiez les droi
 Use a disposable Windows account and generated documents. Run `dotnet run --project tests/RecoverDesk.Tests -c Release -- --vault` for focused checks, then the full [build and regression procedure](docs/Installation.md). Test the public profile separately. Include interruption, loss of keys, unchanged legacy originals and rollback in changes to the storage format. Never submit actual reports, profile paths or keys. Source candidates go through a reviewed branch, Windows CI, dependency audit, documentation checks and a file-level CycloneDX manifest. Keep executable packages internal.
 
 Replay `dotnet run --project tests/RecoverDesk.Tests -c Release -- --office` for Office changes. Report per-format errors and use unseen families after tuning. For migration changes follow the [vault review](docs/Vault-review.md).
+
+Run `--office-independent` as a separate challenge. Keep payload damage and directory loss distinct. Do not tune on the validation sets. Use noreply author and committer identities and check generated merge metadata privacy before opening pull requests.

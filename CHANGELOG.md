@@ -1,5 +1,12 @@
 # CHRONOAERIS
 
+## 3.0.0-rc.9 · 2026-12-16
+
+- Authenticate every existing v2 payload before key rotation. Keep the same file format and DPAPI profile.
+- Inspect complete XML members when an Office ZIP directory is cut short. Reject damaged part data and retain partial status.
+- Add 2,400 independent synthetic Office cases and tests for malformed local headers and failed key rotation.
+- Reduce redundant search decoding and filter updates. Public distribution remains source-only.
+
 ## 3.0.0-rc.8 · 2026-12-16
 
 - Verify a separately keyed encrypted backup before v1 imports and reject writes with unreadable manifests. [Review package](docs/Vault-review.md)

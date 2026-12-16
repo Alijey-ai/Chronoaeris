@@ -84,21 +84,27 @@ internal static class FormatReaders
     private static DocumentParts Office(byte[] data,CancellationToken token)
     {
         using var input=new MemoryStream(data,false);
-        if(!FormatInspector.BoundCentralDirectory(input)) return new("ZIP"){Limited=true};
+        bool complete=FormatInspector.BoundCentralDirectory(input);
+        var fragments=complete ? null : OfficeFragments.Inspect(data,token);
+        if(!complete && fragments==null) return new("ZIP"){Limited=true};
         input.Position=0;
-        using var zip=new ZipArchive(input,ZipArchiveMode.Read);
-        if(zip.Entries.Count>1024) throw new InvalidDataException();
+        using var zip=complete ? new ZipArchive(input,ZipArchiveMode.Read) : null;
+        if(zip!=null && (zip.Entries.Count>1024 ||
+            zip.Entries.Select(e=>e.FullName).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=zip.Entries.Count))
+            throw new InvalidDataException();
         int remaining=4194304, nodes=100000;
         XDocument? Part(string name)
         {
             token.ThrowIfCancellationRequested();
-            if(zip.GetEntry(name) is not {} entry) return null;
-            if(entry.Length<1 || entry.Length>remaining) throw new InvalidDataException();
-            remaining-=(int)entry.Length;
-            using var section=entry.Open();
-            byte[] bytes=new byte[entry.Length];
-            section.ReadExactly(bytes);
-            if(section.ReadByte()!=-1) throw new InvalidDataException();
+            byte[]? bytes;
+            if(zip!=null)
+            {
+                if(zip.GetEntry(name) is not {} entry) return null;
+                using var section=entry.Open();
+                bytes=OfficeFragments.Read(section,entry.Length,entry.Crc32,ref remaining);
+            }
+            else bytes=fragments!.Part(data,name,ref remaining);
+            if(bytes==null) return null;
             var settings=new XmlReaderSettings { DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=4194304 };
             using var body=new MemoryStream(bytes);
             using(var check=XmlReader.Create(body,settings))
@@ -112,12 +118,18 @@ internal static class FormatReaders
             return XDocument.Load(xml);
         }
         static IEnumerable<XElement> Elements(XContainer x,string key)=>x.Descendants().Where(d=>d.Name.LocalName==key);
-        static string Text(XContainer x)=>string.Concat(Elements(x,"t").Select(t=>t.Value));
+        static string Text(XContainer x)=>string.Concat(Elements(x,"t").Select(t=>
+            t.HasElements ? throw new InvalidDataException() : t.Value));
         static string Attr(XElement x,string key)=>x.Attributes().FirstOrDefault(a=>a.Name.LocalName==key)?.Value??"";
         var word=Part("word/document.xml");
         var excel=Part("xl/workbook.xml");
         var parts=new DocumentParts(word!=null?"Word":excel!=null?"Excel":"ZIP");
         if(word==null && excel==null) return parts;
+        if(fragments!=null)
+        {
+            parts.Limited=true;
+            parts.Metadata["ZIP"]="Incomplete directory / Répertoire incomplet";
+        }
         if(Part("docProps/core.xml")?.Root is {} core)
             foreach(var field in core.Elements().Where(x=>x.Name.LocalName is "creator" or "title" or "created" or "modified" or "revision"))
                 if(field.Value.Length is >0 and <=200) parts.Metadata[field.Name.LocalName]=field.Value;

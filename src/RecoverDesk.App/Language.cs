@@ -23,7 +23,7 @@ internal static class Language
             ("Versions","Voir les versions","View versions"),("Recover","Récupérer","Recover"),
             ("Browse","Parcourir…","Browse…"),("Destination","Destination de récupération","Recovery destination"),
             ("Parent","Dossier parent du coffre","Vault parent folder"),("Auto","Activer la protection automatique","Enable automatic protection"),
-            ("Start","Lancer SaveTrace au démarrage de Windows","Start SaveTrace with Windows"),
+            ("Start","Lancer CHRONOAERIS au démarrage de Windows","Start CHRONOAERIS with Windows"),
             ("Watched","Dossiers surveillés","Watched folders"),("Add","Ajouter…","Add…"),
             ("Days","Conservation (jours)","Retention (days)"),("Limit","Limite du coffre (Mio)","Vault size (MiB)"),
             ("Exclude","Dossiers à exclure des analyses et de la surveillance","Exclude folders from scans and monitoring"),

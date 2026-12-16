@@ -288,7 +288,7 @@ public partial class Explorer
             string path=await Task.Run(()=>v.Event.Item.Export(folder,token,v.Event.Finding.Dna?.Hash),token);
             var info=new FileInfo(path);
             var copy=new SearchItem(path,info.Length,info.LastWriteTimeUtc,info.CreationTimeUtc,info.Attributes);
-            _history.Add(Evidence.Existing(copy,"SaveTrace") with {RecoveredUtc=DateTime.UtcNow});
+            _history.Add(Evidence.Existing(copy,"CHRONOAERIS") with {RecoveredUtc=DateTime.UtcNow});
             if(IsCase) RunQuery();
             Notify(T("Copie vérifiée","Verified copy")+" · "+info.Name);
         },false);

@@ -8,6 +8,6 @@ Before publication verify identity, all Git refs, package signatures, runtime ad
 
 ## Signalement confidentiel
 
-Seule la rc.5 est en évaluation. Signalez un problème à Ali Jamil par un canal privé vérifié. Une fois le signalement privé GitHub activé, utilisez l’onglet Security. N’ouvrez jamais un ticket public contenant des détails sensibles, des chemins locaux, un document, un journal ou un secret. Joignez la version, l’environnement, l’effet observé et une reproduction synthétique minimale.
+Seule la rc.6 est en évaluation. Signalez un problème à Ali Jamil par un canal privé vérifié. Une fois le signalement privé GitHub activé, utilisez l’onglet Security. N’ouvrez jamais un ticket public contenant des détails sensibles, des chemins locaux, un document, un journal ou un secret. Joignez la version, l’environnement, l’effet observé et une reproduction synthétique minimale.
 
 Exécutez les essais sur un poste sain et isolé. Un réglage de l’application ne bloque pas les écritures du système. Le coffre et l’index sont locaux et en clair. Restreignez leur accès au compte utilisateur. N’ouvrez pas un fichier restauré non fiable. Les protections GitHub hébergées doivent être vérifiées avant diffusion.

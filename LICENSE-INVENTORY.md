@@ -1,4 +1,6 @@
-# SaveTrace 3.0.0-rc.5 · Redistribution review
+# CHRONOAERIS 3.0 · Redistribution review
+
+The tables and digests below refer to the archived SaveTrace rc.5 build. CHRONOAERIS rc.6 retains the same source license scope. Its own local package includes a newly generated sbom.cdx.json and SHA256.txt. Neither the new artwork nor the runtime is cleared for public redistribution by this review.
 
 Windows x64 · Internal review · 15 December 2026
 
@@ -6,7 +8,7 @@ Windows x64 · Internal review · 15 December 2026
 
 ## Source, brand and executable
 
-[LICENSE](LICENSE) applies MIT to original SaveTrace source code and original project documentation. The source review found no explicit third-party PackageReference or separately vendored third-party source dependency. The framework is a build and runtime input. The SaveTrace logo, emblem, header, splash, icon, banner and branded screenshots have a separate scope. The official artwork stays available in this local preparation copy. Public reproduction and reuse require confirmation from the rights holder. Third-party copyright and runtime terms are preserved in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+[LICENSE](LICENSE) applies MIT to original CHRONOAERIS source code and original project documentation. The source review found no explicit third-party PackageReference or separately vendored third-party source dependency. The framework is a build and runtime input. The CHRONOAERIS logo, emblem, header, splash, icon, banner and branded screenshots have a separate scope. The official artwork stays available in this local preparation copy. Public reproduction and reuse require confirmation from the rights holder. Third-party copyright and runtime terms are preserved in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 The application is an unsigned, self-contained desktop program. The object code is eligible for redistribution **subject to conditions**. The present internal evaluation notice and a ZIP containing attribution files do not establish agreement by outside recipients. Do not distribute externally until the distributor has documented rights, accepted the obligations, and established how equivalent protective terms will bind recipients. This is an engineering inventory. It does not certify that the distributor has satisfied those conditions.
 
@@ -41,11 +43,11 @@ The WindowsDesktop pack identifies source revision `70751fcf866e05a69b085a8d9e23
 
 ## Revue de redistribution
 
-Le fichier [LICENSE](LICENSE) applique MIT au code et à la documentation d’origine de SaveTrace. Le logo officiel, ses déclinaisons et les captures portant la marque relèvent de droits distincts. Les droits de publication de ces ressources restent à confirmer. Les composants Microsoft et les éléments de tiers conservent leurs propres conditions.
+Le fichier [LICENSE](LICENSE) applique MIT au code et à la documentation d’origine de CHRONOAERIS. Le logo officiel, ses déclinaisons et les captures portant la marque relèvent de droits distincts. Les droits de publication de ces ressources restent à confirmer. Les composants Microsoft et les éléments de tiers conservent leurs propres conditions.
 
 - Les 243 entrées MIT nécessitent de conserver les textes de droit d’auteur et d’autorisation. Les notices de tiers restent jointes, y compris les mentions WPF et Windows Forms. Les 137 sections repérées couvrent aussi les outils et les mentions répétées.
 - L’hôte autonome et trois bibliothèques natives relèvent de la [licence des bibliothèques .NET](https://dotnet.microsoft.com/en-us/dotnet_library_license.htm). Leur redistribution est conditionnée à l’intégration dans l’application, à l’acceptation de clauses protectrices par les destinataires et distributeurs et aux obligations d’indemnisation prévues par le texte. Préserver les mentions, les restrictions de marque et les conditions de licence des composants amont.
-- Le compilateur graphique renommé relève des [conditions du SDK Windows](https://learn.microsoft.com/en-us/legal/windows-sdk/license). Le paquet contient le composant Microsoft intact, destiné à une application Windows classique. Vérifier le droit d’utilisation du SDK, le maintien des mentions légales, les conditions d’indemnisation et l’accord des destinataires. La signature du composant ne signe pas SaveTrace.
+- Le compilateur graphique renommé relève des [conditions du SDK Windows](https://learn.microsoft.com/en-us/legal/windows-sdk/license). Le paquet contient le composant Microsoft intact, destiné à une application Windows classique. Vérifier le droit d’utilisation du SDK, le maintien des mentions légales, les conditions d’indemnisation et l’accord des destinataires. La signature du composant ne signe pas CHRONOAERIS.
 - Les quatre entrées applicatives de l’inventaire proviennent du paquet interne contrôlé. L’autorisation MIT porte sur les contributions d’origine. L’image composite garde les conditions de ses constituants. Le [SBOM](docs/rc5/sbom.cdx.json) concerne le binaire local rc.5, et devra être régénéré pour tout autre binaire.
 
 Le distributeur doit encore confirmer ses droits et organiser l’acceptation des clauses applicables. Conserver les notices ne démontre pas cette acceptation. Examiner les informations de confidentialité pertinentes, notamment les rapports d’erreur Windows. La diffusion publique reste suspendue.

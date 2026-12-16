@@ -1,14 +1,16 @@
-<p align="center"><img src="docs/brand/SaveTrace.png" width="350" alt="SaveTrace — The File Time Machine"></p>
+<p align="center"><img src="docs/brand/Chronoaeris.png" width="350" alt="CHRONOAERIS — The File Time Machine"></p>
 
 [![Local Windows x64 build](docs/brand/build.svg)](docs/Validation.md) [![Core regression tests](docs/brand/tests.svg)](docs/Validation.md)
 
-# SaveTrace 3.0.0-rc.5
+# CHRONOAERIS 3.0.0-rc.6
 
 **Find. Trace. Recover. Preserve.**
 
+Local candidate only. Trademark review and distribution approval are pending. Use the SBOM shipped with this build. The managed shortcut Chronoaeris.lnk retains the existing RecoverDesk profile. Open Settings → About for the build number.
+
 ## Release verification
 
-[French guide](README.fr.md) · [Release notes](RELEASE-NOTES.md) · [License inventory](LICENSE-INVENTORY.md) · [CycloneDX SBOM](docs/rc5/sbom.cdx.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[French guide](README.fr.md) · [Release notes](RELEASE-NOTES.md) · [License inventory](LICENSE-INVENTORY.md) · [Archived rc.5 SBOM](docs/rc5/sbom.cdx.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 | Area | What is covered | Qualification boundary |
 |---|---|---|
@@ -29,13 +31,13 @@ Search reuses the last verified index. Press **F5** to reconcile offline changes
 
 Find a file, trace its history and compare surviving copies on your own Windows computer. This candidate is for local evaluation only.
 
-![SaveTrace in English, dark mode](docs/screenshots/english-dark.png)
+![CHRONOAERIS in English, dark mode](docs/screenshots/english-dark.png)
 
 [Local results](docs/Validation.md) · [Supported formats](docs/Support.md) · [Design](docs/Design.md) · [Roadmap](docs/Roadmap.md) · [MIT for original source](LICENSE)
 
-For the standalone build, extract the complete package on a healthy machine. Compare `Get-FileHash .\SaveTrace.exe` to `SHA256.txt` before opening SaveTrace.exe.
+For the standalone build, extract the complete package on a healthy machine. Compare `Get-FileHash .\Chronoaeris.exe` to `SHA256.txt` before opening Chronoaeris.exe.
 
-SaveTrace searches existing files and folders, inspects local recovery candidates, reads selected forensic exports, compares historical versions and protects recognized application backups. The search screen opens first. Select one or more folders to build a local metadata index. Use Ctrl+F to search or enable Ctrl+Alt+F for this session. New profiles start in English and light mode. Select **Français · FR** or **English · EN** at the bottom of the sidebar to switch languages. Use **Dark mode** or **Light mode** independently. Both preferences persist. Some legacy diagnostics can remain in French.
+CHRONOAERIS searches existing files and folders, inspects local recovery candidates, reads selected forensic exports, compares historical versions and protects recognized application backups. The search screen opens first. Select one or more folders to build a local metadata index. Use Ctrl+F to search or enable Ctrl+Alt+F for this session. New profiles start in English and light mode. Select **Français · FR** or **English · EN** at the bottom of the sidebar to switch languages. Use **Dark mode** or **Light mode** independently. Both preferences persist. Some legacy diagnostics can remain in French.
 
 ## Investigate a file
 
@@ -52,12 +54,12 @@ Try “Find AutoCAD drawings modified yesterday” or “Show deleted PDF files 
 
 Use Ctrl+B to collapse or expand navigation, Alt+P to toggle preview and Ctrl+F to focus search. Drag the preview divider or resize and reorder column headers. Right-click a result for available actions. The top-right menu restores the default search columns and preview width. Layout, theme, language and animation preferences are stored separately from recovery settings. Motion follows Windows by default.
 
-**Safety.** Use a healthy workstation and a working copy. Never run Windows, extract the executable, build, index or store results on a physical disk being investigated. On the separate workstation set SAVETRACE_INVESTIGATION=1 to suspend application writes, deployment and monitoring. This flag cannot prevent OS writes. Never open an untrusted result. An entry in a journal is evidence of an event, with no guarantee of surviving bytes. Overwritten or TRIM-discarded data cannot be restored by SaveTrace.
+**Safety.** Use a healthy workstation and a working copy. Never run Windows, extract the executable, build, index or store results on a physical disk being investigated. On the separate workstation set SAVETRACE_INVESTIGATION=1 to suspend application writes, deployment and monitoring. This flag cannot prevent OS writes. Never open an untrusted result. An entry in a journal is evidence of an event, with no guarantee of surviving bytes. Overwritten or TRIM-discarded data cannot be restored by CHRONOAERIS.
 
-Use the permanent SaveTrace desktop shortcut after local validation. To build on a safe Windows development machine with PowerShell 7 and a patched .NET 10 SDK, run `./scripts/Deploy-Local.ps1`. This compiles Release, runs the core and WPF suites, publishes a self-contained Windows x64 EXE and verifies its checksum before installation. Source folders and namespaces retain the RecoverDesk name. Existing data remains under the original user profile.
+Use the permanent CHRONOAERIS desktop shortcut after local validation. To build on a safe Windows development machine with PowerShell 7 and a patched .NET 10 SDK, run `./scripts/Deploy-Local.ps1`. This compiles Release, runs the core and WPF suites, publishes a self-contained Windows x64 EXE and verifies its checksum before installation. Source folders and namespaces retain the RecoverDesk name. Existing data remains under the original user profile.
 
 [Guide français](README.fr.md) · [Architecture](docs/Architecture.md) · [Build and test](docs/Compilation.md) · [Roadmap](docs/Roadmap.md)
 
 No public release is approved. The previous RecoverDesk publication staging area is obsolete. Standalone redistribution terms and the final privacy and licensing review remain open.
 
-![SaveTrace in English, light mode](docs/screenshots/english-light.png)
+![CHRONOAERIS in English, light mode](docs/screenshots/english-light.png)

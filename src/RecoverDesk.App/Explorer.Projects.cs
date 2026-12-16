@@ -44,7 +44,7 @@ public partial class Explorer
         if(!selected && Moments.Items.Count>1)
         {
             var answer=MessageBox.Show(Owner,T("Restaurer tout le projet affiché ? Choisissez Non pour la seule ligne sélectionnée.",
-                "Restore the entire displayed project? Choose No for the selected row only."),"SaveTrace",MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
+                "Restore the entire displayed project? Choose No for the selected row only."),"CHRONOAERIS",MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if(answer==MessageBoxResult.Cancel) return;
             selected=answer==MessageBoxResult.No;
         }
@@ -54,7 +54,7 @@ public partial class Explorer
             (selected?T("Sélection","Selection"):T("Tous les résultats visibles","All displayed results"))+
             $" · {rows.Length}\n{count} "+T("copies prévues, y compris les liens incertains. Les rejets sont exclus. Un rapport local sera créé. Continuer ?",
             "copies planned, including uncertain links. Rejected items are excluded. A local report will be created. Continue?"),
-            "SaveTrace",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes) return;
+            "CHRONOAERIS",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes) return;
         string? folder=WorkspaceDialogs.Browse(Owner,T("Dossier parent","Parent folder"),null,false).FirstOrDefault();
         if(folder==null) return;
         await Work(async token=>
@@ -62,7 +62,7 @@ public partial class Explorer
             bool en=_english;
             var result=await Task.Run(()=>ProjectRecovery.Restore(rows,folder,en,token),token);
             if(!_stopped) MessageBox.Show(Owner,$"{result.Copied} "+T("copies vérifiées","verified copies")+
-                $" · {result.Missing} "+T("manquants ou échecs","missing or failed")+"\n"+result.Report,"SaveTrace");
+                $" · {result.Missing} "+T("manquants ou échecs","missing or failed")+"\n"+result.Report,"CHRONOAERIS");
         },false);
     }
 

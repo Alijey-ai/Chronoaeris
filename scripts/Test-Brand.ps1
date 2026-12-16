@@ -3,24 +3,26 @@ $ErrorActionPreference='Stop'
 if ($env:SAVETRACE_INVESTIGATION -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','User') -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','Machine')) { throw 'Investigation' }
 $root=Split-Path -Parent $PSScriptRoot
 $assets=Join-Path $root 'src/RecoverDesk.App/Assets'
-$ico=Join-Path $assets 'RecoverDesk.ico'
+$ico=Join-Path $assets 'Chronoaeris.ico'
 $expected=@{
-    "$root/docs/brand/SaveTrace.png"='7EDBDA076C1949BAEF8B1B604EF4F3CBB9066D583879544E13BAFA959C74386C'
-    "$assets/Emblem.png"='BA3820B86D25EDD0B4191951489D8506EA60CB565920830B7F2B459EF5FA6AC4'
-    "$assets/Header.png"='28EBFF12569B1DE207EC10E95C7B5C44DD3FFD36E427E779E29A3F52B7082364'
-    "$assets/Splash.png"='A4A484C16640F9B7BEBB551541BD2FB0AE4A4020A0ADA1B8CF52CEA81095823C'
-    $ico='0EBB8049CCEB07FC244057AC1BA0119E7BFD40C44F61133F5ED9C163264F0B01'
+    "$assets/SearchReliefDark.png"='041E2234DE7790AFA0DC7AC198C778B347C81CEA901B9EE39E0032081B19DE68'
+    "$assets/SearchReliefLight.png"='E7B3A35CA17282F2DF7103CDFC53DFD049622458D26BE3485F30242F24401562'
+    "$root/docs/brand/Chronoaeris.png"='57B69E565BC2F108519239F7C466C630796BC01582F7B886819470DBB2668871'
+    "$assets/Emblem.png"='F89CF2D6702464DFC4EEF244B4F101322BC6BE3F8D872C4A995745EF30F7E23F'
+    "$assets/Header.png"='137C515F2F871AE529B6398E0948359FCE19EF6ED4E9EB0999C12B3EB76F16FA'
+    "$assets/Splash.png"='25E1A5BBAD698D4C5F4ABE391F24AF7A2DA766093CE127429B60F2DC650C9954'
+    $ico='98C759AF692EC82A6E1FB3E91F4FB28197F13C3F105774D842BB30263D811B58'
 }
 foreach($file in $expected.Keys){
     if((Get-FileHash -LiteralPath $file).Hash -ne $expected[$file]){throw "Brand resource mismatch: $file"}
 }
-if(!('SaveTraceIconCheck' -as [type])){
+if(!('CHRONOAERISIconCheck' -as [type])){
     Add-Type -TypeDefinition @"
 using System;
 using System.IO;
 using System.Reflection.PortableExecutable;
 
-public static class SaveTraceIconCheck
+public static class CHRONOAERISIconCheck
 {
     public static void Verify(string exe, string path)
     {
@@ -42,5 +44,5 @@ public static class SaveTraceIconCheck
 }
 "@
 }
-[SaveTraceIconCheck]::Verify((Resolve-Path -LiteralPath $Executable).Path,$ico)
-Write-Host 'SaveTrace brand master and seven native PE icon sizes verified.'
+[CHRONOAERISIconCheck]::Verify((Resolve-Path -LiteralPath $Executable).Path,$ico)
+Write-Host 'CHRONOAERIS brand master and seven native PE icon sizes verified.'

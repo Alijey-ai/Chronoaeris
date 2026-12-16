@@ -30,11 +30,16 @@ public partial class SettingsWindow : Window
         Closed+=(_,_)=>_audit?.Cancel();
         ProtectionField.IsChecked = settings.Protection;
         StartupField.IsChecked = settings.StartWithWindows;
-        if (global::RecoverDesk.App.Language.English) Title="SaveTrace settings";
+        if (global::RecoverDesk.App.Language.English) { Title="CHRONOAERIS settings"; AboutButton.Content="About"; }
         StorageLabel.Text = global::RecoverDesk.App.Language.English ? $"{Display.Size(usage)} of {Display.Size((long)settings.MaximumMiB*1024*1024)} in RecoverDesk-Vault." : $"{Display.Size(usage)} utilisés sur {Display.Size((long)settings.MaximumMiB * 1024 * 1024)}. Les sauvegardes sont conservées dans RecoverDesk-Vault.";
     }
 
     public Settings? Result { get; private set; }
+
+    private void ShowAbout(object sender, RoutedEventArgs args)
+    {
+        new AboutWindow { Owner = this }.ShowDialog();
+    }
 
     private void Save(object sender, RoutedEventArgs args)
     {

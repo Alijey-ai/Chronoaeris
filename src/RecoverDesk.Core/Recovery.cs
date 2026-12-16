@@ -12,7 +12,7 @@ public sealed class Recovery
             throw new InvalidOperationException("Utilisez l’application d’origine pour ce fichier.");
         destination = LocalPaths.Normalize(destination);
         if (LocalPaths.Within(destination, LocalPaths.StateDirectory))
-            throw new IOException("Choisissez une destination hors du profil SaveTrace / choose a folder outside SaveTrace data.");
+            throw new IOException("Choisissez une destination hors du profil CHRONOAERIS / choose a folder outside CHRONOAERIS data.");
         if (item.InVault && LocalPaths.Within(destination, Path.GetDirectoryName(item.SourcePath)!))
             throw new IOException("Choisissez une destination en dehors du coffre.");
         for (string? directory = destination; directory is not null; directory = Path.GetDirectoryName(directory))

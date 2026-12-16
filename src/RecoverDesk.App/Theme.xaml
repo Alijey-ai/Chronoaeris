@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:RecoverDesk.App">
-    <SolidColorBrush x:Key="RailSurface" Color="#06213A"/>
+    <SolidColorBrush x:Key="RailSurface" Color="#01051B"/>
     <SolidColorBrush x:Key="Orbit" Color="#3574BA"/>
     <SolidColorBrush x:Key="Ink" Color="#06213A"/>
     <SolidColorBrush x:Key="Navy" Color="#06213A"/>

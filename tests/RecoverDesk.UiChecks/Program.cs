@@ -27,7 +27,7 @@ internal static class Program
         if (args.Contains("--stress") && Environment.GetEnvironmentVariable("SAVETRACE_RENDER")!="hardware")
             RenderOptions.ProcessRenderMode=System.Windows.Interop.RenderMode.SoftwareOnly;
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/SaveTrace;component/Theme.xaml", UriKind.Relative) });
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Chronoaeris;component/Theme.xaml", UriKind.Relative) });
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
         app.Startup += async (_, _) =>
         {
@@ -52,6 +52,16 @@ internal static class Program
 
     private static async Task Verify(string evidence, string scratch, bool measureMonitoring)
     {
+        if (Environment.GetEnvironmentVariable("CHRONOAERIS_RESTORED_LAYOUT") is { } restored)
+        {
+            string json = File.ReadAllText(Path.Combine(restored, "layout-v2.json"));
+            var layout = LayoutPreferences.Load(restored);
+            Assert(System.Text.Json.JsonSerializer.Serialize(layout) == json, "Restored layout could not be read exactly");
+            Assert(layout.Save(scratch) && File.ReadAllText(Path.Combine(scratch, "layout-v2.json")) == json,
+                "Layout round trip");
+            File.Delete(Path.Combine(scratch, "layout-v2.json"));
+            Console.WriteLine("PASS Restored layout: load and byte-exact round trip");
+        }
         string fixture = Directory.CreateDirectory(Path.Combine(scratch, "fixtures")).FullName;
         var profile = new Settings { VaultParent = scratch, Destination = Path.Combine(scratch, "recuperation") };
         var dialogs = new TestDialogs(fixture, profile.Destination);
@@ -62,13 +72,39 @@ internal static class Program
         await Wait(() => workspace.FolderCommand.CanExecute(null));
         await Wait(()=>main.Browser.Heading.Text=="Search" && main.ThemeText.Text=="Dark mode");
         Assert(workspace.Types[0]=="All types" && workspace.ProgressText=="Ready to scan","English default");
-        await Render(main,evidence,"english-light",[96]);
+        Assert(main.Browser.EmptyEmblem.IsVisible && main.Browser.EmptyTitle.Text == "Your search space",
+            "Initial Search workspace");
+        Assert(main.Browser.EmptyDetail.Text == "Select folders to create your first index. Files remain in place.",
+            "Initial Search hint");
+        await Render(main, evidence, "english-light", [96, 120, 144, 192]);
+        Assert(main.Title == "CHRONOAERIS" && main.Icon != null && main.Logo.Source != null, "Product identity");
+        var about = new AboutWindow { Owner = main };
+        about.Show();
+        await Render(about, evidence, "about", [96]);
+        Assert(about.Title.Contains("CHRONOAERIS") && about.VersionLabel.Text.Contains("Ali Jamil"), "About");
+        about.Close();
+        main.Width = 1450;
+        main.Height = 870;
+        await Render(main, evidence, "search-light-wide", [96]);
+        main.Width = 1100;
+        main.Height = 720;
+        main.Browser.Query.Text = "unindexed";
+        await Wait(() => main.Browser.EmptyTitle.Text == "No indexed folders" && !main.Browser.EmptyEmblem.IsVisible);
+        main.Browser.Query.Clear();
+        await Wait(() => main.Browser.EmptyEmblem.IsVisible);
         Click(main.ThemeButton);
         await Wait(()=>main.ThemeText.Text=="Light mode");
         main.SaveLayout();
         var initial=LayoutPreferences.Load(scratch);
         Assert(initial.Dark && initial.English,"English dark preferences");
-        await Render(main,evidence,"english-dark",[96]);
+        await Render(main, evidence, "english-dark", [96, 120, 144, 192]);
+        main.Width = 1000;
+        main.Height = 620;
+        await Render(main, evidence, "search-dark-compact", [96]);
+        Assert(main.Browser.EmptyEmblem.IsVisible && main.Browser.EmptyEmblem.ActualWidth <= 184,
+            "Compact Search artwork");
+        main.Width = 1100;
+        main.Height = 720;
         Click(main.ThemeButton);
         Click(main.LanguageButton);
         await Wait(()=>main.Browser.Heading.Text=="Recherche" && main.ThemeText.Text=="Thème sombre");
@@ -82,6 +118,21 @@ internal static class Program
         new SearchIndex(storage).Build([demo],[],null,default);
         main.Browser.Start(storage);
         await Wait(()=>main.Browser.Table.Items.Count==12 && main.Browser.Refresh.IsEnabled);
+        Assert(!main.Browser.EmptyEmblem.IsVisible && !main.Browser.Empty.IsVisible,
+            "Populated Search has no empty overlay");
+        var refresh = main.Browser.Reindex([demo]);
+        Assert(!main.Browser.EmptyEmblem.IsVisible && main.Browser.Activity.Text.Contains("Indexation"),
+            "Indexing uses the progress indicator and keeps the emblem hidden");
+        await refresh;
+        main.Browser.Query.Text = "introuvable-vérification";
+        await Wait(() => main.Browser.Empty.IsVisible && main.Browser.EmptyTitle.Text == "Aucun résultat");
+        Assert(!main.Browser.EmptyEmblem.IsVisible, "No-match view has no emblem");
+        await Render(main, evidence, "search-no-results", [96]);
+        main.Browser.Query.Text = "size:>invalide";
+        await Wait(() => main.Browser.EmptyTitle.Text == "Recherche indisponible");
+        Assert(!main.Browser.EmptyEmblem.IsVisible, "Error view has no emblem");
+        main.Browser.Query.Clear();
+        await Wait(() => main.Browser.Table.Items.Count == 12);
         Assert(main.Browser.Table.Columns[4].Visibility==Visibility.Visible,"Chemin initial");
         main.Browser.PathAction.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
         Assert(main.Browser.Table.Columns[4].Visibility==Visibility.Collapsed,"Masquage du chemin");

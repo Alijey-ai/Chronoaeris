@@ -7,7 +7,7 @@ internal static partial class Program
 {
     private static void VolumeTests(string folder)
     {
-        byte[] payload=Encoding.ASCII.GetBytes(string.Concat(Enumerable.Repeat("SaveTrace - reference\n",70)));
+        byte[] payload=Encoding.ASCII.GetBytes(string.Concat(Enumerable.Repeat("CHRONOAERIS - reference\n",70)));
         string image=Path.Combine(folder,"isolated.img");
         void Verify(byte[] expected,string name)
         {

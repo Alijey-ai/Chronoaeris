@@ -123,7 +123,7 @@ Thumbs.db
 !/docs/screenshots/preview.png
 !/docs/screenshots/english-dark.png
 !/docs/screenshots/english-light.png
-!/docs/brand/SaveTrace.png
+!/docs/brand/Chronoaeris.png
 !/src/RecoverDesk.App/Assets/Header.png
 !/src/RecoverDesk.App/Assets/Emblem.png
 !/src/RecoverDesk.App/Assets/Splash.png
@@ -170,3 +170,7 @@ MEMORY.DMP
 # Only reviewed synthetic archive fixtures belong in this directory.
 !/tests/**/SyntheticFixtures/*.tar.gz
 !/tests/**/SyntheticFixtures/*.tgz
+!/src/RecoverDesk.App/Assets/SearchReliefLight.png
+!/src/RecoverDesk.App/Assets/SearchReliefDark.png
+**/CHRONOAERIS.txt
+**/Chronoaeris-Backups/

@@ -6,18 +6,18 @@ param([Parameter(Mandatory,ParameterSetName='Direct')][string]$Executable,
 $ErrorActionPreference='Stop'
 if($env:SAVETRACE_INVESTIGATION -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','Machine') -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','User')){throw 'Investigation'}
 if($DesktopShortcut){
-    $link=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'SaveTrace.lnk'
+    $link=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Chronoaeris.lnk'
     if(!(Test-Path -LiteralPath $link)){throw 'Missing shortcut'}
     $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($link)
-    $exe=Join-Path $env:LOCALAPPDATA 'Programs\SaveTrace\SaveTrace.exe'
+    $exe=Join-Path $env:LOCALAPPDATA 'Programs\Chronoaeris\Chronoaeris.exe'
     if($shortcut.TargetPath -ne $exe -or $shortcut.Arguments -or $shortcut.IconLocation -ne "$exe,0"){throw 'Unexpected shortcut'}
 }else{
     $exe=(Resolve-Path -LiteralPath $Executable).Path
 }
-if([IO.Path]::GetFileName($exe) -ne 'SaveTrace.exe'){throw 'SaveTrace required'}
+if([IO.Path]::GetFileName($exe) -ne 'Chronoaeris.exe'){throw 'CHRONOAERIS required'}
 $rows=@()
 foreach($cycle in 1..$Cycles){
-    $cache=[IO.Directory]::CreateTempSubdirectory('SaveTrace-Profile-').FullName
+    $cache=[IO.Directory]::CreateTempSubdirectory('CHRONOAERIS-Profile-').FullName
     $previousCache=$env:DOTNET_BUNDLE_EXTRACT_BASE_DIR
     try{
         if($DesktopShortcut){$env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$cache}
@@ -71,7 +71,7 @@ foreach($cycle in 1..$Cycles){
     }finally{
         if($DesktopShortcut){$env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$previousCache}
         $resolved=(Resolve-Path -LiteralPath $cache).Path
-        if([IO.Path]::GetDirectoryName($resolved) -eq [IO.Path]::GetTempPath().TrimEnd('\') -and [IO.Path]::GetFileName($resolved).StartsWith('SaveTrace-Profile-')){
+        if([IO.Path]::GetDirectoryName($resolved) -eq [IO.Path]::GetTempPath().TrimEnd('\') -and [IO.Path]::GetFileName($resolved).StartsWith('CHRONOAERIS-Profile-')){
             Remove-Item -LiteralPath $resolved -Recurse -Force
         }
     }

@@ -271,7 +271,7 @@ public partial class MainWindow : Window
     private void ApplyTheme()
     {
         foreach (var (id,dark,light) in new[]{
-            ("RailSurface","#05192F","#05192F"),("Orbit","#60A5FA","#3574BA"),
+            ("RailSurface","#01051B","#01051B"),("Orbit","#60A5FA","#3574BA"),
             ("Canvas","#06182B","#F7FAFC"),("Line","#2B4059","#DCE4EE"),("Ink","#EEF6FD","#14243B"),
             ("Surface","#0D263D","#FFFFFF"),("Wash","#17384E","#EFF4F9"),("Muted","#B2CBDE","#576B83"),
             ("Blue","#A3CCFF","#285793"),("BlueWash","#203F60","#E7F2FF"),
@@ -281,6 +281,14 @@ public partial class MainWindow : Window
             ("SelectedRow","#0C474F","#DCF6F0"),("Pale","#1C4147","#E2F7F2"),("Quiet","#091F33","#F7F9FC"),
             ("Rule","#21354D","#EDF1F6"),("Accent","#40E7CE","#006F66")})
             Application.Current.Resources[id]=BrushOf(_dark?dark:light);
+        var relief = new ImageBrush(new System.Windows.Media.Imaging.BitmapImage(
+            new Uri(_dark ? "pack://application:,,,/Chronoaeris;component/Assets/SearchReliefDark.png"
+                          : "pack://application:,,,/Chronoaeris;component/Assets/SearchReliefLight.png")))
+        {
+            Stretch = Stretch.Uniform
+        };
+        if (relief.CanFreeze) relief.Freeze();
+        Application.Current.Resources["SearchEmptyRelief"] = relief;
         if (DataContext is Workspace w) w.RefreshTheme();
     }
 
@@ -292,7 +300,7 @@ public partial class MainWindow : Window
         if (_global) _global=!UnregisterHotKey(handle,34);
         else if (!RegisterHotKey(handle,34,0x4003,70))
         {
-            MessageBox.Show(this,_english?"Shortcut unavailable":"Raccourci indisponible","SaveTrace");
+            MessageBox.Show(this,_english?"Shortcut unavailable":"Raccourci indisponible","CHRONOAERIS");
         }
         else _global=true;
         UpdateRail();

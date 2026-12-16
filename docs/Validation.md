@@ -19,7 +19,7 @@ dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --filesyst
 dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/demo
 ./scripts/Apply-LocalUpdate.ps1 -SelfTest
 ./scripts/Publish.ps1
-./scripts/Measure-Portable.ps1 -Isolated -Executable release/SaveTrace.exe -Output artifacts/startup.json
+./scripts/Measure-Portable.ps1 -Isolated -Executable release/Chronoaeris.exe -Output artifacts/startup.json
 ```
 
 | Set | TP | FP | TN | FN | Precision | Recall | F1 |

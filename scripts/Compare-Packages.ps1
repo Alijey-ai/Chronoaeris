@@ -11,5 +11,5 @@ foreach($name in $Variants){
     if($LASTEXITCODE){ throw "Build failed for $name" }
     $size=(Get-ChildItem -LiteralPath $output -File -Recurse|Measure-Object Length -Sum).Sum
     "$name $size bytes"
-    & "$PSScriptRoot/Measure-Interactive.ps1" -Executable "$output/SaveTrace.exe" -Output "$output.json"
+    & "$PSScriptRoot/Measure-Interactive.ps1" -Executable "$output/Chronoaeris.exe" -Output "$output.json"
 }

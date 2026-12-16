@@ -1,8 +1,8 @@
-SAVETRACE THIRD-PARTY NOTICES
-Windows x64 qualification inventory, 3.0.0-rc.5
+CHRONOAERIS THIRD-PARTY NOTICES
+Windows x64, 3.0.0-rc.6. Reference inventory from 3.0.0-rc.5.
 
-Original SaveTrace source and original project documentation use MIT.
-The SaveTrace master image, banner, emblem, icon, splash, header and branded
+Original CHRONOAERIS source and original project documentation use MIT.
+The CHRONOAERIS master image, banner, emblem, icon, splash, header and branded
 screenshots retain separate rights. Confirm public reproduction before release.
 
 The indexed source tree includes no explicit third-party NuGet references and

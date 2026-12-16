@@ -32,15 +32,15 @@ public static class ProjectRecovery
         if(rows.Length is 0 or >5001) throw new ArgumentException("1–5001");
         Destinations.Validate(parent,rows.Where(f=>f.Available && f.Choice!=Decision.Rejected).Select(f=>f.Item));
         token.ThrowIfCancellationRequested();
-        string root=Path.Combine(parent,"SaveTrace-"+Guid.NewGuid().ToString("N"));
+        string root=Path.Combine(parent,"CHRONOAERIS-"+Guid.NewGuid().ToString("N"));
         if(Directory.Exists(root)) throw new IOException("Destination");
         LocalPaths.CreateSafeDirectory(root);
         var paths=new List<string>();
-        string report=Path.Combine(root,"SaveTrace.txt");
+        string report=Path.Combine(root,"CHRONOAERIS.txt");
         using var stream=new FileStream(report,FileMode.CreateNew,FileAccess.Write,FileShare.Read);
         using var log=new StreamWriter(stream,Encoding.UTF8){AutoFlush=true};
         string T(string fr,string en)=>english?en:fr;
-        log.WriteLine("SaveTrace · UTC "+DateTime.UtcNow.ToString("O"));
+        log.WriteLine("CHRONOAERIS · UTC "+DateTime.UtcNow.ToString("O"));
         int missing=0;
         foreach(var row in rows)
         {

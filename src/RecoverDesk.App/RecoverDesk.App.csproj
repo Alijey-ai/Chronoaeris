@@ -3,19 +3,19 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
-    <AssemblyName>SaveTrace</AssemblyName>
+    <AssemblyName>Chronoaeris</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets/RecoverDesk.ico</ApplicationIcon>
-    <Description>SaveTrace — The File Time Machine</Description>
-    <AssemblyTitle>SaveTrace — The File Time Machine</AssemblyTitle>
+    <ApplicationIcon>Assets/Chronoaeris.ico</ApplicationIcon>
+    <Description>CHRONOAERIS — The File Time Machine</Description>
+    <AssemblyTitle>CHRONOAERIS — The File Time Machine</AssemblyTitle>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../RecoverDesk.Core/RecoverDesk.Core.csproj" />
     <InternalsVisibleTo Include="RecoverDesk.UiChecks" />
     <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
-    <Resource Include="Assets/RecoverDesk.ico;Assets/Header.png;Assets/Emblem.png;Assets/Splash.png" />
+    <Resource Include="Assets/Chronoaeris.ico;Assets/Header.png;Assets/Emblem.png;Assets/Splash.png;Assets/SearchReliefLight.png;Assets/SearchReliefDark.png" />
   </ItemGroup>
-  <Target Name="SaveTraceBundleInventory" DependsOnTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle"
+  <Target Name="CHRONOAERISBundleInventory" DependsOnTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle"
           Condition="'$(InventoryPath)' != ''">
     <WriteLinesToFile File="$(InventoryPath)" Lines="@(FilesToBundle->'%(FullPath)|%(RelativePath)|%(NuGetPackageId)|%(NuGetPackageVersion)')" Overwrite="true" Encoding="UTF-8"/>
   </Target>

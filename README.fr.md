@@ -1,14 +1,16 @@
-<p align="center"><img src="docs/brand/SaveTrace.png" width="350" alt="SaveTrace — The File Time Machine"></p>
+<p align="center"><img src="docs/brand/Chronoaeris.png" width="350" alt="CHRONOAERIS — The File Time Machine"></p>
 
 [![Local Windows x64 build](docs/brand/build.svg)](docs/Validation.md) [![Core regression tests](docs/brand/tests.svg)](docs/Validation.md)
 
-# SaveTrace 3.0.0-rc.5
+# CHRONOAERIS 3.0.0-rc.6
 
 **Find. Trace. Recover. Preserve.**
 
+Préversion locale en attente de vérification de la marque et des droits de diffusion. Utilisez le SBOM livré avec cet exécutable. Le raccourci Chronoaeris.lnk conserve le profil RecoverDesk. La version est visible dans Paramètres → À propos.
+
 ## Dossier de qualification
 
-[Notes de version](RELEASE-NOTES.fr.md) · [Fonctions, formats et systèmes de fichiers](SUPPORT.fr.md) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM CycloneDX](docs/rc5/sbom.cdx.json) · [Sécurité](SECURITY.md) · [Contributions](CONTRIBUTING.md)
+[Notes de version](RELEASE-NOTES.fr.md) · [Fonctions, formats et systèmes de fichiers](SUPPORT.fr.md) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM archivé rc.5](docs/rc5/sbom.cdx.json) · [Sécurité](SECURITY.md) · [Contributions](CONTRIBUTING.md)
 
 Contrôlez d’abord l’empreinte de l’archive sur un poste Windows x64 sain. Conservez toutes les notices. Le moteur .NET est intégré. La [validation sur un Windows 11 vierge](docs/rc5/Windows-11.md) reste à effectuer. La précision, le rappel et le score F1 de 100 % se rapportent uniquement au lot synthétique de 2 520 paires. Les [empreintes de reproduction](docs/rc5/reproduction.txt) permettent de contrôler le code du test et ses sorties. Les essais sur supports physiques dédiés restent à effectuer. La licence MIT couvre le code et la documentation d’origine. Les droits de publication de la marque et la redistribution du binaire Microsoft embarqué restent distincts. Voir les [mentions complètes](THIRD-PARTY-NOTICES.txt).
 
@@ -22,7 +24,7 @@ Retrouvez un fichier, suivez les traces de ses versions et comparez les copies d
 
 [Validation locale](docs/Validation.md) · [Formats et limites](docs/Support.md) · [Design](docs/Design.md) · [Roadmap](docs/Roadmap.md) · [MIT pour le code original](LICENSE)
 
-Pour tester l’exécutable autonome, extrayez le paquet complet sur un poste sain, comparez le résultat de `Get-FileHash .\SaveTrace.exe` avec `SHA256.txt`, puis ouvrez SaveTrace.exe.
+Pour tester l’exécutable autonome, extrayez le paquet complet sur un poste sain, comparez le résultat de `Get-FileHash .\Chronoaeris.exe` avec `SHA256.txt`, puis ouvrez Chronoaeris.exe.
 
 ## Langue et apparence
 
@@ -30,9 +32,9 @@ Les nouveaux profils démarrent en anglais et en thème clair. En bas du volet, 
 
 ## Avant de commencer
 
-Utilisez le raccourci **SaveTrace** du Bureau sur un disque sain. Sans index, choisissez les dossiers qui vous intéressent. Une nouvelle sélection remplace la liste précédente. L’analyse se déroule en arrière-plan. **Couverture** montre les racines, les exclusions et les surveillances actives. La commande **Effacer l’index** du menu **…** supprime les métadonnées de recherche. Les requêtes restent en mémoire pendant la session.
+Utilisez le raccourci **CHRONOAERIS** du Bureau sur un disque sain. Sans index, choisissez les dossiers qui vous intéressent. Une nouvelle sélection remplace la liste précédente. L’analyse se déroule en arrière-plan. **Couverture** montre les racines, les exclusions et les surveillances actives. La commande **Effacer l’index** du menu **…** supprime les métadonnées de recherche. Les requêtes restent en mémoire pendant la session.
 
-Ne démarrez jamais Windows ou SaveTrace depuis le disque physique à préserver. Même le lancement du fichier unique peut écrire dans le cache Windows. Sur une autre machine saine, travaillez sur une copie. Déclarez `$env:SAVETRACE_INVESTIGATION='1'` avant toute commande pour bloquer l’installation, les écritures applicatives et la surveillance. L’argument `--forensic` restreint la session de l’application. Il ne remplace ni un bloqueur matériel d’écriture ni un poste sain. Aucun mécanisme ne détermine seul quels supports font l’objet d’une expertise.
+Ne démarrez jamais Windows ou CHRONOAERIS depuis le disque physique à préserver. Même le lancement du fichier unique peut écrire dans le cache Windows. Sur une autre machine saine, travaillez sur une copie. Déclarez `$env:SAVETRACE_INVESTIGATION='1'` avant toute commande pour bloquer l’installation, les écritures applicatives et la surveillance. L’argument `--forensic` restreint la session de l’application. Il ne remplace ni un bloqueur matériel d’écriture ni un poste sain. Aucun mécanisme ne détermine seul quels supports font l’objet d’une expertise.
 
 ## Enquête sur un fichier
 
@@ -74,7 +76,7 @@ Le contenu s’extrait à la demande dans un cache mémoire borné. Décochez **
 3. **Time Machine** regroupe la sélection courante, des résultats de l’index, la corbeille de l’utilisateur, le coffre, les résultats de récupération et les traces importées. Pour les sauvegardes automatiques, commencez par une analyse rapide. Sélectionnez un dossier File History ou un cliché déjà rendu accessible. Les correspondances de nom ne prouvent pas une filiation.
 4. **Protection** configure les emplacements surveillés, le coffre, les exclusions, la durée et le quota. Elle cible les sauvegardes reconnues des applications prises en charge. Elle ne constitue pas une sauvegarde intégrale du disque.
 
-Ne lancez aucun fichier douteux. Les données physiquement écrasées ou éliminées par TRIM ne sont pas restaurables par SaveTrace. [Compilation](docs/Compilation.md) · [Roadmap](docs/Roadmap.md).
+Ne lancez aucun fichier douteux. Les données physiquement écrasées ou éliminées par TRIM ne sont pas restaurables par CHRONOAERIS. [Compilation](docs/Compilation.md) · [Roadmap](docs/Roadmap.md).
 
 ## Aperçu avec données de test
 

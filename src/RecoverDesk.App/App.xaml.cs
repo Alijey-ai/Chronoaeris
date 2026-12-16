@@ -27,15 +27,18 @@ public partial class App : Application
 
         // A read-only, isolated startup measurement never activates or closes a user session.
         bool profile=e.Args is ["--profile-startup"];
-        bool measuring=profile || e.Args is ["--measure-startup"];
+        bool trayProbe=e.Args is ["--measure-tray"] or ["--measure-tray","--tray"];
+        bool measuring=profile || trayProbe || e.Args is ["--measure-startup"];
+        const string trayProbeTitle="CHRONOAERIS · Tray test";
         string id = Convert.ToHexString(SHA256.HashData(Encoding.Unicode.GetBytes(LocalPaths.StateDirectory.ToUpperInvariant())));
-        if(measuring) id+="-Measure-"+Environment.ProcessId;
+        if(trayProbe) id+="-TrayTest";
+        else if(measuring) id+="-Measure-"+Environment.ProcessId;
         _instance = new Mutex(true, @"Local\RecoverDesk-" + id, out bool first);
         if (!first)
         {
             if (!e.Args.Contains("--tray", StringComparer.OrdinalIgnoreCase))
             {
-                var previous = FindWindow(null, "SaveTrace");
+                var previous = FindWindow(null, trayProbe ? trayProbeTitle : "CHRONOAERIS");
                 if (previous != IntPtr.Zero)
                     PostMessage(previous, global::RecoverDesk.App.MainWindow.ActivateMessage, IntPtr.Zero, IntPtr.Zero);
             }
@@ -43,7 +46,7 @@ public partial class App : Application
             return;
         }
 
-        var state=measuring?Path.Combine(Path.GetTempPath(),"SaveTrace-Measure-"+Guid.NewGuid().ToString("N")):LocalPaths.StateDirectory;
+        var state=measuring?Path.Combine(Path.GetTempPath(),"CHRONOAERIS-Measure-"+Guid.NewGuid().ToString("N")):LocalPaths.StateDirectory;
         bool showSplash = (!measuring || profile) && !Investigation.Active && !e.Args.Contains("--tray",StringComparer.OrdinalIgnoreCase);
         var splash = showSplash ? new SplashScreen(typeof(App).Assembly,"assets/splash.png") : null;
         splash?.Show(false);
@@ -70,7 +73,7 @@ public partial class App : Application
         }
         long windowReady=StartupProbe.Now;
         if(profile) StartupProbe.Observe(window,entry,settingsReady,windowReady);
-        else if(measuring){window.Title="SaveTrace · Measure";window.ContentRendered+=(_,_)=>window.IsHitTestVisible=false;}
+        else if(measuring){window.Title=trayProbe ? trayProbeTitle : "CHRONOAERIS · Measure";window.ContentRendered+=(_,_)=>window.IsHitTestVisible=false;}
         var dialogs = new WorkspaceDialogs(window);
         var workspace = new Workspace(dialogs, store, settings);
         _window = window;
@@ -118,16 +121,16 @@ public partial class App : Application
     private void CreateTray()
     {
         if (_tray is not null) { _tray.Visible = true; return; }
-        using var embedded = GetResourceStream(new Uri("pack://application:,,,/Assets/RecoverDesk.ico")).Stream;
+        using var embedded = GetResourceStream(new Uri("pack://application:,,,/Assets/Chronoaeris.ico")).Stream;
         _trayIcon = new System.Drawing.Icon(embedded);
         var menu = new System.Windows.Forms.ContextMenuStrip();
-        menu.Items.Add("Ouvrir SaveTrace", null, (_, _) => Dispatcher.BeginInvoke(ShowWindow));
+        menu.Items.Add("Ouvrir CHRONOAERIS", null, (_, _) => Dispatcher.BeginInvoke(ShowWindow));
         menu.Items.Add("Quitter", null, (_, _) => Dispatcher.BeginInvoke(Quit));
         menu.Opening+=(_,_)=>{
-            menu.Items[0].Text=UiText.Pick("Ouvrir SaveTrace","Open SaveTrace");
+            menu.Items[0].Text=UiText.Pick("Ouvrir CHRONOAERIS","Open CHRONOAERIS");
             menu.Items[1].Text=UiText.Pick("Quitter","Quit");
         };
-        _tray = new() { Icon = _trayIcon, Text = "SaveTrace", ContextMenuStrip = menu, Visible = true };
+        _tray = new() { Icon = _trayIcon, Text = "CHRONOAERIS", ContextMenuStrip = menu, Visible = true };
         _tray.DoubleClick += (_, _) => Dispatcher.BeginInvoke(ShowWindow);
     }
 

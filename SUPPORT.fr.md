@@ -1,8 +1,8 @@
-# SaveTrace · Matrice de prise en charge
+# CHRONOAERIS · Matrice de prise en charge
 
 Les vérifications de la rc.5 portent sur des cas de laboratoire. Une entrée de journal ou une signature peut subsister alors que les données du fichier ont disparu.
 
-| Fonction | Ce que fait SaveTrace | Limite de qualification |
+| Fonction | Ce que fait CHRONOAERIS | Limite de qualification |
 |---|---|---|
 | Recherche et index | Fichiers locaux accessibles, noms Unicode, filtres, contenu facultatif et doublons | L’index peut être décalé. F5 actualise la couverture. Les droits Windows et les exclusions s’appliquent. |
 | Récupération | Recherche de copies existantes, sauvegardes, corbeille et versions déjà accessibles | Les fichiers verrouillés, déplacés ou absents peuvent être ignorés. Aucun téléchargement automatique. |

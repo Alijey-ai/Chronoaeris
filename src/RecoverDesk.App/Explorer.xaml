@@ -105,7 +105,7 @@
                     <Button x:Name="CoverageButton" DockPanel.Dock="Right" Click="CoverageClick" Tag="{StaticResource IconDisk}" VerticalAlignment="Center" Style="{StaticResource TextButton}" Foreground="{DynamicResource Muted}"/>
                     <TextBlock x:Name="Status" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
                 </DockPanel>
-                <Grid Grid.Row="1" Margin="0,0,0,6">
+                <Grid Grid.Row="1" Margin="0,0,0,6" SizeChanged="ResizeEmptyEmblem">
                     <DataGrid x:Name="Table" SizeChanged="TableSizeChanged" IsReadOnly="True" AutoGenerateColumns="False" EnableRowVirtualization="True"
                         VirtualizingPanel.VirtualizationMode="Recycling" SelectionMode="Extended" SelectionChanged="Selected"
                         ScrollViewer.CanContentScroll="True" HeadersVisibility="Column" RowHeight="41" BorderThickness="0,1,0,0"
@@ -135,12 +135,14 @@
                             </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <StackPanel x:Name="Empty" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,31,12,0">
-                        <Border Width="102" Height="102" CornerRadius="24" Background="#051B33" HorizontalAlignment="Center">
-                            <Image Source="Assets/Emblem.png" Width="96" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="SaveTrace"/>
-                        </Border>
-                        <TextBlock x:Name="EmptyTitle" FontWeight="SemiBold" FontSize="18" Margin="0,13,0,6" TextAlignment="Center" TextWrapping="Wrap"/>
-                        <TextBlock x:Name="EmptyDetail" MaxWidth="370" TextAlignment="Center" TextWrapping="Wrap" LineHeight="20" Foreground="{DynamicResource Muted}"/>
+                    <StackPanel x:Name="Empty" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,30,20,0">
+                        <Border x:Name="EmptyEmblem" Background="{DynamicResource SearchEmptyRelief}" Width="184" Height="157"
+                                HorizontalAlignment="Center" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock x:Name="EmptyTitle" FontWeight="SemiBold" FontSize="24" Margin="0,18,0,7"
+                                   TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="EmptyDetail" MaxWidth="420" MaxHeight="66" TextAlignment="Center"
+                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" LineHeight="22"
+                                   Foreground="{DynamicResource Muted}"/>
                     </StackPanel>
                 </Grid>
             </Grid>

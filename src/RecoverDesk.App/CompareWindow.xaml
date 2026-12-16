@@ -1,6 +1,6 @@
 <Window x:Class="RecoverDesk.App.CompareWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SaveTrace  ·  Smart Compare" Width="960" Height="596" MinWidth="680" MinHeight="430"
- WindowStartupLocation="CenterOwner" Foreground="{DynamicResource Ink}" Background="{DynamicResource Canvas}" ShowInTaskbar="False" Icon="Assets/RecoverDesk.ico">
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CHRONOAERIS  ·  Smart Compare" Width="960" Height="596" MinWidth="680" MinHeight="430"
+ WindowStartupLocation="CenterOwner" Foreground="{DynamicResource Ink}" Background="{DynamicResource Canvas}" ShowInTaskbar="False" Icon="Assets/Chronoaeris.ico">
  <Grid Background="{DynamicResource Canvas}"><DockPanel Margin="22">
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
         <CheckBox x:Name="OnlyChanges" DockPanel.Dock="Right" Click="Refresh" VerticalAlignment="Center"/>

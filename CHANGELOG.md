@@ -1,4 +1,10 @@
-# SaveTrace
+# CHRONOAERIS
+
+## 3.0.0-rc.6 · 2026-12-16 · Local brand migration
+
+- Applied the approved CHRONOAERIS artwork to the shell, tray, splash, About dialog and both themes. Added the embossed Search state.
+- Tested the new shortcut in isolation before retiring its predecessor. Retained the previous executable and shared profile, vault, index and startup setting.
+- Public distribution remains on hold pending trademark and distribution review.
 
 ## 3.0.0-rc.5 · Repository preparation
 

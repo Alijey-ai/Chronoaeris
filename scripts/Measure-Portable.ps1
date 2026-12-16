@@ -9,8 +9,8 @@ $exe = (Resolve-Path -LiteralPath $Executable).Path
 $isolatedCache = Join-Path ([IO.Path]::GetTempPath()) ('RecoverDesk-Benchmark-' + [guid]::NewGuid().ToString('N'))
 $runLog = @()
 if ($env:SAVETRACE_INVESTIGATION -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','User') -or [Environment]::GetEnvironmentVariable('SAVETRACE_INVESTIGATION','Machine')) { throw 'Investigation' }
-if(!$Isolated -and (Get-Process SaveTrace -ErrorAction SilentlyContinue)){throw 'Session active. Utiliser -Isolated.'}
-$title=if($Isolated){'SaveTrace · Measure'}else{'SaveTrace'}
+if(!$Isolated -and (Get-Process Chronoaeris,SaveTrace -ErrorAction SilentlyContinue)){throw 'Session active. Utiliser -Isolated.'}
+$title=if($Isolated){'CHRONOAERIS · Measure'}else{'CHRONOAERIS'}
 try {
     for ($i = 0; $i -lt 4; $i++) {
         $info = [Diagnostics.ProcessStartInfo]::new($exe)

@@ -22,10 +22,10 @@ $entries=foreach($line in Get-Content -LiteralPath $Inventory){
         $entry.version=$packageVersion
     }
     if(!$entry.group){
-        if($file -notin 'singlefilehost.exe','SaveTrace.dll','SaveTrace.runtimeconfig.json','RecoverDesk.Core.dll','SaveTrace.deps.json','SaveTrace.r2r.dll'){throw "Unmapped bundle component $name"}
+        if($file -notin 'singlefilehost.exe','Chronoaeris.dll','Chronoaeris.runtimeconfig.json','RecoverDesk.Core.dll','Chronoaeris.deps.json','Chronoaeris.r2r.dll'){throw "Unmapped bundle component $name"}
         $entry.version=$version
     }
-    if($file -eq 'SaveTrace.r2r.dll'){
+    if($file -eq 'Chronoaeris.r2r.dll'){
         $entry.description='Composite ReadyToRun image of the managed inputs in this bundle. Retain the original framework notices.'
     }
     if($file -eq 'singlefilehost.exe'){ $entry.description='Application host patched with the product resources and integrated .NET runtime' }
@@ -34,28 +34,28 @@ $entries=foreach($line in Get-Content -LiteralPath $Inventory){
     }elseif($file -eq 'D3DCompiler_47_cor3.dll'){
         $entry.licenses=@(@{license=@{name='Microsoft Windows SDK License';url='https://learn.microsoft.com/legal/windows-sdk/license'}})
     }elseif($entry.group){$entry.licenses=@(@{license=@{id='MIT'}})}
-    elseif($file -eq 'SaveTrace.r2r.dll'){
-        $entry.licenses=@(@{license=@{name='Composite image - SaveTrace internal evaluation and embedded framework terms per THIRD-PARTY.md'}})
+    elseif($file -eq 'Chronoaeris.r2r.dll'){
+        $entry.licenses=@(@{license=@{name='Composite image - CHRONOAERIS internal evaluation and embedded framework terms per THIRD-PARTY.md'}})
     }else{
-        $entry.licenses=@(@{license=@{name='SaveTrace internal evaluation - see LICENSE'}})
+        $entry.licenses=@(@{license=@{name='CHRONOAERIS internal evaluation - see LICENSE'}})
     }
     $entry
 }
-if($entries.Count -lt 10 -or 'singlefilehost.exe' -notin $entries.name -or 'System.Private.CoreLib.dll' -notin $entries.name -or 'SaveTrace.dll' -notin $entries.name){throw 'Incomplete inventory'}
+if($entries.Count -lt 10 -or 'singlefilehost.exe' -notin $entries.name -or 'System.Private.CoreLib.dll' -notin $entries.name -or 'Chronoaeris.dll' -notin $entries.name){throw 'Incomplete inventory'}
 if(@($entries.'bom-ref' | Sort-Object -Unique).Count -ne $entries.Count){throw 'Duplicate SBOM reference'}
 foreach($entry in $entries){
     if(!$entry.licenses -or $entry.hashes[0].content -notmatch '^[a-f0-9]{64}$'){throw "Incomplete component $($entry.name)"}
 }
 $document=[ordered]@{
     bomFormat='CycloneDX';specVersion='1.6';version=1
-    metadata=@{component=@{type='application';name='SaveTrace';version=$version;'bom-ref'='SaveTrace.exe';licenses=@(@{license=@{name='SaveTrace internal evaluation and bundled third-party terms'}});hashes=@(@{alg='SHA-256';content=$Hash})}}
+    metadata=@{component=@{type='application';name='CHRONOAERIS';version=$version;'bom-ref'='Chronoaeris.exe';licenses=@(@{license=@{name='CHRONOAERIS internal evaluation and bundled third-party terms'}});hashes=@(@{alg='SHA-256';content=$Hash})}}
     components=@($entries|Sort-Object name)
 }
 $document | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $Output 'sbom.cdx.json') -Encoding utf8
 $notices=New-Item -ItemType Directory -Force -Path (Join-Path $Output 'licenses')
 Get-ChildItem -LiteralPath (Join-Path $root 'licenses') -File | Copy-Item -Destination $notices.FullName -Force
-foreach($file in 'THIRD-PARTY.md','LICENSE','RELEASE-NOTES.md'){
+foreach($file in 'THIRD-PARTY.md','THIRD-PARTY-NOTICES.txt','LICENSE','LICENSE-INVENTORY.md','RELEASE-NOTES.md','RELEASE-NOTES.fr.md'){
     Copy-Item -LiteralPath (Join-Path $root $file) -Destination (Join-Path $Output $file) -Force
 }
 $brand=New-Item -ItemType Directory -Force -Path (Join-Path $Output 'docs/brand')
-Copy-Item -LiteralPath (Join-Path $root 'docs/brand/SaveTrace.png') -Destination $brand.FullName -Force
+Copy-Item -LiteralPath (Join-Path $root 'docs/brand/Chronoaeris.png') -Destination $brand.FullName -Force

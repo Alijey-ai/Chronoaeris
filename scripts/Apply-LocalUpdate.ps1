@@ -13,13 +13,14 @@ function Assert-SafeDeployment {
 }
 Assert-SafeDeployment
 $legacy = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\RecoverDesk\RecoverDesk.exe'
-$install = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\SaveTrace'
+$previousApp = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\SaveTrace\SaveTrace.exe'
+$install = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\Chronoaeris'
 $updates = Join-Path $install 'Updates'
-$target = Join-Path $install 'SaveTrace.exe'
+$target = Join-Path $install 'Chronoaeris.exe'
 $pending = Join-Path $updates 'pending.sha256'
 $helper = Join-Path $updates 'Apply-LocalUpdate.ps1'
 $runKey = 'Software\Microsoft\Windows\CurrentVersion\Run'
-$runValue = 'SaveTrace.LocalUpdate'
+$runValue = 'Chronoaeris.LocalUpdate'
 $systemShell = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
 $workerArgs = '-NoP -NonI -W Hidden -Exec RemoteSigned -File "{0}" -Worker' -f $helper
 $startupCommand = '"{0}" {1}' -f $systemShell, $workerArgs
@@ -61,7 +62,7 @@ function Invoke-Locked([scriptblock]$Action) {
     try {
         try { $held = $deploymentMutex.WaitOne([TimeSpan]::FromMinutes(2)) }
         catch [Threading.AbandonedMutexException] { $held = $true }
-        if (!$held) { throw 'Un autre deploiement RecoverDesk detient le verrou.' }
+        if (!$held) { throw 'Un autre deploiement CHRONOAERIS detient le verrou.' }
         & $Action
     } finally {
         if ($held) { $deploymentMutex.ReleaseMutex() }
@@ -119,42 +120,71 @@ function Set-RetryOnSignIn([bool]$Enabled) {
     } finally { $registry.Dispose() }
 }
 
-function Set-DesktopShortcut {
+# Exercise the exact shortcut in an isolated session before retiring the old link.
+# The test argument is supplied by ShellExecute and never persisted in the shortcut.
+function Test-ShortcutLaunch([string]$Path) {
+    $probe = Start-Process -FilePath $Path -ArgumentList '--measure-startup' -PassThru
+    try {
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        do {
+            Start-Sleep -Milliseconds 120
+            $probe.Refresh()
+            if ($probe.HasExited) { throw 'Fin prematuree du test du raccourci.' }
+            if ($probe.Path -eq $target -and $probe.MainWindowTitle -eq ('CHRONOAERIS ' + [char]183 + ' Measure') -and $probe.Responding) {
+                Write-Host "PASS isolated launch and responsive window: $Path"
+                return
+            }
+        } while ($timer.Elapsed.TotalSeconds -lt 30)
+        throw 'Le raccourci ne lance pas la version attendue.'
+    } finally {
+        if ($probe -and !$probe.HasExited -and $probe.Path -eq $target -and $probe.MainWindowTitle -eq ('CHRONOAERIS ' + [char]183 + ' Measure')) {
+            if (!$probe.CloseMainWindow() -or !$probe.WaitForExit(10000) -or $probe.ExitCode -ne 0) {
+                throw 'Fermeture du test impossible.'
+            }
+        }
+    }
+}
+
+function Set-DesktopShortcut([bool]$TestLaunch = $false) {
     $desktop = [Environment]::GetFolderPath('DesktopDirectory')
     if (![IO.Directory]::Exists($desktop)) { throw 'Le dossier Bureau de cet utilisateur est introuvable.' }
-    $linkPath = Join-Path $desktop 'SaveTrace.lnk'
+    $linkPath = Join-Path $desktop 'Chronoaeris.lnk'
     $commonDesktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
     if ($commonDesktop -and $commonDesktop -ne $desktop -and
-        [IO.File]::Exists((Join-Path $commonDesktop 'SaveTrace.lnk'))) {
-        throw 'Un raccourci RecoverDesk existe deja sur le Bureau public.'
+        [IO.File]::Exists((Join-Path $commonDesktop 'Chronoaeris.lnk'))) {
+        throw 'Un raccourci CHRONOAERIS existe deja sur le Bureau public.'
     }
 
     $shell = New-Object -ComObject WScript.Shell
     if ([IO.File]::Exists($linkPath)) {
         $existing = $shell.CreateShortcut($linkPath)
         if ($existing.TargetPath -eq $target -and !$existing.Arguments -and
-            $existing.WorkingDirectory -eq $install -and ($existing.IconLocation -replace ',\s*0$') -eq $target) { return }
+            $existing.WorkingDirectory -eq $install -and ($existing.IconLocation -replace ',\s*0$') -eq $target -and $existing.Description -eq 'CHRONOAERIS') {
+            if ($TestLaunch) { Test-ShortcutLaunch $linkPath }
+            return
+        }
     }
-    $draft = Join-Path $desktop ('.recoverdesk-' + [guid]::NewGuid().ToString('N') + '.lnk')
+    $draft = Join-Path $updates ('.recoverdesk-' + [guid]::NewGuid().ToString('N') + '.lnk')
     try {
         $link = $shell.CreateShortcut($draft)
         $link.TargetPath = $target
         $link.Arguments = ''
         $link.WorkingDirectory = $install
         $link.IconLocation = "$target,0"
-        $link.Description = 'SaveTrace'
+        $link.Description = 'CHRONOAERIS'
         $link.Save()
         $saved = $shell.CreateShortcut($draft)
-        if ($saved.TargetPath -ne $target -or ($saved.IconLocation -replace ',\s*0$') -ne $target) {
+        if ($saved.TargetPath -ne $target -or $saved.Arguments -or $saved.WorkingDirectory -ne $install -or ($saved.IconLocation -replace ',\s*0$') -ne $target) {
             throw 'Le raccourci n a pas pu etre valide.'
         }
+        Test-ShortcutLaunch $draft
         Set-AtomicFile $draft $linkPath
     } finally { [IO.File]::Delete($draft) }
 }
 
 function Get-RunningInstallation {
-    foreach ($process in @(Get-Process -Name RecoverDesk,SaveTrace -ErrorAction SilentlyContinue)) {
-        if ($process.Path -eq $target -or $process.Path -eq $legacy) { $process }
+    foreach ($process in @(Get-Process -Name RecoverDesk,SaveTrace,Chronoaeris -ErrorAction SilentlyContinue)) {
+        if ($process.Path -eq $target -or $process.Path -eq $legacy -or $process.Path -eq $previousApp) { $process }
     }
 }
 
@@ -167,11 +197,11 @@ function Install-Pending {
     $package = Join-Path $updates "$expected.stage"
     if (![IO.File]::Exists($package)) {
         if ([IO.File]::Exists($target) -and (Get-Sha256 $target) -eq $expected) {
-            # The last worker committed the executable before it could remove the manifest.
-            [IO.File]::Delete($pending)
-            return 'Installed'
+            # Recover an interrupted shortcut transition even if the binary already moved.
+            if ($SelfTest) { [IO.File]::Delete($pending); return 'Installed' }
+            Copy-Verified $target $package $expected
         }
-        throw 'Le binaire prepare est introuvable. Le fichier installe est conserve.'
+        else { throw 'Le binaire prepare est introuvable. Le fichier installe est conserve.' }
     }
     if ((Get-Sha256 $package) -ne $expected) {
         throw 'Le binaire prepare a change. Le fichier installe est conserve.'
@@ -179,12 +209,19 @@ function Install-Pending {
 
     if ($SelfTest) { throw 'Unexpected desktop action during self-test' }
     $desktop = [Environment]::GetFolderPath('DesktopDirectory')
-    $link = Join-Path $desktop 'SaveTrace.lnk'
-    $old = Join-Path $desktop 'RecoverDesk.lnk'
+    $link = Join-Path $desktop 'Chronoaeris.lnk'
     $shell = New-Object -ComObject WScript.Shell
-    $migrate = [IO.File]::Exists($old) -and $shell.CreateShortcut($old).TargetPath -eq $legacy
+    $retire = @()
+    foreach ($oldExe in @($previousApp, $legacy)) {
+        $name = [IO.Path]::GetFileNameWithoutExtension($oldExe) + '.lnk'
+        $old = Join-Path $desktop $name
+        if ([IO.File]::Exists($old) -and $shell.CreateShortcut($old).TargetPath -eq $oldExe) {
+            $retire += [pscustomobject]@{Source=$old; Backup=(Join-Path $updates $name)}
+        }
+    }
+    $migrate = $retire.Count -gt 0
     if ([IO.File]::Exists($link) -and $shell.CreateShortcut($link).TargetPath -ne $target) {
-        throw 'Le nom SaveTrace est deja utilise par un autre raccourci.'
+        throw 'Le nom CHRONOAERIS est deja utilise par un autre raccourci.'
     }
     # A repeat validation of the installed build must keep the last distinct rollback copy.
     if (!$migrate -and [IO.File]::Exists($target) -and (Get-Sha256 $target) -eq $expected) {
@@ -194,36 +231,46 @@ function Install-Pending {
         return 'Installed'
     }
     $prior = Join-Path $updates 'previous.exe'
-    if ([IO.File]::Exists($target)) { Copy-Verified $target $prior (Get-Sha256 $target) }
+    $hadTarget = [IO.File]::Exists($target)
+    if ($hadTarget) { Copy-Verified $target $prior (Get-Sha256 $target) }
     $code = [RecoverDesk.LocalFileInstall]::Replace($package, $target)
     if ($code -eq 32 -or $code -eq 33 -or ($code -eq 5 -and @(Get-RunningInstallation).Count -gt 0)) {
         return 'Locked'
     }
     if ($code) { throw [ComponentModel.Win32Exception]::new($code) }
 
-    $moved = $false
+    $moved = @()
     $hadLink = [IO.File]::Exists($link)
     $savedLink = Join-Path $updates 'previous.lnk'
-    $oldLink = Join-Path $updates 'RecoverDesk.lnk'
+    $linkBackedUp = $false
     $registry = $null
     $changedRun = $false
     try {
         if ((Get-Sha256 $target) -ne $expected) { throw 'Echec SHA-256 apres installation.' }
-        if ($hadLink) { Copy-Verified $link $savedLink (Get-Sha256 $link) }
-        if ($migrate) { Set-AtomicFile $old $oldLink; $moved = $true }
-        Set-DesktopShortcut
+        if ($hadLink) {
+            Copy-Verified $link $savedLink (Get-Sha256 $link)
+            $linkBackedUp = $true
+        }
+        Set-DesktopShortcut $true
         $registry = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($runKey, $true)
-        if ($registry -and $registry.GetValue('RecoverDesk') -eq ('"{0}" --tray' -f $legacy)) {
-            $registry.SetValue('RecoverDesk', ('"{0}" --tray' -f $target), [Microsoft.Win32.RegistryValueKind]::String)
-            $changedRun = $true
+        if ($registry) {
+            $oldRun = $registry.GetValue('RecoverDesk')
+            if ($oldRun -in @(('"{0}" --tray' -f $legacy), ('"{0}" --tray' -f $previousApp))) {
+                $registry.SetValue('RecoverDesk', ('"{0}" --tray' -f $target), [Microsoft.Win32.RegistryValueKind]::String)
+                $changedRun = $true
+            }
+        }
+        foreach ($item in $retire) {
+            Set-AtomicFile $item.Source $item.Backup
+            $moved += $item
         }
     } catch {
-        if ($changedRun) { $registry.SetValue('RecoverDesk', ('"{0}" --tray' -f $legacy)) }
-        if ($moved) { Set-AtomicFile $oldLink $old }
+        if ($changedRun) { $registry.SetValue('RecoverDesk', $oldRun) }
+        foreach ($item in $moved) { Set-AtomicFile $item.Backup $item.Source }
         if (!$hadLink) { [IO.File]::Delete($link) }
-        elseif ([IO.File]::Exists($savedLink)) { Set-AtomicFile $savedLink $link }
+        elseif ($linkBackedUp) { Set-AtomicFile $savedLink $link }
         Set-AtomicFile $target $package
-        if ([IO.File]::Exists($prior)) { Set-AtomicFile $prior $target }
+        if ($hadTarget) { Set-AtomicFile $prior $target }
         throw
     } finally {
         if ($registry) { $registry.Dispose() }
@@ -244,9 +291,10 @@ function Clear-RetryRegistration {
 
 try {
     if ($SelfTest) {
-        $updates = [IO.Directory]::CreateTempSubdirectory('SaveTrace-UpdateTest-').FullName
+        $updates = [IO.Directory]::CreateTempSubdirectory('CHRONOAERIS-UpdateTest-').FullName
         $target = Join-Path $updates 'installed.test'
         $legacy = Join-Path $updates 'legacy.test'
+        $previousApp = Join-Path $updates 'prior.test'
         $pending = Join-Path $updates 'pending.sha256'
         $source = Join-Path $updates 'new.test'
         try {
@@ -272,7 +320,13 @@ try {
             foreach ($path in @($target,$package,$pending,$source)) {
                 if ($path -and (Split-Path -Parent $path) -eq $updates) { [IO.File]::Delete($path) }
             }
-            [IO.Directory]::Delete($updates,$false)
+            for ($attempt=0; ; $attempt++) {
+                try { [IO.Directory]::Delete($updates,$false); break }
+                catch [IO.IOException] {
+                    if ($attempt -ge 5) { throw }
+                    Start-Sleep -Milliseconds 150
+                }
+            }
         }
         return
     }

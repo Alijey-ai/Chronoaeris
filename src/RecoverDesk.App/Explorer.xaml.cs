@@ -32,6 +32,7 @@ public partial class Explorer : UserControl
     {
         InitializeComponent();
         _timer.Tick+=Tick;
+        Loaded += (_, _) => RefreshEmptyState();
         DataContextChanged+=(_,e)=>{
             if(e.OldValue is Workspace old) old.VaultUpdated-=VaultChanged;
             if(e.NewValue is Workspace next) next.VaultUpdated+=VaultChanged;
@@ -39,13 +40,67 @@ public partial class Explorer : UserControl
     }
 
     private void VaultChanged(){if(!_stopped && Shield){Describe();RunQuery();}}
+    private bool _indexing, _loadingIndex, _reliefShown;
+    private string? _indexError, _queryError;
+
+    private void ResizeEmptyEmblem(object sender, SizeChangedEventArgs e)
+    {
+        EmptyEmblem.Width = Math.Clamp((e.NewSize.Height - 118) * 1.18, 74, 184);
+        EmptyEmblem.Height = Math.Ceiling(EmptyEmblem.Width * 486 / 571);
+    }
+
+    private void RefreshEmptyState()
+    {
+        bool empty = Table.Items.Count == 0;
+        Empty.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        bool noIndex = _coverage is null && !_historicalSearch;
+        string? error = _queryError ?? (!_historicalSearch ? _indexError : null);
+        bool initial = Search && noIndex && error is null && !_indexing && !_loadingIndex &&
+            string.IsNullOrWhiteSpace(Query.Text) && string.IsNullOrWhiteSpace(Extension.Text) &&
+            Kind.SelectedIndex <= 0 && Size.SelectedIndex <= 0 && Date.SelectedIndex <= 0 &&
+            Hidden.IsChecked != true && Fuzzy.IsChecked != true && RegexMode.IsChecked != true && TextMode.IsChecked != true;
+        bool relief = empty && initial && !SystemParameters.HighContrast;
+        EmptyEmblem.Visibility = relief ? Visibility.Visible : Visibility.Collapsed;
+
+        if (relief && !_reliefShown && IsLoaded)
+        {
+            _reliefShown = true;
+            if (Owner is MainWindow { ReducedMotion: false })
+                EmptyEmblem.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(
+                    .70, 1, TimeSpan.FromMilliseconds(170)) { FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+        }
+
+        (EmptyTitle.Text, EmptyDetail.Text) = (Search, _indexing, _loadingIndex, error, initial, noIndex, Deep) switch
+        {
+            (true, true, _, _, _, _, _) => (T("Indexation en cours", "Indexing in progress"),
+                T("Les fichiers restent en place. Les résultats apparaîtront dès que l’index sera prêt.",
+                  "Files remain in place. Results will appear when the index is ready.")),
+            (true, _, true, _, _, _, _) => (T("Ouverture de l’index", "Opening your index"),
+                T("Recherche d’un index local existant.", "Checking for an existing local index.")),
+            (true, _, _, { } message, _, _, _) => (T("Recherche indisponible", "Search unavailable"), message),
+            (true, _, _, _, true, _, _) => (T("Votre espace de recherche", "Your search space"),
+                T("Choisissez des dossiers pour créer votre premier index. Les fichiers restent en place.",
+                  "Select folders to create your first index. Files remain in place.")),
+            (true, _, _, _, _, true, _) => (T("Aucun dossier indexé", "No indexed folders"),
+                T("Choisissez les dossiers à inclure dans la recherche.", "Select folders to include in the search.")),
+            (_, _, _, _, _, _, true) => (T("Aucun fragment ou journal affiché", "No fragments or records displayed"),
+                T("Sélectionnez une copie de travail sur un disque sain.", "Select a working copy on a safe disk.")),
+            _ => (T("Aucun résultat", "No results"), T("Essayez un autre terme ou modifiez les filtres.",
+                "Try another term or change the filters."))
+        };
+    }
+
     public async void Start(string storage)
     {
         if (Investigation.Active) { ((MainWindow)Owner).Navigate("Deep"); return; }
         _index=new(storage);
+        _loadingIndex = true;
+        RefreshEmptyState();
         try
         {
             var snapshot=await Task.Run(_index.Load);
+            _indexError = null;
+            _loadingIndex = false;
             if (_stopped || snapshot==null || _coverage!=null || _work!=null) return;
             _coverage=snapshot;
             Describe();
@@ -58,7 +113,17 @@ public partial class Explorer : UserControl
             _reconcileAt=Environment.TickCount64+60_000;
             _timer.Start();
         }
-        catch(Exception e) { Status.Text=T("Index illisible. Resélectionnez les dossiers. ","Unreadable index. Select folders again. ")+e.Message; }
+        catch(Exception e)
+        {
+            if (_stopped) return;
+            _indexError = T("Index illisible. Resélectionnez les dossiers.", "Unreadable index. Select folders again.");
+            Status.Text = _indexError + " " + e.Message;
+        }
+        finally
+        {
+            _loadingIndex = false;
+            if (!_stopped) RefreshEmptyState();
+        }
     }
 
     internal void Change(string page,bool english,bool keep=false)
@@ -168,13 +233,7 @@ public partial class Explorer : UserControl
         var layout=ColumnLayout.Read(Table);
         Table.ItemsSource=rows;
         ColumnLayout.ApplySort(Table,layout);
-        Empty.Visibility=rows.Length==0 ? Visibility.Visible : Visibility.Collapsed;
-        EmptyTitle.Text=Search && !_historicalSearch && _coverage==null?T("Votre espace de recherche","Your search space"):
-            Deep?T("Aucun fragment ou journal affiché","No fragments or records displayed"):T("Aucun résultat","No results");
-        EmptyDetail.Text=Search && !_historicalSearch && _coverage==null ? T("Choisissez les dossiers à indexer pour retrouver vos fichiers par nom, type ou contenu.",
-            "Select folders to create your first index. Files remain in place.") :
-            Deep?T("Sélectionnez une copie de travail sur un disque sain.","Select a working copy on a safe disk."):
-            T("Essayez un autre terme ou modifiez les filtres.","Try another term or change the filters.");
+        RefreshEmptyState();
         Twins.IsEnabled=_coverage!=null && _work==null;
         Refresh.IsEnabled=_work==null && (!Search || _coverage!=null);
         Status.Text=$"{rows.Length:N0} "+(rows.Length==1?T("résultat","result"):T("résultats","results"))+status;
@@ -225,6 +284,7 @@ public partial class Explorer : UserControl
         using var cts=new CancellationTokenSource();
         _query=cts;
         var token=cts.Token;
+        _queryError = null;
         UpdateFilters();
         Hint.Visibility=Query.Text.Length==0 ? Visibility.Visible : Visibility.Collapsed;
         try
@@ -289,7 +349,15 @@ public partial class Explorer : UserControl
             ShowRows(matches.Items.Select(i=>Evidence.Existing(i,i.Folder?T("Dossier","Folder"):T("Présent","Existing"))),status);
         }
         catch(OperationCanceledException) { }
-        catch(Exception e) { if(IsCase) { _findings=[]; DisplayCase(); Notify(e.Message); } else ShowRows([]," · "+e.Message); }
+        catch(Exception e)
+        {
+            if (IsCase) { _findings=[]; DisplayCase(); Notify(e.Message); }
+            else
+            {
+                if (Search) _queryError = e.Message;
+                ShowRows([], " · " + e.Message);
+            }
+        }
         finally { if (_query==cts) { _query=null; if (_work==null) BusyState(false); } }
     }
 
@@ -311,7 +379,13 @@ public partial class Explorer : UserControl
         Mft.IsEnabled=DeepFolder.IsEnabled=Partition.IsEnabled=Choose.IsEnabled=Twins.IsEnabled=Refresh.IsEnabled=Clear.IsEnabled=false;
         try { await action(cts.Token); cts.Token.ThrowIfCancellationRequested(); if(announce) Notify(T("Opération terminée","Operation complete")); }
         catch(OperationCanceledException) { Notify(T("Opération annulée","Cancelled")); }
-        catch(Exception e) { Status.Text=e.Message; Notify(e.Message); }
+        catch(Exception e)
+        {
+            if (_indexing) _indexError = T("Impossible de créer l’index. Vérifiez les dossiers sélectionnés.",
+                "The index could not be built. Check the selected folders.");
+            Status.Text=e.Message;
+            Notify(e.Message);
+        }
         finally
         {
             _work=null;
@@ -324,9 +398,22 @@ public partial class Explorer : UserControl
         }
     }
 
-    internal Task Reindex(string[] roots,bool announce=false) => Work(async token=>
+    internal async Task Reindex(string[] roots, bool announce = false)
     {
-        if (_index==null || Investigation.Active) return;
+        if (_index is null || _work is not null || _stopped || Investigation.Active) return;
+        _indexing = true;
+        RefreshEmptyState();
+        try { await Work(token => BuildIndex(roots, token), announce); }
+        finally
+        {
+            _indexing = false;
+            if (!_stopped) RefreshEmptyState();
+        }
+    }
+
+    private async Task BuildIndex(string[] roots, CancellationToken token)
+    {
+        if (_index is null) return;
         var excluded=Model.Profile.Exclusions.Append(Model.Profile.VaultPath).ToArray();
         string label=T("Indexation… ","Indexing… ");
         Activity.Text=label;
@@ -340,11 +427,12 @@ public partial class Explorer : UserControl
         catch { next.Dispose(); throw; }
         _watch?.Dispose();
         _watch=next;
+        _indexError = null;
         _reconcileAt=0;
         _timer.Start();
         Describe();
         RunQuery();
-    },announce);
+    }
 
     private async void Tick(object? sender, EventArgs e)
     {
@@ -500,6 +588,7 @@ public partial class Explorer : UserControl
                     _timer.Stop();
                     _watch?.Dispose(); _watch=null;
                     _coverage=null;
+                    _indexError=null;
                     _choices.Clear();
                     _pin=null;
                     _history.Clear();
@@ -532,12 +621,12 @@ public partial class Explorer : UserControl
 
     private void CoverageClick(object sender,RoutedEventArgs e)
     {
-        if (_coverage==null) { MessageBox.Show(Owner,Info.Text,"SaveTrace"); return; }
+        if (_coverage==null) { MessageBox.Show(Owner,Info.Text,"CHRONOAERIS"); return; }
         var c=_coverage;
         MessageBox.Show(Owner,Info.Text+"\n"+string.Join("\n",c.Roots.Take(12))+"\n"+
             T("Surveillance active","Active watches")+$" · {_watch?.Active??0}/{c.Roots.Length}\n"+
             T("Exclusions (extrait)","Exclusions (sample)")+"\n"+string.Join("\n",c.Exclusions.Take(10))+
-            "\n"+T("Liens, données hors ligne, coffre et accès refusés sont ignorés.","Links, offline items, vaults and denied locations are skipped."),"SaveTrace");
+            "\n"+T("Liens, données hors ligne, coffre et accès refusés sont ignorés.","Links, offline items, vaults and denied locations are skipped."),"CHRONOAERIS");
     }
 
     private void Selected(object sender,SelectionChangedEventArgs args)=>UpdateSelection();
@@ -597,7 +686,7 @@ public partial class Explorer : UserControl
             if (Investigation.Active || !Search || _historicalSearch || Table.SelectedItem is not Evidence { Current:{} item } || !SearchAccess.Readable(item)) return;
             var path=folder?Path.GetDirectoryName(item.Path)!:item.Path;
             if (!folder && !item.Folder && MessageBox.Show(Owner,T("Ouvrir uniquement si vous faites confiance à ce fichier.","Open only if you trust this file.")+
-                "\n"+path,"SaveTrace",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes) return;
+                "\n"+path,"CHRONOAERIS",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes) return;
             Process.Start(new ProcessStartInfo(path){UseShellExecute=true});
         }
         catch(Exception error) { Status.Text=error.Message; }

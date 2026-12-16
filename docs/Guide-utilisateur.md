@@ -2,11 +2,11 @@
 
 ## Retrouver un document
 
-1. Ouvrez **Récupération** dans SaveTrace. **Analyse rapide** examine les emplacements de récupération trouvés pour AutoCAD, Office et Acrobat, ainsi que des dossiers temporaires Windows.
+1. Ouvrez **Récupération** dans CHRONOAERIS. **Analyse rapide** examine les emplacements de récupération trouvés pour AutoCAD, Office et Acrobat, ainsi que des dossiers temporaires Windows.
 2. Pour rechercher dans un projet, choisissez **Choisir un dossier**. Pour combiner plusieurs dossiers ou lecteurs locaux, choisissez **Analyse complète**, sélectionnez-les puis lancez l’analyse. L’analyse descend dans les sous-dossiers accessibles.
 3. Utilisez les filtres AutoCAD, Excel, PDF ou Word, la recherche par nom, le type de fichier, la période et l’état de récupération. **Effacer** réinitialise les filtres.
 4. Sélectionnez des lignes avec **Ctrl** ou **Maj**. **Tout sélectionner** sélectionne les lignes affichées. **Voir les versions** affiche les copies associées par ordre de modification et repère la plus récente. **Ouvrir l’emplacement** ouvre le dossier source dans l’Explorateur.
-5. Cliquez sur **Récupérer**, puis confirmez la destination configurée ou choisissez un autre dossier. SaveTrace génère un nom disponible. Par exemple, `Plan (1).dwg` est utilisé si `Plan.dwg` existe déjà.
+5. Cliquez sur **Récupérer**, puis confirmez la destination configurée ou choisissez un autre dossier. CHRONOAERIS génère un nom disponible. Par exemple, `Plan (1).dwg` est utilisé si `Plan.dwg` existe déjà.
 
 **F5** lance l’analyse rapide. **Ctrl+F** place le curseur dans la recherche. **Échap** annule une analyse ou une copie en cours. Les résultats détectés et les copies déjà vérifiées restent disponibles.
 
@@ -29,9 +29,9 @@ Pour une sauvegarde propriétaire d’Acrobat, relancez Acrobat ou ouvrez le PDF
 
 1. Dans **Paramètres**, ajoutez les dossiers de sauvegarde automatique que vous souhaitez surveiller.
 2. Vérifiez la destination, le dossier parent du coffre, la durée de conservation et le quota. Le coffre utilise le sous-dossier `RecoverDesk-Vault`. Les données y sont lisibles par les comptes qui disposent des droits Windows correspondants.
-3. Activez **Activer la protection automatique** et enregistrez. Une fois la protection activée, réduire ou fermer la fenêtre place SaveTrace dans la zone de notification. Vous pouvez rouvrir la fenêtre ou quitter SaveTrace depuis cette icône.
-4. Cochez séparément **Lancer SaveTrace au démarrage de Windows** si vous souhaitez conserver cette protection après un redémarrage. Si vous déplacez l’exécutable, désactivez puis réactivez ce réglage depuis son nouvel emplacement.
+3. Activez **Activer la protection automatique** et enregistrez. Une fois la protection activée, réduire ou fermer la fenêtre place CHRONOAERIS dans la zone de notification. Vous pouvez rouvrir la fenêtre ou quitter CHRONOAERIS depuis cette icône.
+4. Cochez séparément **Lancer CHRONOAERIS au démarrage de Windows** si vous souhaitez conserver cette protection après un redémarrage. Si vous déplacez l’exécutable, désactivez puis réactivez ce réglage depuis son nouvel emplacement.
 
-La protection fonctionne tant que SaveTrace est lancé. La rétention retire les versions authentifiées du coffre selon leur âge ou lorsque leur stockage dépasse le quota. Changer de dossier parent ouvre un autre coffre. Sélectionnez l’ancien dossier parent pour revoir ses versions.
+La protection fonctionne tant que CHRONOAERIS est lancé. La rétention retire les versions authentifiées du coffre selon leur âge ou lorsque leur stockage dépasse le quota. Changer de dossier parent ouvre un autre coffre. Sélectionnez l’ancien dossier parent pour revoir ses versions.
 
-L’analyse et la surveillance respectent les permissions Windows. Pour cette analyse de sauvegardes, les lecteurs réseau, les jonctions et les contenus hors connexion sont ignorés. SaveTrace recherche les fichiers encore présents sur le système de fichiers.
+L’analyse et la surveillance respectent les permissions Windows. Pour cette analyse de sauvegardes, les lecteurs réseau, les jonctions et les contenus hors connexion sont ignorés. CHRONOAERIS recherche les fichiers encore présents sur le système de fichiers.

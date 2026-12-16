@@ -1,4 +1,4 @@
-# Architecture · SaveTrace 3
+# Architecture · CHRONOAERIS 3
 
 The Windows UI orchestrates local operations through RecoverDesk.Core. The assembly and state directory names preserve compatibility with earlier releases. The application runs as the current user. There is no privileged indexer, upload service or remote model.
 

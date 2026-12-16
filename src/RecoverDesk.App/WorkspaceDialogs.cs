@@ -195,9 +195,9 @@ internal sealed class WorkspaceDialogs(Window owner) : IWorkspaceDialogs
             throw new IOException(UiText.Pick("Windows a refusé la modification des applications de démarrage.","Windows denied the startup change."));
         }
         if (!enabled) { key.DeleteValue("RecoverDesk", throwOnMissingValue: false); return; }
-        string exe = Environment.ProcessPath ?? throw new IOException(UiText.Pick("L’exécutable SaveTrace est introuvable.","SaveTrace executable not found."));
-        if (!Path.GetFileName(exe).Equals("SaveTrace.exe", StringComparison.OrdinalIgnoreCase))
-            throw new IOException(UiText.Pick("Utilisez l’exécutable SaveTrace pour activer le démarrage Windows.","Use the SaveTrace executable to enable startup with Windows."));
+        string exe = Environment.ProcessPath ?? throw new IOException(UiText.Pick("L’exécutable CHRONOAERIS est introuvable.","CHRONOAERIS executable not found."));
+        if (!Path.GetFileName(exe).Equals("Chronoaeris.exe", StringComparison.OrdinalIgnoreCase))
+            throw new IOException(UiText.Pick("Utilisez l’exécutable CHRONOAERIS pour activer le démarrage Windows.","Use the CHRONOAERIS executable to enable startup with Windows."));
         key.SetValue("RecoverDesk", $"\"{exe}\" --tray", RegistryValueKind.String);
     }
 

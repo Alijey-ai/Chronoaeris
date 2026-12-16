@@ -8,7 +8,7 @@ internal static class StartupProbe
     internal static long Now => (long)(System.Diagnostics.Stopwatch.GetTimestamp() * (1000d / System.Diagnostics.Stopwatch.Frequency));
     internal static void Observe(MainWindow window,long entry,long settings,long constructed)
     {
-        window.Title="SaveTrace · Profile";
+        window.Title="CHRONOAERIS · Profile";
         window.ContentRendered+=Rendered;
         async void Rendered(object? sender,EventArgs args)
         {

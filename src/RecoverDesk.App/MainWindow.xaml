@@ -1,15 +1,15 @@
 <Window x:Class="RecoverDesk.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:RecoverDesk.App"
-        Style="{StaticResource {x:Type Window}}" Title="SaveTrace" Width="1200" Height="760" MinWidth="1000" MinHeight="620"
-        Icon="Assets/RecoverDesk.ico" WindowStartupLocation="CenterScreen">
+        Style="{StaticResource {x:Type Window}}" Title="CHRONOAERIS" Width="1200" Height="760" MinWidth="1000" MinHeight="620"
+        Icon="Assets/Chronoaeris.ico" WindowStartupLocation="CenterScreen">
     <DockPanel Background="{DynamicResource Canvas}">
         <Border DockPanel.Dock="Left" Background="{DynamicResource RailSurface}" Width="220" x:Name="Rail" ClipToBounds="True">
             <DockPanel Margin="8,6,8,6">
                 <StackPanel DockPanel.Dock="Top">
                     <Image x:Name="Logo" Source="Assets/Header.png" Height="144" Width="204" Stretch="Uniform"
-                           RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="SaveTrace — The File Time Machine"/>
+                           RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="CHRONOAERIS — The File Time Machine"/>
                     <Image x:Name="CompactLogo" Source="Assets/Emblem.png" Width="40" Height="40" Visibility="Collapsed"
-                           RenderOptions.BitmapScalingMode="HighQuality" ToolTip="SaveTrace — The File Time Machine"/>
+                           RenderOptions.BitmapScalingMode="HighQuality" ToolTip="CHRONOAERIS — The File Time Machine"/>
                     <Grid Margin="0,2,0,2" Height="34">
                         <TextBlock x:Name="NavTitle" Margin="12,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="11" Foreground="#91A9C4"/>
                         <Button x:Name="RailToggle" Style="{StaticResource RailAction}" Width="40" MinHeight="34" HorizontalAlignment="Right"

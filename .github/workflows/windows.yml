@@ -27,7 +27,7 @@ jobs:
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release -p:PublicRelease=true
       - run: ./scripts/Publish.ps1 -PublicRelease
       - run: |
-          $hash = (Get-FileHash release/SaveTrace.exe).Hash
+          $hash = (Get-FileHash release/Chronoaeris.exe).Hash
           $bom = Get-Content release/sbom.cdx.json -Raw | ConvertFrom-Json
           if ($bom.metadata.component.hashes[0].content -ne $hash) { throw 'Invalid SBOM hash' }
       - if: startsWith(github.ref, 'refs/tags/v')

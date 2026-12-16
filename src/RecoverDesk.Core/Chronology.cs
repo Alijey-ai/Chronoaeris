@@ -43,7 +43,7 @@ public sealed record Moment(Finding Finding,EventType Type,DateTime? Stamp,bool 
         if(Stamp==null) return en?"Date unavailable":"Date inconnue";
         if(Type==EventType.Deleted && Item.Source.StartsWith("MFT")) return en?"Last change, deletion time unknown":"Dernière modification, suppression non datée";
         if(Inferred) return en?"Inferred · modification time":"Hypothèse · date de modification";
-        if(Type is EventType.Preserved or EventType.Recovered) return en?"Recorded by SaveTrace":"Consignée par SaveTrace";
+        if(Type is EventType.Preserved or EventType.Recovered) return en?"Recorded by CHRONOAERIS":"Consignée par CHRONOAERIS";
         if(Finding.Trace || Finding.Deleted) return en?"Recorded timestamp":"Horodatage enregistré";
         return en?"Filesystem timestamp · mutable":"Date du système de fichiers · modifiable";
     }

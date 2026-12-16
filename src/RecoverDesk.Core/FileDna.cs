@@ -11,6 +11,7 @@ public sealed record Fingerprint(string Hash, string Signature, string Structure
     IReadOnlyDictionary<string,string> Properties, string Sample, bool Limited,HashSet<ulong> Identifiers,HashSet<ulong> Families)
 {
     internal ulong[] Landmarks { get; init; } = [];
+    internal ulong[] OfficeRows { get; init; } = [];
 }
 
 public sealed record DocumentSnapshot(Fingerprint Dna, byte[] Bytes, DocumentParts Parts);
@@ -118,7 +119,7 @@ public static class FileDna
                 series.Add(Digest(word[..j]+"#"+word[k..]));
         }
         return new(new(hash,parts.Format,structure,integrity,blocks.ToArray(),phrases,parts.Metadata,
-            content[..Math.Min(content.Length,2000)],parts.Limited,ids,series) { Landmarks=Landmarks.Extract(parts,data,token) },data,parts);
+            content[..Math.Min(content.Length,2000)],parts.Limited,ids,series) { Landmarks=Landmarks.Extract(parts,data,token), OfficeRows=OfficeRows.Extract(parts,token) },data,parts);
     }
 }
 
@@ -148,6 +149,11 @@ public static class Relationships
             if(!incompatible && ((!overlap.LocalOnly && shared>=5 && shared*2>=Math.Max(x.Phrases.Count,y.Phrases.Count)) ||
                 (anchors>=4 && anchors*4>=largest*3 && (shared>=2 || (anchors>=12 && anchors==largest && x.Signature==y.Signature)))))
             { possible=true; facts.Add($"{shared} "+T("séquences communes de 4 mots","shared 4-word sequences")); }
+            if(!incompatible && x.Signature==y.Signature && OfficeRows.Match(x,y))
+            {
+                possible=true;
+                facts.Add(T("Séries structurées et lignes de contenu communes","Matching structured series and full content rows"));
+            }
             if(overlap.Match)
             {
                 possible=true;

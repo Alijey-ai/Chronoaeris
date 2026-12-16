@@ -46,7 +46,11 @@ public static class ProjectRecovery
         {
             if(token.IsCancellationRequested) { log.WriteLine(T("Interrompu","Interrupted")); token.ThrowIfCancellationRequested(); }
             var e=row.Item;
-            log.WriteLine("\n"+e.Name+" | "+e.Source+" | "+row.Strength(english)+" | "+row.Link.Reason);
+            static string Clean(string text) => text.Replace('\n',' ').Replace('\r',' ').Replace('|','/');
+            log.WriteLine("\n"+Clean(e.Name)+" | "+Clean(e.Source)+" | "+row.Strength(english)+" | "+Clean(row.Link.Reason));
+            foreach(var moment in Chronology.Build([row],token))
+                log.WriteLine($"  {moment.Label(english)} | {moment.Stamp?.ToUniversalTime().ToString("O") ?? "—"} | {moment.Reliability(english)}");
+            log.WriteLine($"  {row.Choice} | {e.Length} B | {Clean(e.Path)}");
             if(row.Choice==Decision.Rejected) {log.WriteLine(T("Exclu","Excluded"));continue;}
             if(!row.Available) { missing++; log.WriteLine(row.Failure??row.State(english));continue; }
             try

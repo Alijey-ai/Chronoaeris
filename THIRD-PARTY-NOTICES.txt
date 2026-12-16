@@ -1,5 +1,5 @@
 CHRONOAERIS THIRD-PARTY NOTICES
-Windows x64, 3.0.0-rc.7. Historical reference inventory from 3.0.0-rc.5.
+Windows x64, 3.0.0-rc.8. Historical reference inventory from 3.0.0-rc.5.
 The source ZIP includes no runtime. Smart Shield uses AES-GCM and HKDF from
 .NET, ProtectedData from the Windows Desktop framework and DPAPI from Windows.
 No password library or separately vendored cryptographic code was added.

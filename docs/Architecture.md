@@ -49,3 +49,7 @@ The scanner groups up to 32 paths per batch and merges candidates in enumeration
 ## Vault boundary
 
 Smart Shield passes stable local candidates to Vault. VaultKeys selects a DPAPI-protected generation. VaultCipher authenticates a bounded encrypted manifest and ordered frames with AES-GCM. A fresh salt and prefix are generated per write. File DNA reads a verified frame stream. Recovery writes only to an explicit destination and verifies the final hash. Legacy reads keep the v1 layout intact. A restartable import reuses only verified entries. The local search index is separate and readable. See [the format and rollback guide](Encryption.md).
+
+## rc.8
+
+The secondary Office signal is bounded and independent of full-hash identity. Tied or unknown dates cannot establish replacement order. Project exports retain the evidence class and user decisions. The workspace rejects stale comparison results. The index can choose the smallest compatible set of candidate pages. [Vault boundaries](Vault-review.md)

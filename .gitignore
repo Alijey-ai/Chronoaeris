@@ -18,6 +18,7 @@ TestResults/
 /publish/
 **/RecoverDesk-Vault/
 **/RecoverDesk-Vault.v2/
+**/RecoverDesk-Vault.pre-migration/
 *.dpapi
 **/Updates/
 **/RecoverDesk - Fichiers récupérés/

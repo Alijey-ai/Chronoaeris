@@ -16,6 +16,7 @@ public static class SmartCompare
         void Add(string key,string? x,string? y,bool all=false)
         {
             if(!all && x==y) return;
+            token.ThrowIfCancellationRequested();
             if(result.Count>6000){limited=true;return;}
             result.Add(new(key,x??"—",y??"—",x!=y));
         }
@@ -24,7 +25,8 @@ public static class SmartCompare
         Add(T("Octets","Bytes"),first.Length.ToString(),second.Length.ToString(),true);
         Add(T("Date source","Source date"),first.LocalTime?.ToString("g"),second.LocalTime?.ToString("g"),true);
         foreach(var key in a.Dna.Properties.Keys.Union(b.Dna.Properties.Keys))
-            Add(key,a.Dna.Properties.GetValueOrDefault(key),b.Dna.Properties.GetValueOrDefault(key),true);
+            Add(key,a.Dna.Properties.GetValueOrDefault(key),b.Dna.Properties.GetValueOrDefault(key),
+                !key.StartsWith("↕ ") && !key.StartsWith("¶ ") && !key.StartsWith("PDF · "));
         long count=-1;
         if(first.Length==a.Bytes.Length && second.Length==b.Bytes.Length)
         {
@@ -46,7 +48,7 @@ public static class SmartCompare
                 {
                     token.ThrowIfCancellationRequested();
                     for(int i=0;i<left.w;i++)
-                        if(!a.Bytes.AsSpan(left.offset+j*left.stride+3*i,3).SequenceEqual(b.Bytes.AsSpan(right.offset+j*right.stride+3*i,3))) pixels++;
+                        if(!a.Bytes.AsSpan(left.offset+(left.top?j:left.h-1-j)*left.stride+3*i,3).SequenceEqual(b.Bytes.AsSpan(right.offset+(right.top?j:right.h-1-j)*right.stride+3*i,3))) pixels++;
                 }
                 Add("Pixels Δ","0",pixels.ToString(),true);
             }
@@ -94,13 +96,15 @@ public static class SmartCompare
     }
 
     private static string Sample(byte[] bytes,int start)=>Convert.ToHexString(bytes.AsSpan(start,Math.Min(8,bytes.Length-start)));
-    private static (int w,int h,int offset,int stride)? Bmp(ReadOnlySpan<byte> b)
+    private static (int w,int h,int offset,int stride,bool top)? Bmp(ReadOnlySpan<byte> b)
     {
         if(b.Length<54 || !b.StartsWith("BM"u8) || ReadInt32LittleEndian(b[14..])!=40 ||
             ReadUInt16LittleEndian(b[28..])!=24 || ReadInt32LittleEndian(b[30..])!=0 || ReadUInt16LittleEndian(b[26..])!=1) return null;
         int w=ReadInt32LittleEndian(b[18..]),h=ReadInt32LittleEndian(b[22..]),offset=ReadInt32LittleEndian(b[10..]);
-        if(w is <=0 or >32768 || h is <=0 or >32768 || offset<54) return null;
+        if(w is <=0 or >32768 || h is 0 or < -32768 or >32768 || offset<54) return null;
+        bool top=h<0;
+        h=Math.Abs(h);
         int stride=(w*3+3)&~3;
-        return offset+(long)h*stride<=b.Length?(w,h,offset,stride):null;
+        return offset+(long)h*stride<=b.Length?(w,h,offset,stride,top):null;
     }
 }

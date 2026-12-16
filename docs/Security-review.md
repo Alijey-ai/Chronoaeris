@@ -26,3 +26,7 @@ The qualification found no outstanding critical or high-severity defect in the e
 - Medium operational risk. Loss of DPAPI material can prevent recovery. Verify full backups separately. Pinned imports need additional space. File associations may execute active content when explicitly opened from a live search. Do not open untrusted documents. Recovery never launches a copy.
 - Low residual exposure. Aggregate status files, entry sizes and modification times are visible. A crash can leave encrypted stages or a readable restore draft in a destination. Diagnostic output may include local paths.
 - Reviewed the local access boundary, registry startup setting, temporary writes, passive Office and archive parsing, cancellation, transfer verification and public export guard. No independent penetration test, isolated offline machine run, cryptographic certification or attack-resistance guarantee is implied.
+
+## rc.8 review
+
+[Vault assessment and reproduction](Vault-review.md). Keep the local update directory private. SHA-256 checks integrity against a trusted build, without publisher authentication. Treat exported reports, indexed paths and logs as sensitive. Passive parsers do not establish document safety. Use synthetic inputs in a disposable profile.

@@ -12,7 +12,8 @@ internal sealed class VaultKeys : IDisposable
     private static ReadOnlySpan<byte> Context => "CHRONOAERIS/v2/keys"u8;
     private readonly byte[] _keys;
     public int Generation => _keys.Length / 32;
-    private VaultKeys(byte[] keys) => _keys = keys;
+    public string Identity { get; }
+    private VaultKeys(byte[] keys, string identity = "") { _keys = keys; Identity = identity; }
     public void Dispose() => CryptographicOperations.ZeroMemory(_keys);
     internal ReadOnlySpan<byte> Get(int generation)
     {
@@ -58,7 +59,7 @@ internal sealed class VaultKeys : IDisposable
         try
         {
             byte[] keys = ProtectedData.Unprotect(envelope, Context.ToArray(), DataProtectionScope.CurrentUser);
-            if (keys.Length is >= 32 and <= 32768 && keys.Length % 32 == 0) return new(keys);
+            if (keys.Length is >= 32 and <= 32768 && keys.Length % 32 == 0) return new(keys,Convert.ToHexString(SHA256.HashData(envelope)));
             CryptographicOperations.ZeroMemory(keys);
         }
         catch (CryptographicException) { throw Unavailable(); }
@@ -91,7 +92,7 @@ internal sealed class VaultKeys : IDisposable
         bool owned = false;
         try
         {
-            using (var output = new FileStream(stage, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            using (var output = LocalPaths.PrivateFile(stage))
             {
                 owned = true;
                 output.Write(bytes);

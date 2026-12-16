@@ -1,4 +1,4 @@
-# CHRONOAERIS 3.0.0-rc.7 — The File Time Machine
+# CHRONOAERIS 3.0.0-rc.8 — The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
@@ -8,14 +8,16 @@ Préversion publique en code source pour Windows x64. [Compiler et tester](READM
 
 Explorez les dossiers choisis, comparez les révisions avec File DNA et Smart Compare, puis suivez les événements dans Time Machine. Vérifiez les relations proposées avant toute récupération de projet. Smart Shield conserve les versions futures des fichiers surveillés. Les deux thèmes et les interfaces française et anglaise sont disponibles.
 
-Smart Shield chiffre désormais les nouvelles versions et leurs métadonnées avec AES-256-GCM. Les paramètres permettent la vérification, la rotation des clés DPAPI et la migration sans écriture dans v1. Les trois imports synthétiques ont été restaurés après une interruption. Huit copies d’intégration ont conservé leurs empreintes. [Procédure et limites](docs/Encryption.md)
+Avant les imports, Smart Shield vérifie une copie chiffrée distincte avec son propre trousseau sur le même disque. Prévoyez deux copies supplémentaires et une sauvegarde hors ligne. La chronologie exige des dates distinctes pour suggérer un remplacement. La comparaison couvre davantage de structures Office, certains textes PDF, les décomptes DXF et les pixels BMP. Les paramètres permettent la vérification, la rotation des clés DPAPI et la migration sans écriture dans v1. Les trois imports synthétiques ont été restaurés après une interruption. Huit copies d’intégration ont conservé leurs empreintes. [Procédure et limites](docs/Encryption.md)
+
+File DNA reste expérimental. Sur un lot Office synthétique distinct, DOCX et XLSX comptent chacun 450 vrais positifs, 500 vrais négatifs, aucun faux positif et 50 faux négatifs (précision 100 %, rappel 90 %, F1 94,74 %). Tous les échecs concernent des archives tronquées. Ce lot est distinct des 6 968 paires de référence.
 
 ## Contrôle de l’archive
 
 Téléchargez le ZIP source nommé et son fichier de contrôle. Dans le répertoire des téléchargements, vérifiez l’empreinte avant extraction.
 
 ```powershell
-$zip = 'Chronoaeris-3.0.0-rc.7-source.zip'
+$zip = 'Chronoaeris-3.0.0-rc.8-source.zip'
 if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'Empreinte incorrecte' }
 ```
 

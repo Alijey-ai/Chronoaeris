@@ -66,3 +66,11 @@ dotnet build RecoverDesk.slnx -c Release
 The script emits a pair-level CSV, aggregate CSV and corpus fingerprint before checking the gate. Omit `-Enforce` to collect measurements in a diagnostic run. The corpus hash covers the concatenated individual SHA-256 digests in iteration order. Repeated runs produced the same pair decisions and corpus digest.
 
 `6F3A5CB8FE3617CEC39AFCF2C7AED6C4B21689BC07F458EAD53457605917E4AE`
+
+## rc.8 Office challenge
+
+File DNA is experimental. On a separate synthetic Office set, DOCX and XLSX each scored 450 TP, 500 TN, 0 FP and 50 FN (100% precision, 90% recall, 94.74% F1). All misses involved truncated ZIPs. Keep these results separate from the 6,968 reference pairs.
+
+Run `dotnet run --project tests/RecoverDesk.Tests -c Release -- --office` on Windows. Standard output is a pair-level CSV with both input hashes. Metrics go to standard error. [Generator](../tests/RecoverDesk.Tests/OfficeHoldout.cs). Fifty new synthetic families per format each yield ten positives and ten controls. Pairs within families are correlated. These are generated OOXML parts, not an external field study. The large case includes XML padding. Labels reflect lineage even when the last 32 ZIP bytes are lost. Do not repair or lower a threshold to fit this set. Use fresh families for future tuning assessments.
+
+The two rc.7 misses in the separate ten-pair schedule exercise changed 48 of 72 rows, removing whole-row evidence near the start. The new [secondary signal](../src/RecoverDesk.Core/OfficeRows.cs) needs ordered mixed-content prefixes across both ends plus corroborating intact rows. It can only suggest a relationship. Both revisions now qualify, with 8 TP and 2 TN including the original controls. This is regression evidence only.

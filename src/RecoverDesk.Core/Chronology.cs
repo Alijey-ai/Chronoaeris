@@ -54,7 +54,7 @@ public static class Chronology
     public static Moment[] Build(IEnumerable<Finding> rows,CancellationToken token)
     {
         List<Moment> result=[];
-        var last=new Dictionary<string,string>(LocalPaths.Comparer);
+        var last=new Dictionary<string,(string Hash,DateTime Time)>(LocalPaths.Comparer);
         foreach(var finding in rows.OrderBy(f=>f.Item.When))
         {
             token.ThrowIfCancellationRequested();
@@ -74,8 +74,12 @@ public static class Chronology
                 else if(finding.Backup) Add(EventType.Backup,e.When,true);
                 if((finding.Dna?.Hash??e.Backup?.Sha256) is {} hash)
                 {
-                    if(last.TryGetValue(e.Path,out var other) && other!=hash) Add(EventType.Replacement,e.When,true);
-                    last[e.Path]=hash;
+                    if(e.When is {} date)
+                    {
+                        if(last.TryGetValue(e.Path,out var other) && other.Time<date && other.Hash!=hash)
+                            Add(EventType.Replacement,date,true);
+                        last[e.Path]=(hash,date);
+                    }
                 }
             }
         }

@@ -16,7 +16,18 @@ internal static partial class Program
         Check(copy.Copied==2 && copy.Missing==1 && File.Exists(copy.Report));
         Check(copy.Files.Select(HashFile).SequenceEqual(new[]{HashFile(north.Path),HashFile(south.Path)}));
         Check(copy.Files.Any(p=>p.Contains(@"Nord\Plan.dwg")) && copy.Files.Any(p=>p.Contains(@"Sud\Plan.dwg")));
-        Check(File.ReadAllText(copy.Report).Contains("Note.pdf"));
+        Check(File.ReadAllText(copy.Report).Contains("Note.pdf") && File.ReadAllText(copy.Report).Contains("USN"));
+        var complete=ProjectRecovery.Restore(rows[..2],dir,true,default);
+        Check(complete.Copied==2 && complete.Missing==0);
+        var history=new[]{"CREATE","WRITE","MOVE","RENAME","DELETE"};
+        var types=new[]{EventType.Created,EventType.Modified,EventType.Moved,EventType.Renamed,EventType.Deleted};
+        var trace=history.Select((eventName,i)=>new Finding(missing with {Source="USN · "+eventName,
+            When=DateTime.UnixEpoch.AddMinutes(i)},null,new(Affinity.None,""))).ToArray();
+        var moments=Chronology.Build(trace,default);
+        Check(moments.Length==5 && moments.All(m=>!m.Item.CanCopy && !m.Inferred && m.Reliability(true).Length>0));
+        for(int i=0;i<types.Length;i++) Check(moments.Any(m=>m.Type==types[i] && m.Stamp==DateTime.UnixEpoch.AddMinutes(i)));
+        Check(Chronology.Build([rows[0] with {Item=north with {RecoveredUtc=DateTime.UnixEpoch}}],default)
+            .Single().Type==EventType.Recovered);
         var vault=Directory.CreateDirectory(Path.Combine(dir,Vault.DirectoryName)).FullName;
         Throws<IOException>(()=>ProjectRecovery.Restore(rows,vault,false,default));
         var older=ProjectRecovery.Restore([rows[0],rows[1] with {Choice=Decision.Rejected}],dir,true,default);
@@ -66,8 +77,11 @@ internal static partial class Program
         Check(diff.Rows.Any(r=>r.Label.StartsWith('+')) && diff.Rows.Any(r=>r.Label.StartsWith('−')));
         var pdf=Text("test.pdf","%PDF-1.4\n<< /Type /Page >>\nstream\nBT (avant) Tj ET\nendstream");
         Check(FileDna.Read(pdf,default).Parts.Lines.Single()=="avant");
+        Evidence Page(string name,string body)=>Text(name,"%PDF-1.4\n1 0 obj\n<< /Type /Page /Contents 2 0 R >>\nendobj\n2 0 obj\n<< /Length 21 >>\nstream\nBT ("+body+") Tj ET\nendstream\nendobj");
+        Check(SmartCompare.Compare(Page("one.pdf","before"),Page("two.pdf","after"),true,default)
+            .Rows.Any(r=>r.Label.Contains("/Page 1 0 R") && r.Changed));
         var dxf=Text("test.dxf","0\nSECTION\n2\nENTITIES\n0\nLINE\n8\nMur\n0\nENDSEC");
-        Check(FileDna.Read(dxf,default).Parts.Fields.Values.Contains("Mur"));
+        Check(FileDna.Read(dxf,default).Parts.Fields.Values.Contains("Mur") && FileDna.Read(dxf,default).Parts.Metadata["DXF · LINE"]=="1");
         Evidence Bmp(byte marker)
         {
             byte[] b=new byte[58];

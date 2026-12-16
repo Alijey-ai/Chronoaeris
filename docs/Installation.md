@@ -1,4 +1,4 @@
-# Build, upgrade and rollback · rc.7
+# Build, upgrade and rollback · rc.8
 
 ## Windows x64
 

@@ -1,5 +1,9 @@
 # Local qualification
 
+## Source candidate 3.0.0-rc.8
+
+Windows x64, SDK 10.0.405. Both profiles passed 40/40 checks. Eight synthetic integration files matched. Bilingual WPF checks passed in both themes including 40 stress cycles. On 1.2 million synthetic entries the warm P95 was 1.25 ms and unseen negative P95 was 42.57 ms. These figures describe local runs only. [File DNA results including missed cases](Qualification-DNA.md) · [Vault review](Vault-review.md). Clean Windows, independent review and physical-media recovery are still pending.
+
 ## Source candidate 3.0.0-rc.7
 
 On Windows x64 with .NET SDK 10.0.405 the engine passed 40/40 checks in both profiles and 8/8 local synthetic integration copies matched SHA-256. WPF passed the bilingual workflow, theme checks, encrypted record verification and 40-cycle stress run. Regression coverage includes interrupted v1 migration, repeated import, rotation, missing seals, swapped frames, modified tags and a complete same-profile backup restore. The three frozen DNA runs reproduced 3,484 TP and 3,484 TN. An extra project schedule test distinguished a renamed copy, a plausible revision and a weak shared-header hint. These are synthetic cases. There is no independent field accuracy estimate.

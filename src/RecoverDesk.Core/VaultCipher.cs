@@ -56,7 +56,7 @@ internal sealed class VaultCipher : IDisposable
     {
         Advance(data.Length);
         Span<byte> tag = stackalloc byte[Tag];
-        if (_buffer.Length < data.Length) _buffer = new byte[data.Length];
+        if (_buffer.Length < data.Length) _buffer = new byte[_sequence==1 ? data.Length : Math.Max(Block,data.Length)];
         var cipher = _buffer.AsSpan(0,data.Length);
         _aes.Encrypt(_nonce, data, cipher, tag, _aad);
         output.Write(cipher);
@@ -67,7 +67,7 @@ internal sealed class VaultCipher : IDisposable
     {
         Advance(data.Length);
         Span<byte> tag = stackalloc byte[Tag];
-        if (_buffer.Length < data.Length) _buffer = new byte[data.Length];
+        if (_buffer.Length < data.Length) _buffer = new byte[_sequence==1 ? data.Length : Math.Max(Block,data.Length)];
         var cipher = _buffer.AsSpan(0,data.Length);
         input.ReadExactly(cipher);
         input.ReadExactly(tag);

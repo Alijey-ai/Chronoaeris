@@ -21,7 +21,7 @@ internal static class FormatReaders
             drawing.Metadata["DWG"]=Encoding.ASCII.GetString(b[..6]);
             return drawing;
         }
-        if (b.Length>=26 && b.StartsWith("BM"u8)) return Image("BMP",ReadInt32LittleEndian(b[18..]),ReadInt32LittleEndian(b[22..]),b[24]);
+        if (b.Length>=30 && b.StartsWith("BM"u8)) return Image("BMP",ReadInt32LittleEndian(b[18..]),ReadInt32LittleEndian(b[22..]),b[28]);
         if (b.Length>=26 && b[0]==137 && b[1..].StartsWith("PNG\r\n\x1a\n"u8))
             return Image("PNG",ReadInt32BigEndian(b[16..]),ReadInt32BigEndian(b[20..]),b[24]);
         if (b.Length>=10 && b.StartsWith("GIF8"u8)) return Image("GIF",ReadUInt16LittleEndian(b[6..]),ReadUInt16LittleEndian(b[8..]),0);
@@ -49,6 +49,7 @@ internal static class FormatReaders
             bool dxf=text.TrimStart().StartsWith('0') && text.Contains("SECTION") && text.Contains("ENTITIES");
             var result=new DocumentParts(dxf?"DXF":"Text"){Limited=n==262145};
             string section="";
+            var entities=new Dictionary<string,int>();
             int ordinal=0;
             while(lines.ReadLine() is {} line)
             {
@@ -60,10 +61,13 @@ internal static class FormatReaders
                     value=value.Trim();
                     if(code=="2" && value is "ENTITIES" or "TABLES" or "BLOCKS") section=value;
                     if(code=="0" && value=="ENDSEC") section="";
+                    if(section=="ENTITIES" && code=="0" && value.Length is >0 and <=48 && entities.Count<128)
+                        entities[value]=entities.GetValueOrDefault(value)+1;
                     if(section!="" && code is "0" or "8" or "2")
                         result.Add(value,$"{section} · {++ordinal} · {(code=="8"?"Layer":code=="2"?"Name":"Entity")}");
                 }
             }
+            foreach(var pair in entities) result.Metadata["DXF · "+pair.Key]=pair.Value.ToString();
             return result;
         }
         catch(DecoderFallbackException) { return new("Binary"); }
@@ -119,10 +123,14 @@ internal static class FormatReaders
                 if(field.Value.Length is >0 and <=200) parts.Metadata[field.Name.LocalName]=field.Value;
         if(word!=null)
         {
+            int para=0;
             foreach(var p in Elements(word,"p"))
             {
                 if(p.Ancestors().Any(a=>a.Name.LocalName=="p")) continue;
                 parts.Add(Text(p));
+                para++;
+                if(para<=128 && Elements(p,"pStyle").FirstOrDefault() is {} style)
+                    parts.Metadata.TryAdd("¶ "+para+" · style",Attr(style,"val")[..Math.Min(80,Attr(style,"val").Length)]);
             }
             foreach(string kind in new[]{"p","tbl","sectPr","drawing"}) parts.Add(Elements(word,kind).Count().ToString(),"Word · "+kind);
         }
@@ -132,11 +140,13 @@ internal static class FormatReaders
             var targets=links==null?new Dictionary<string,string>():Elements(links,"Relationship")
                 .Where(r=>Attr(r,"TargetMode")!="External").ToDictionary(r=>Attr(r,"Id"),r=>Attr(r,"Target"));
             string[] shared=Part("xl/sharedStrings.xml") is {} strings ? Elements(strings,"si").Select(Text).ToArray():[];
+            int tab=0;
             foreach(var sheet in Elements(excel,"sheet"))
             {
                 string name=Attr(sheet,"name");
                 if(name.Length is 0 or >64) throw new InvalidDataException();
                 parts.Add(name,"▦ "+name);
+                if (++tab<=128) parts.Metadata["↕ "+tab]=name;
                 if(!targets.TryGetValue(Attr(sheet,"id"),out var path) || path.Length>200) {parts.Limited=true; continue;}
                 path=path.StartsWith('/')?path[1..]:"xl/"+path;
                 if(!path.StartsWith("xl/worksheets/",StringComparison.Ordinal) || path.Contains("..") || Part(path) is not {} cells)
@@ -166,6 +176,22 @@ internal static class FormatReaders
         var time=TimeSpan.FromMilliseconds(120);
         int count=Regex.Matches(raw,@"/Type\s*/Page\b",RegexOptions.None,time).Count;
         if(count>0) result.Metadata["/Page · visible"]=count.ToString();
+        // Map only unambiguous, direct /Contents references. Object numbers are
+        // evidence labels, never an invented page order or a PDF renderer.
+        var pages=new Dictionary<string,string>();
+        if(count is >0 and <=128 && raw.Length<=1048576)
+        {
+            foreach(Match obj in Regex.Matches(raw,@"(?m)^\s*(\d+) 0 obj\s*<<(.*?)>>\s*endobj",
+                RegexOptions.Singleline|RegexOptions.NonBacktracking,time))
+            {
+                var bodyText=obj.Groups[2].Value;
+                if(bodyText.Length>4096 || bodyText.Contains("endobj") || bodyText.Contains("stream") ||
+                    !Regex.IsMatch(bodyText,@"/Type\s*/Page\b")) continue;
+                var link=Regex.Match(bodyText,@"/Contents\s+(\d+) 0 R\b");
+                if(link.Success && !pages.TryAdd(link.Groups[1].Value,obj.Groups[1].Value))
+                    pages[link.Groups[1].Value]="";
+            }
+        }
         int start=0,budget=2097152;
         for(int i=0;i<80 && budget>0;i++)
         {
@@ -187,8 +213,16 @@ internal static class FormatReaders
             budget-=size;
             string text=Encoding.Latin1.GetString(buffer,0,size);
             if(!text.Contains("BT")) continue;
+            var streamObject=Regex.Match(header,@"(\d+) 0 obj\s*<<[^<>]{0,400}>>\s*$",RegexOptions.None,time);
+            string? page=streamObject.Success ? pages.GetValueOrDefault(streamObject.Groups[1].Value) : null;
+            int line=0;
             foreach(Match m in Regex.Matches(text,@"\(([^()]{1,4096})\)\s*Tj",RegexOptions.None,time))
-                result.Add(m.Groups[1].Value);
+            {
+                string value=m.Groups[1].Value;
+                result.Add(value);
+                if(!string.IsNullOrEmpty(page) && result.Metadata.Count<128 && value.Length<=256)
+                    result.Metadata.TryAdd($"PDF · /Page {page} 0 R · {++line}",value);
+            }
         }
         return result;
     }

@@ -44,11 +44,15 @@ internal static partial class Program
         Check(rows[2].Link.Strength==Affinity.Identical);
         Check(!(rows[2] with {Choice=Decision.Rejected}).Related);
         WriteDwg(dir,"Horizon.dwg",99,1024);
+        File.SetLastWriteTimeUtc(a,original.When!.Value.AddSeconds(5));
         Throws<IOException>(()=>FileDna.Read(original,default));
         var changed=FileRow(a);
         var later=Chronology.Investigate([changed],null,true,false,null,default).Single();
         Check(Chronology.Build([rows[0],later],default).Any(m=>m.Type==EventType.Replacement && m.Inferred));
         Check(later.Dna!.Hash!=snapshot.Dna.Hash);
+        var tie=later with {Item=later.Item with {When=original.When}};
+        Check(!Chronology.Build([rows[0],tie],default).Any(m=>m.Type==EventType.Replacement));
+        Check(Chronology.Build([rows[2]],default).Any(m=>m.Type==EventType.Backup && m.Inferred));
         var trace=new Evidence("MFT · DELETE","missing.docx","mft",DateTime.UtcNow,0);
         var missing=Chronology.Investigate([trace],null,true,false,null,default).Single();
         Check(!missing.Available && missing.Priority<later.Priority);

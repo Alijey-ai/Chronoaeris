@@ -18,8 +18,10 @@ public sealed class Vault(string path)
     public const string DirectoryName = "RecoverDesk-Vault";
     public const string EncryptedName = DirectoryName + ".v2";
     public string EncryptedPath { get; } = path + ".v2";
+    public const string BackupName = DirectoryName + ".pre-migration";
+    public string BackupPath => Path.Combine(Path.GetDirectoryName(path)!,BackupName);
     public static bool IsFolder(string name) => LocalPaths.Comparer.Equals(name, DirectoryName) ||
-        LocalPaths.Comparer.Equals(name, EncryptedName);
+        LocalPaths.Comparer.Equals(name, EncryptedName) || LocalPaths.Comparer.Equals(name, BackupName);
     public static bool ContainsVault(string path) => path.Split('\\','/').Any(IsFolder);
     private const int MaxRecords = 50_000;
     private const string Marker = ".recoverdesk-vault-v1";
@@ -30,6 +32,12 @@ public sealed class Vault(string path)
     private Dictionary<string, Stored>? _known;
     private static long _revision;
     private long _seen;
+    private string? _ringId;
+    private bool _unreadable;
+    private void RequireHealthyRing()
+    {
+        if (_unreadable) throw new IOException("Manifestes illisibles. Vérifiez le coffre et ses clés. / Unreadable records. Check vault and key backup.");
+    }
 
     internal long KnownUsage { get { lock (Gate) return _known?.Values.Sum(item => item.Bytes) ?? 0; } }
     private VaultKeys? Keys(bool create)
@@ -132,6 +140,30 @@ public sealed class Vault(string path)
         }
     }
 
+    // A separate envelope and key ring. Neither the first attempt nor a retry
+    // may commit an import until every source has a verified recovery copy.
+    private void BackupLegacy(Stored[] entries, VaultKeys live, CancellationToken token)
+    {
+        if (entries.Length == 0) return;
+        using var backup = VaultKeys.Open(BackupPath,true)!;
+        if (CryptographicOperations.FixedTimeEquals(live.Get(1),backup.Get(1)))
+            throw new IOException("Independent key required / clé indépendante requise");
+        foreach (var old in entries)
+        {
+            token.ThrowIfCancellationRequested();
+            using var source = SafeInput(old.Path);
+            var record = old.Record with { Imported = true };
+            VerifiedTransfer.Verify(source,old.DataOffset,record.Length,record.Hash,token);
+            string target = Path.Combine(BackupPath,record.Id+ItemSuffix);
+            if (!File.Exists(target))
+            {
+                source.Position = old.DataOffset;
+                Store(source,record,backup,long.MaxValue,token,BackupPath);
+            }
+            Check(target,record,backup,token);
+        }
+    }
+
     // No destructive switch. Existing IDs are the restart journal, rechecked on every run.
     public MigrationResult Migrate(CancellationToken token, IProgress<int>? progress = null)
     {
@@ -147,6 +179,8 @@ public sealed class Vault(string path)
                 var source = Legacy(token,true).ToArray();
                 total = source.Length;
                 Refresh(keys,token);
+                RequireHealthyRing();
+                BackupLegacy(source,keys,token);
                 if (_known!.Keys.Union(source.Select(e=>e.Record.Id)).Count() > MaxRecords)
                     throw new IOException("Vault entry limit");
                 foreach (Stored entry in source)
@@ -181,6 +215,7 @@ public sealed class Vault(string path)
             using var keys = Keys(false);
             if (keys == null) return 0;
             Refresh(keys,token);
+            RequireHealthyRing();
             Trim(settings,now,token,keys);
             return KnownUsage;
         }
@@ -195,7 +230,8 @@ public sealed class Vault(string path)
         {
             token.ThrowIfCancellationRequested();
             using var keys = Keys(true)!;
-            if (_known == null || _revision != _seen) Refresh(keys,token);
+            if (_known == null || _revision != _seen || keys.Identity != _ringId) Refresh(keys,token);
+            RequireHealthyRing();
             if (_known!.Count >= MaxRecords && _known.Values.All(v=>v.Record.Imported))
                 throw new IOException("Vault entry limit");
             foreach (var stored in _known!.Values.Where(s=>LocalPaths.Comparer.Equals(s.Record.Origin,item.Origin)
@@ -226,25 +262,26 @@ public sealed class Vault(string path)
         return LocalPaths.OpenStable(file);
     }
 
-    private bool Store(Stream input, VaultRecord record, VaultKeys keys, long limit, CancellationToken token)
+    private bool Store(Stream input, VaultRecord record, VaultKeys keys, long limit, CancellationToken token, string? backup = null)
     {
         var metadata = JsonSerializer.SerializeToUtf8Bytes(record,CoreJson.Default.VaultRecord);
-        var stage = Path.Combine(EncryptedPath,Guid.NewGuid().ToString("N")+".rdstage");
+        var stage = Path.Combine(backup ?? EncryptedPath,Guid.NewGuid().ToString("N")+".rdstage");
         bool created = false;
         try
         {
             long bytes = VaultCipher.StoredLength(record.Length,metadata.Length);
             if (bytes > limit) return false;
-            using (var output = new FileStream(stage,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            using (var output = LocalPaths.PrivateFile(stage))
             {
                 created = true;
                 VaultCipher.Write(input,output,keys,metadata,record,token);
             }
             Check(stage,record,keys,token);
             token.ThrowIfCancellationRequested();
-            var target = FileName(record.Id);
+            var target = Path.Combine(backup ?? EncryptedPath,record.Id+ItemSuffix);
             File.Move(stage,target,false);
             created = false;
+            if (backup!=null) return true;
             _known![record.Id] = new(record,target,VaultCipher.Header+metadata.Length+VaultCipher.Tag,bytes);
             _seen = ++_revision;
             return true;
@@ -298,7 +335,9 @@ public sealed class Vault(string path)
                 if (TryRead(file,keys) is {} item) records.Add(item.Record.Id,item);
                 else unreadable = true;
             }
-        if (unreadable && records.Count==0 && Directory.EnumerateFiles(EncryptedPath,"*"+ItemSuffix).Any(IsEnvelope))
+        _unreadable = unreadable && Directory.EnumerateFiles(EncryptedPath,"*"+ItemSuffix).Any(file => !records.ContainsKey(Path.GetFileNameWithoutExtension(file)) && IsEnvelope(file));
+        _ringId = keys?.Identity;
+        if (_unreadable && records.Count==0)
             throw new IOException("Aucune clé valide ou coffre altéré / No readable entries. Check keys and integrity.");
         _known = records;
         _seen = _revision;

@@ -286,14 +286,20 @@ internal sealed class Workspace(IWorkspaceDialogs dialogs, SettingsStore store, 
 
     internal Task UpdateVault()=>RefreshVault();
     internal event Action? VaultUpdated;
+    private int _snapshotRequest;
     private async Task RefreshVault(bool rebuild = true)
     {
         var vault = _vault;
         try
         {
-            var snapshot = await Task.Run(() => vault.Snapshot());
-            if (vault != _vault || _exiting) return;
-            bool changed = !_saved.SequenceEqual(snapshot.Candidates);
+            int request=++_snapshotRequest;
+            var previous=_saved;
+            var (snapshot,changed)=await Task.Run(() =>
+            {
+                var next=vault.Snapshot();
+                return (next,!previous.SequenceEqual(next.Candidates));
+            });
+            if (vault != _vault || _exiting || request!=_snapshotRequest) return;
             _saved = snapshot.Candidates;
             _usage = snapshot.Bytes;
             ProtectionChanged();

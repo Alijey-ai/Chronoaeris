@@ -19,3 +19,5 @@ The local rc.5 inventory passed the [CycloneDX 1.6 JSON schema](https://github.c
 ## rc.7 source delta
 
 The four projects still declare no NuGet PackageReference. The core uses the Windows Desktop framework reference for ProtectedData. AES-GCM, HKDF, SHA-256 and random generation are platform APIs. Windows supplies DPAPI. The Windows build inventory is generated from the publish inputs and remains internal. Source packaging hashes each archived file independently of the executable. The NuGet audit does not cover all OS or bundled framework advisories.
+
+The rc.8 changes introduce no external packages. The release CycloneDX describes the source ZIP. The separate self-contained runtime inventory remains internal.

@@ -373,7 +373,8 @@ public sealed class SearchIndex(string directory)
             stream.Position=sizeof(int);
             lock(_gate)
                 foreach(var cached in _pages)
-                    if(cached.Digest.AsSpan().SequenceEqual(digest) && query.Needle.AsSpan().IndexOf(cached.Needle)>=0)
+                    if((candidates==null || cached.Pages.Length<candidates.Length) &&
+                        cached.Digest.AsSpan().SequenceEqual(digest) && query.Needle.AsSpan().IndexOf(cached.Needle)>=0)
                         candidates=cached.Pages;
             if(candidates==null) offsets=[];
         }

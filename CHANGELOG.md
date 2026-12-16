@@ -1,5 +1,13 @@
 # CHRONOAERIS
 
+## 3.0.0-rc.8 · 2026-12-16
+
+- Verify a separately keyed encrypted backup before v1 imports and reject writes with unreadable manifests. [Review package](docs/Vault-review.md)
+- Corroborate edited Office rows and replay 2,000 additional pairs. Truncated ZIPs still miss relationships.
+- Keep tied dates out of replacement suggestions. Include provenance and decisions in project reports.
+- Compare additional Word, Excel, simple PDF, DXF and BMP evidence. Discard stale comparisons and reuse compatible cached searches.
+- Source-only pre-release. No change to the working brand or the v2 format.
+
 ## 3.0.0-rc.7 · 2026-12-16
 
 - Encrypt new Smart Shield records and metadata in authenticated frames. Protect independent key generations through Windows DPAPI.

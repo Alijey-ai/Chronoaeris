@@ -25,7 +25,7 @@ Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, 
 
 ## GitHub et revue CTO
 
-- Conserver la préversion historique v3.0.0-rc.6. La mission rc.7 autorise uniquement une préversion source après validation de la branche, de la PR et de la CI. Ne publier aucun binaire ni runtime. Toute autre diffusion nécessite un accord explicite. Conserver le contrôle de la marque et des droits des tiers.
+- Conserver les préversions historiques dont v3.0.0-rc.7. La mission rc.8 autorise uniquement une préversion source après validation de la branche, de la PR et de la CI. Ne publier aucun binaire ni runtime. Toute autre diffusion nécessite un accord explicite. Conserver le contrôle de la marque et des droits des tiers.
 - Réserver la propriété GitHub à Ali Jamil, dépôt Alijey-ai/Chronoaeris. Vérifier avec lui le compte authentifié avant toute publication, sans inscrire son adresse privée dans le dépôt. Ne pas exposer les identifiants. Respecter SemVer et synchroniser versions, étiquettes, README anglais et français, architecture, guides et journal des changements après chaque évolution importante.
 - Avant toute diffusion, auditer le code, les dépendances, les licences, la redistribution autonome Windows x64 et tout l’historique Git. MIT seulement pour les éléments dont les droits le permettent. Ne pas substituer une version dépendante du runtime sans accord. Vérifier et documenter toutes les obligations Microsoft et tierces.
 - Ne jamais publier de données privées, secrets, chemins personnels, documents récupérés, DWG, images disque, bases, index, journaux, exports NTFS ou coffres. Captures et tests uniquement synthétiques. Maintenir les exclusions, la CI, le signalement privé, la détection de secrets, la protection des envois et les alertes Dependabot lorsque disponibles.
@@ -65,3 +65,5 @@ Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, 
 
 - Conserver v1 en lecture seule, y compris ses marqueurs. Préserver le chemin historique, le trousseau DPAPI, les imports v2, les exclusions des deux coffres et les restaurations SHA-256. Tester la reprise, la rotation et une récupération de sauvegarde dans un profil synthétique.
 - Vérifier les deux configurations, les métadonnées de version et l’absence de données personnelles dans les captures. Exécuter scripts/New-SourcePackage.ps1 sur le commit final. Contrôler le CycloneDX, le ZIP et son empreinte. Conserver l’exécutable et le SBOM Windows hors de la préversion source.
+
+- Vérifier la sauvegarde chiffrée indépendante avant chaque migration et reprise. Ne jamais supprimer les originaux. Mesurer séparément le lot Office avec `--office`, publier les erreurs par format et renouveler le lot après tout réglage.

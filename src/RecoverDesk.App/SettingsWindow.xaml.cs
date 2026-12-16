@@ -129,8 +129,8 @@ public partial class SettingsWindow : Window
         bool keys=sender==KeyButton, migrate=sender==ImportButton;
         if(keys || migrate)
         {
-            string prompt=migrate ? UiText.Pick("Copier les versions v1 en conservant les originaux ? Prévoyez autant d’espace libre que le coffre existant. Les imports restent hors quota et rétention.",
-                "Copy v1 and keep all originals? Allow at least the size of the old vault. Imports are outside retention and quota.") :
+            string prompt=migrate ? UiText.Pick("Copier les versions v1 en conservant les originaux ? Prévoyez deux copies chiffrées, sauvegarde vérifiée incluse. Les imports restent hors quota et rétention.",
+                "Copy v1 and keep all originals? Allow room for two encrypted copies, including a verified backup. Imports are outside retention and quota.") :
                 UiText.Pick("Créer une nouvelle clé pour les prochaines copies ? Les clés précédentes restent disponibles. Renouvelez votre sauvegarde.",
                     "Create a key for future copies? Earlier keys remain available. Refresh your backup afterwards.");
             if(MessageBox.Show(this,prompt+"\n"+VaultField.Text,"CHRONOAERIS",MessageBoxButton.OKCancel,

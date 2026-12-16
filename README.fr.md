@@ -5,7 +5,7 @@
 
 **Find. Trace. Recover. Preserve.**
 
-[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.7](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.7) · [English](README.md) · [Français](README.fr.md)
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.8](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.8) · [English](README.md) · [Français](README.fr.md)
 
 Quel plan avez-vous envoyé vendredi dernier ? Le fichier a changé de nom et trois dossiers contiennent des révisions différentes. CHRONOAERIS recherche les fichiers locaux, rapproche les versions probables et montre les différences avant la copie.
 
@@ -86,4 +86,6 @@ Aucun envoi de télémétrie ou d’index distant. Les métadonnées, copies et 
 
 La [feuille de route](docs/Roadmap.md) privilégie la validation indépendante, les formats et la préservation. [Contribuer avec des exemples fictifs](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Notes de version](RELEASE-NOTES.fr.md)
 
-Code et documentation d’origine © Ali Jamil sous [licence MIT](LICENSE). [Nom et visuels](BRAND.md) soumis à des conditions distinctes. La validation juridique du nom reste en attente. [Mentions de tiers](THIRD-PARTY-NOTICES.txt) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM source](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.7/Chronoaeris-3.0.0-rc.7-source.cdx.json)
+Code et documentation d’origine © Ali Jamil sous [licence MIT](LICENSE). [Nom et visuels](BRAND.md) soumis à des conditions distinctes. La validation juridique du nom reste en attente. [Mentions de tiers](THIRD-PARTY-NOTICES.txt) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM source](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.8/Chronoaeris-3.0.0-rc.8-source.cdx.json)
+
+File DNA reste expérimental. Sur un lot Office synthétique distinct, DOCX et XLSX comptent chacun 450 vrais positifs, 500 vrais négatifs, aucun faux positif et 50 faux négatifs (précision 100 %, rappel 90 %, F1 94,74 %). Tous les échecs concernent des archives tronquées. Ce lot est distinct des 6 968 paires de référence. [Protocole](docs/Qualification-DNA.md)

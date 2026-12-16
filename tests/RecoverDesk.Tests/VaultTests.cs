@@ -21,8 +21,13 @@ internal static partial class Program
         var vault = new Vault(settings.VaultPath);
         string source = WriteDwg(dir,"Private-architecte.bak",9,16*1024*1024+327);
         var item = Scan(dir).Candidates.Single();
+        var timer = System.Diagnostics.Stopwatch.StartNew();
         Check(vault.Preserve(item,settings,DateTime.UtcNow,default)==VaultCapture.Saved);
+        Console.WriteLine($"Vault save + reread bytes={item.Length} ms={timer.Elapsed.TotalMilliseconds:F2}");
         var version = vault.Snapshot().Candidates.Single();
+        var tick = System.Diagnostics.Stopwatch.StartNew();
+        Check(vault.Verify(default)==(1,0));
+        Console.WriteLine($"Vault verify bytes={item.Length} ms={tick.Elapsed.TotalMilliseconds:F2}");
         Check(!SearchAccess.Safe(version.SourcePath) && Scan(vault.EncryptedPath).Candidates.Count==0);
         Throws<ArgumentException>(()=>(settings with {Destination=vault.EncryptedPath}).Validate());
         var bytes = File.ReadAllBytes(version.SourcePath);
@@ -32,7 +37,12 @@ internal static partial class Program
         var row = new Evidence("Vault",item.Name,item.Origin,null,item.Length,Backup:version);
         Check(FileDna.Read(row,default).Dna.Hash==item.Sha256);
         string dest = Path.Combine(dir,"output");
-        Check(HashFile(new Recovery().Copy(version,dest,false,default))==HashFile(source));
+        tick.Restart();
+        var copy=new Recovery().Copy(version,dest,false,default);
+        Console.WriteLine($"Vault restore + reread bytes={item.Length} ms={tick.Elapsed.TotalMilliseconds:F2}");
+        Check(HashFile(copy)==HashFile(source));
+        Check(Chronology.Build([new Finding(row,null,new(Affinity.None,""))],default)
+            .Any(m=>m.Type==EventType.Preserved && m.Stamp==version.SavedUtc && !m.Inferred));
         int start = checked((int)version.DataOffset);
         int frame = VaultCipher.Block+VaultCipher.Tag;
         void Reject(byte[] damaged)
@@ -106,6 +116,7 @@ internal static partial class Program
             Check(HashFile(new Recovery().Copy(entry,dir,false,default))==entry.Sha256);
         File.WriteAllBytes(ring,backup);
         Check(vault.Verify(default)==(1,1));
+        Throws<IOException>(()=>vault.Preserve(first,settings,DateTime.UtcNow,default));
         Check(restored.Verify(default)==(2,0));
     }
 
@@ -139,6 +150,19 @@ internal static partial class Program
         using var stop = new CancellationTokenSource();
         Throws<OperationCanceledException>(()=>vault.Migrate(stop.Token,new Immediate<int>(_=>stop.Cancel())));
         Check(!vault.Status().Complete && vault.Snapshot().Candidates.Count==3);
+        Check(Directory.GetFiles(vault.BackupPath,"*.rdvault").Length==3 && !SearchAccess.Safe(vault.BackupPath));
+        var independent = new Vault(Path.Combine(dir,"independent",Vault.DirectoryName));
+        Directory.CreateDirectory(independent.EncryptedPath);
+        foreach(string part in Directory.GetFiles(vault.BackupPath))
+            File.Copy(part,Path.Combine(independent.EncryptedPath,Path.GetFileName(part)));
+        Check(independent.Verify(default)==(3,0));
+        foreach(var saved in independent.Snapshot().Candidates)
+            Check(HashFile(new Recovery().Copy(saved,dir,false,default))==saved.Sha256);
+        var broken=Directory.GetFiles(vault.BackupPath,"*.rdvault")[0];
+        FlipBit(broken);
+        Throws<IOException>(()=>vault.Migrate(default));
+        Check(Directory.GetFiles(vault.EncryptedPath,"*.rdvault").Length==1);
+        FlipBit(broken);
         var restart = new Vault(settings.VaultPath);
         Check(restart.Migrate(default)==new MigrationResult(3,3,2));
         Check(restart.Migrate(default)==new MigrationResult(3,3,0) && restart.Status().Complete);

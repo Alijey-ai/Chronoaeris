@@ -14,3 +14,5 @@ Stop monitoring before retiring a folder. Keep verified backups and their keys b
 ## Confidentialité
 
 Les recherches et sauvegardes restent locales. L’index, les chemins de configuration, les versions v1, les sorties restaurées et les rapports de contrôle restent lisibles. Le chiffrement concerne les nouvelles copies v2 et leurs manifestes. Évitez les dossiers synchronisés et protégez le profil Windows. La suppression du programme conserve les données. Ne joignez jamais de documents ni de clés à un signalement.
+
+Legacy import creates an additional encrypted sibling, `RecoverDesk-Vault.pre-migration`, with a separate DPAPI ring. Preserve it and restrict access. Migration never removes plaintext originals. Project reports may identify files, dates and decisions. Keep them private.

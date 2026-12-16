@@ -38,3 +38,5 @@ Les vérifications de la rc.5 portent sur des cas de laboratoire. Une entrée de
 | Archives et autres binaires | Empreinte et comparaison partielle. Aucune réparation générale. |
 
 Ne travaillez jamais sur le disque physique étudié. Utilisez une image de travail et une destination sur un autre support physique sain. Si l’identité des disques est inconnue, l’export forensique est refusé. Aucune récupération d’octets physiquement écrasés ou perdus après TRIM.
+
+Smart Compare expose des identifiants de styles, l’ordre des feuilles, certaines références directes de texte PDF, des décomptes DXF et des pixels BMP compatibles. Un numéro d’objet PDF ne donne pas la position visuelle de la page. Aucun calcul de formule, OCR ou contrôle de géométrie DWG. [Validation Office](docs/Qualification-DNA.md)

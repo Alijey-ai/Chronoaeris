@@ -20,6 +20,12 @@ internal static partial class Program
                 new Immediate<long>(n=>{ if(n==8192) Environment.Exit(73); }),default);
             return 1;
         }
+        if(args is ["--office"])
+        {
+            var temp=Directory.CreateTempSubdirectory("RecoverDesk-test-").FullName;
+            try { OfficeHoldout(temp); } finally { DeleteScratch(temp); }
+            return 0;
+        }
         if(args is ["--scan-endurance"])
         {
             var scratch=Directory.CreateTempSubdirectory("RecoverDesk-test-").FullName;

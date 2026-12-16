@@ -50,6 +50,18 @@ internal static class Program
         return app.Run();
     }
 
+    // A hosted Windows desktop can cap the normal tracking size below the
+    // requested viewport. Pin only the test window's lower bound for each
+    // measurement, including the return to the application's minimum size.
+    private static void SizeTestWindow(MainWindow window, double width, double height)
+    {
+        window.MinWidth = width;
+        window.MinHeight = height;
+        window.Width = width;
+        window.Height = height;
+        Console.WriteLine($"WPF target {width} x {height}, desktop {SystemParameters.PrimaryScreenWidth} x {SystemParameters.PrimaryScreenHeight}");
+    }
+
     private static async Task Verify(string evidence, string scratch, bool measureMonitoring)
     {
         if (Environment.GetEnvironmentVariable("CHRONOAERIS_RESTORED_LAYOUT") is { } restored)
@@ -66,7 +78,8 @@ internal static class Program
         var profile = new Settings { VaultParent = scratch, Destination = Path.Combine(scratch, "recuperation") };
         var dialogs = new TestDialogs(fixture, profile.Destination);
         var workspace = new Workspace(dialogs, new SettingsStore(scratch), profile);
-        var main = new MainWindow(scratch) { Width = 1100, Height = 720, DataContext = workspace };
+        var main = new MainWindow(scratch) { DataContext = workspace };
+        SizeTestWindow(main, 1100, 720);
         main.Show();
         workspace.Initialize();
         await Wait(() => workspace.FolderCommand.CanExecute(null));
@@ -83,11 +96,9 @@ internal static class Program
         await Render(about, evidence, "about", [96]);
         Assert(about.Title.Contains("CHRONOAERIS") && about.VersionLabel.Text.Contains("Ali Jamil"), "About");
         about.Close();
-        main.Width = 1450;
-        main.Height = 870;
+        SizeTestWindow(main, 1450, 870);
         await Render(main, evidence, "search-light-wide", [96]);
-        main.Width = 1100;
-        main.Height = 720;
+        SizeTestWindow(main, 1100, 720);
         main.Browser.Query.Text = "unindexed";
         await Wait(() => main.Browser.EmptyTitle.Text == "No indexed folders" && !main.Browser.EmptyEmblem.IsVisible);
         main.Browser.Query.Clear();
@@ -98,13 +109,11 @@ internal static class Program
         var initial=LayoutPreferences.Load(scratch);
         Assert(initial.Dark && initial.English,"English dark preferences");
         await Render(main, evidence, "english-dark", [96, 120, 144, 192]);
-        main.Width = 1000;
-        main.Height = 620;
+        SizeTestWindow(main, 1000, 620);
         await Render(main, evidence, "search-dark-compact", [96]);
         Assert(main.Browser.EmptyEmblem.IsVisible && main.Browser.EmptyEmblem.ActualWidth <= 184,
             "Compact Search artwork");
-        main.Width = 1100;
-        main.Height = 720;
+        SizeTestWindow(main, 1100, 720);
         Click(main.ThemeButton);
         Click(main.LanguageButton);
         await Wait(()=>main.Browser.Heading.Text=="Recherche" && main.ThemeText.Text=="Thème sombre");
@@ -411,15 +420,13 @@ internal static class Program
         await Render(main,evidence,"apercu-sombre",[96]);
         Click(main.ThemeButton);
         await Wait(()=>main.ThemeText.Text=="Thème sombre");
-        main.Width=1360;
-        main.Height=824;
-        await Wait(()=>main.ActualWidth==1360);
+        SizeTestWindow(main, 1360, 824);
+        await Wait(()=>main.ActualWidth==1360 && main.ActualHeight==824);
         await Render(main,evidence,"inspection-locale",[96]);
-        main.Width=1000; main.Height=620;
+        SizeTestWindow(main, 1000, 620);
         await Wait(()=>main.ActualWidth==1000 && main.ActualHeight==620);
         await Render(main,evidence,"petite",[96]);
-        main.Width=1100;
-        main.Height=720;
+        SizeTestWindow(main, 1100, 720);
         await Wait(()=>main.ActualWidth==1100);
         table.Columns[1].Width=new DataGridLength(111);
         main.SaveLayout();
@@ -507,8 +514,7 @@ internal static class Program
         int cycles=Environment.GetEnvironmentVariable("SAVETRACE_EXTENDED_TEST") switch { "long"=>1800, "1"=>600, _=>40 };
         for(int i=0;i<cycles;i++)
         {
-            main.Width=1000+(i%4)*70;
-            main.Height=620+(i%4)*44;
+            SizeTestWindow(main, 1000+(i%4)*70, 620+(i%4)*44);
             Click(main.ThemeButton);
             main.Navigate(i%2==0?"Deep":"Recovery");
             await main.Dispatcher.InvokeAsync(()=>{},DispatcherPriority.ContextIdle);
@@ -527,8 +533,7 @@ internal static class Program
                 Console.WriteLine($"STRESS n={i+1} ws={process.WorkingSet64} private={process.PrivateMemorySize64} peak={process.PeakWorkingSet64} managed={GC.GetTotalMemory(false)} gen2={GC.CollectionCount(2)}");
             }
         }
-        main.Width=1100;
-        main.Height=720;
+        SizeTestWindow(main, 1100, 720);
         await Wait(()=>main.ActualWidth==1100);
         Console.WriteLine($"STRESS completed_ms={clock.ElapsedMilliseconds}");
     }

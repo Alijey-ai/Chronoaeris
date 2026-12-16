@@ -9,7 +9,7 @@ Les vérifications de la rc.5 portent sur des cas de laboratoire. Une entrée de
 | Time Machine | Historique observé, événements connus ou inférés, imports de traces | L’historique dépend des sources disponibles. Une date de modification n’indique pas la date de suppression. |
 | File DNA et comparaison | Empreinte SHA-256, repères de contenu et comparaison bornée | Les rapprochements probables nécessitent un contrôle humain. Les scores sont synthétiques. |
 | Projets | Vérification et copie des éléments retenus vers une destination distincte | Aucun fichier d’origine écrasé. Examinez les éléments refusés ou absents. |
-| Smart Shield | Conservation après lecture stable des fichiers surveillés | Une révision très brève peut échapper au contrôle. Coffre local en clair, intégrité vérifiée. |
+| Smart Shield | Conservation après lecture stable des fichiers surveillés | Une révision très brève peut échapper au contrôle. Coffre v2 chiffré. Ancien coffre et index en clair. Voir [la migration](docs/Encryption.md). |
 | Scan avancé | Lecture hors ligne de structures sélectionnées | Expérimental. Le profil de diffusion bloque les exports de plages, y compris depuis les projets. |
 
 ## Sources et systèmes de fichiers

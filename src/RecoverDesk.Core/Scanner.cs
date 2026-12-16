@@ -106,7 +106,7 @@ public sealed class Scanner(FormatInspector inspector)
     internal static IEnumerable<string> EnumerateFiles(ScanRoot root, string[] exclusions, string[] otherRoots,
         Action onSkipped, CancellationToken cancellation)
     {
-        if (!Try(() => LocalPaths.SafeExisting(root.Path), out bool safe) || !safe)
+        if (Vault.ContainsVault(root.Path) || !Try(() => LocalPaths.SafeExisting(root.Path), out bool safe) || !safe)
         {
             onSkipped();
             yield break;
@@ -145,7 +145,7 @@ public sealed class Scanner(FormatInspector inspector)
                     if ((attributes & FileAttributes.Directory) != 0)
                     {
                         if (!root.Recursive || IsSystemFolder(directory, path) ||
-                            Path.GetFileName(path).Equals(Vault.DirectoryName, StringComparison.OrdinalIgnoreCase)) continue;
+                            Vault.IsFolder(Path.GetFileName(path))) continue;
                         foreach (var item in Walk(path, depth + 1)) yield return item;
                     }
                     else

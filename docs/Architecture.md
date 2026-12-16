@@ -45,3 +45,7 @@ The packaged application shows the supplied artwork until WPF first renders. Tra
 A completed selective scan can remember up to 64 page offsets for each of 12 byte strings, associated with the immutable snapshot digest. Refining the literal may reuse those offsets. Updates, filters, permission checks and content checks are always evaluated. The cache contains no document bytes. An optional first page of 40 accessible results can be presented while slower queries finish. Search and Smart Shield have independent lifecycles.
 
 The scanner groups up to 32 paths per batch and merges candidates in enumeration order. It hashes with a bounded buffer and checks cancellation between reads. The default on a fixed drive with sufficient CPU and memory is two workers. No parallel raw-device access is introduced.
+
+## Vault boundary
+
+Smart Shield passes stable local candidates to Vault. VaultKeys selects a DPAPI-protected generation. VaultCipher authenticates a bounded encrypted manifest and ordered frames with AES-GCM. A fresh salt and prefix are generated per write. File DNA reads a verified frame stream. Recovery writes only to an explicit destination and verifies the final hash. Legacy reads keep the v1 layout intact. A restartable import reuses only verified entries. The local search index is separate and readable. See [the format and rollback guide](Encryption.md).

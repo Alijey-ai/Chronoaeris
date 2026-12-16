@@ -1,9 +1,13 @@
 CHRONOAERIS THIRD-PARTY NOTICES
-Windows x64, 3.0.0-rc.6. Reference inventory from 3.0.0-rc.5.
+Windows x64, 3.0.0-rc.7. Historical reference inventory from 3.0.0-rc.5.
+The source ZIP includes no runtime. Smart Shield uses AES-GCM and HKDF from
+.NET, ProtectedData from the Windows Desktop framework and DPAPI from Windows.
+No password library or separately vendored cryptographic code was added.
+See the generated Windows inventory for actual bundle hashes and terms.
 
 Original CHRONOAERIS source and original project documentation use MIT.
 The CHRONOAERIS master image, banner, emblem, icon, splash, header and branded
-screenshots retain separate rights. Confirm public reproduction before release.
+screenshots retain separate rights. See BRAND.md for the scope of inclusion.
 
 The indexed source tree includes no explicit third-party NuGet references and
 no vendored third-party source dependency was identified. The archived Windows

@@ -5,7 +5,7 @@ documentation authored for CHRONOAERIS. The CHRONOAERIS brand assets, third-part
 materials, and Microsoft runtime and SDK components are covered separately.
 See LICENSE-INVENTORY.md and THIRD-PARTY-NOTICES.txt.
 
-The tables and digests below refer to the archived SaveTrace rc.5 build. CHRONOAERIS rc.6 retains the same source license scope. Its own local package includes a newly generated sbom.cdx.json and SHA256.txt. The [brand notice](BRAND.md) describes the authorized use of the artwork. This review grants no rights to ship the runtime.
+The tables and digests below refer to the archived SaveTrace rc.5 build. CHRONOAERIS rc.7 retains the same source license scope. Its own local package includes a newly generated sbom.cdx.json and SHA256.txt. The [brand notice](BRAND.md) describes the authorized use of the artwork. This review grants no rights to ship the runtime.
 
 Windows x64 · Internal review · 15 December 2026
 
@@ -56,3 +56,7 @@ Le fichier [LICENSE](LICENSE) applique MIT au code et à la documentation d’or
 - Les quatre entrées applicatives de l’inventaire proviennent du paquet interne contrôlé. L’autorisation MIT porte sur les contributions d’origine. L’image composite garde les conditions de ses constituants. Le [SBOM](docs/rc5/sbom.cdx.json) concerne le binaire local rc.5, et devra être régénéré pour tout autre binaire.
 
 Le distributeur doit encore confirmer ses droits et organiser l’acceptation des clauses applicables. Conserver les notices ne démontre pas cette acceptation. Examiner les informations de confidentialité pertinentes, notamment les rapports d’erreur Windows. La diffusion publique reste suspendue.
+
+## rc.7 scope
+
+No runtime, executable, native crypto library or password extension ships in the source ZIP. The build uses the Windows Desktop reference for ProtectedData. Runtime servicing, .NET Library terms, the Windows SDK mapping and the unmodified D3D redistributable still require separate confirmation before any binary publication. The Windows host supplies DPAPI. The project accepts no distribution or indemnification terms for downstream users. See [source packaging](scripts/New-SourcePackage.ps1).

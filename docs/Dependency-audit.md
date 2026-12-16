@@ -15,3 +15,7 @@ dotnet package list --project RecoverDesk.slnx --vulnerable --include-transitive
 Run from a healthy workstation with a trusted SDK and NuGet.org configured. Inspect sbom.cdx.json and verify the archive manifest. This is a local audit. Hosted scanning and protection require verification on the eventual repository.
 
 The local rc.5 inventory passed the [CycloneDX 1.6 JSON schema](https://github.com/CycloneDX/specification/tree/1.6/schema) with the matching JSF and SPDX references resolved locally. All 253 entries have unique references and license classifications. Of 247 framework inputs, 21 matched the source package byte for byte. For 226 ReadyToRun outputs the inventory digest matched the compiled file and the assembly identity matched the source package. The other six cover host, application, configuration and composite inputs. The Microsoft D3D compiler signature was valid. The application remains unsigned. Four upstream notice files matched their originals.
+
+## rc.7 source delta
+
+The four projects still declare no NuGet PackageReference. The core uses the Windows Desktop framework reference for ProtectedData. AES-GCM, HKDF, SHA-256 and random generation are platform APIs. Windows supplies DPAPI. The Windows build inventory is generated from the publish inputs and remains internal. Source packaging hashes each archived file independently of the executable. The NuGet audit does not cover all OS or bundled framework advisories.

@@ -54,8 +54,9 @@ $document=[ordered]@{
 $document | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $Output 'sbom.cdx.json') -Encoding utf8
 $notices=New-Item -ItemType Directory -Force -Path (Join-Path $Output 'licenses')
 Get-ChildItem -LiteralPath (Join-Path $root 'licenses') -File | Copy-Item -Destination $notices.FullName -Force
-foreach($file in 'THIRD-PARTY.md','THIRD-PARTY-NOTICES.txt','LICENSE','LICENSE-INVENTORY.md','RELEASE-NOTES.md','RELEASE-NOTES.fr.md'){
+foreach($file in 'THIRD-PARTY.md','THIRD-PARTY-NOTICES.txt','LICENSE','LICENSE-INVENTORY.md','RELEASE-NOTES.md','RELEASE-NOTES.fr.md','PRIVACY.md','SECURITY.md','BRAND.md'){
     Copy-Item -LiteralPath (Join-Path $root $file) -Destination (Join-Path $Output $file) -Force
 }
+Copy-Item -LiteralPath (Join-Path $root 'docs/Encryption.md') -Destination (Join-Path $Output 'Encryption.md')
 $brand=New-Item -ItemType Directory -Force -Path (Join-Path $Output 'docs/brand')
 Copy-Item -LiteralPath (Join-Path $root 'docs/brand/Chronoaeris.png') -Destination $brand.FullName -Force

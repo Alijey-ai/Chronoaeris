@@ -3,6 +3,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
     <InternalsVisibleTo Include="RecoverDesk.Tests" />
   </ItemGroup>
 </Project>

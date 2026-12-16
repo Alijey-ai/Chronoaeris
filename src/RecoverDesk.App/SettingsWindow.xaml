@@ -18,11 +18,18 @@
                         </DockPanel>
                         <Label Foreground="{DynamicResource Ink}" Content="{DynamicResource LabelParent}" Target="{Binding ElementName=VaultField}" FontWeight="SemiBold" Padding="0,9,0,5"/>
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="{DynamicResource LabelBrowse}" Margin="8,0,0,0" Click="BrowseVault"
+                            <Button x:Name="VaultBrowse" DockPanel.Dock="Right" Content="{DynamicResource LabelBrowse}" Margin="8,0,0,0" Click="BrowseVault"
                                     AutomationProperties.Name="Choisir le dossier parent du coffre"/>
                             <TextBox x:Name="VaultField" Style="{StaticResource InspectorInput}" VerticalContentAlignment="Center"/>
                         </DockPanel>
-                        <Button x:Name="VerifyVault" Click="CheckVault" Margin="0,9,0,0" HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="SecurityLabel" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="KeyLabel" Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        <WrapPanel Margin="0,3,0,0">
+                            <Button x:Name="VerifyVault" Click="CheckVault" Margin="0,6,8,0"/>
+                            <Button x:Name="KeyButton" Click="CheckVault" Margin="0,6,8,0" IsEnabled="False"/>
+                            <Button x:Name="ImportButton" Click="CheckVault" Margin="0,6,8,0" Visibility="Collapsed"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="RecoveryHint" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,7,0,0"/>
                         <TextBlock x:Name="StorageLabel" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>

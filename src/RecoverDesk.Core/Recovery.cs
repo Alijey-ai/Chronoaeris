@@ -16,7 +16,7 @@ public sealed class Recovery
         if (item.InVault && LocalPaths.Within(destination, Path.GetDirectoryName(item.SourcePath)!))
             throw new IOException("Choisissez une destination en dehors du coffre.");
         for (string? directory = destination; directory is not null; directory = Path.GetDirectoryName(directory))
-            if (Path.GetFileName(directory).Equals(Vault.DirectoryName, StringComparison.OrdinalIgnoreCase))
+            if (Vault.IsFolder(Path.GetFileName(directory)))
                 throw new IOException("Choisissez une destination en dehors du coffre.");
 
         LocalPaths.CreateSafeDirectory(destination);
@@ -73,6 +73,14 @@ internal static class VerifiedTransfer
     {
         if (item.Sha256 is null || !LocalPaths.SafeExisting(item.SourcePath))
             throw new IOException("La source doit être vérifiable et disponible sur un lecteur local.");
+        if (item.Encrypted)
+        {
+            using var encrypted = LocalPaths.OpenStable(item.SourcePath);
+            using var reader = Vault.OpenEntry(item,encrypted,out var record);
+            reader.Restore(encrypted,output,record,token);
+            output.Flush(true);
+            return;
+        }
         if (!item.InVault)
         {
             // A writer already holding the file must finish before we read a copy.
@@ -120,6 +128,6 @@ internal static class VerifiedTransfer
             if (!string.Equals(Convert.ToHexString(hash.GetHashAndReset()), expected, StringComparison.Ordinal))
                 throw new IOException("L’empreinte de la copie ne correspond plus à celle de la sauvegarde.");
         }
-        finally { ArrayPool<byte>.Shared.Return(buffer); }
+        finally { ArrayPool<byte>.Shared.Return(buffer,clearArray:true); }
     }
 }

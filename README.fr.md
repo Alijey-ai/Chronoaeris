@@ -5,7 +5,7 @@
 
 **Find. Trace. Recover. Preserve.**
 
-[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.6](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.6) · [English](README.md) · [Français](README.fr.md)
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.7](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.7) · [English](README.md) · [Français](README.fr.md)
 
 Quel plan avez-vous envoyé vendredi dernier ? Le fichier a changé de nom et trois dossiers contiennent des révisions différentes. CHRONOAERIS recherche les fichiers locaux, rapproche les versions probables et montre les différences avant la copie.
 
@@ -48,6 +48,10 @@ Arrêtez-vous si une commande échoue. Conservez `PublicRelease=true` pour désa
 2. Recherchez `*.dwg`, examinez l’aperçu et ouvrez **Time Machine**. Comparez deux versions disponibles.
 3. Copiez vers une nouvelle destination et vérifiez les octets avec `Get-FileHash`. Activez **Smart Shield** pour préserver les versions futures.
 
+## Préserver les versions
+
+Dans **Paramètres**, contrôlez la clé DPAPI et la dernière vérification. Choisissez **Chiffrer les anciennes copies** pour copier v1 sans le modifier. Sauvegardez le dossier v2 complet et le profil Windows d’origine. Testez ensuite la restauration. [Capture](docs/screenshots/vault.png) · [Installation et retour arrière](docs/Installation.md)
+
 ## Architecture
 
 ```mermaid
@@ -72,14 +76,14 @@ Le client WPF appelle le moteur C# dans la session de l’utilisateur. Les ident
 
 ## Mesures
 
-Sur un poste Windows x64, les 36 tests du moteur ont réussi avec la configuration publique. Une analyse synthétique de 12 000 entrées a pris 1,32 s. La médiane atteignait 22,46 ms pour une chronologie de 5 000 éléments et 4,14 ms pour comparer 200 lignes. Les résultats varient selon le matériel, le cache et les documents.
+Sur un poste Windows x64, les 40 tests du moteur ont réussi avec la configuration publique. Une analyse synthétique de 12 000 entrées a pris 1,58 s. La médiane atteignait 23,58 ms pour une chronologie de 5 000 éléments et 4,61 ms pour comparer 200 lignes. Les résultats varient selon le matériel, le cache et les documents.
 
 File DNA a obtenu **100 % de précision, de rappel et de F1 sur 6 968 paires synthétiques étiquetées** réparties en trois lots de 2 048, 2 400 et 2 520 paires. Les 3 484 relations et 3 484 contrôles négatifs ont été correctement classés. Le rejeu inclut des cas connus. Ces scores ne garantissent aucune performance sur vos documents. [Méthode et limites](docs/Qualification-DNA.md)
 
 ## Confidentialité, contributions et droits
 
-Aucun envoi de télémétrie ou d’index distant. Les métadonnées, copies et versions restent locales. Le coffre détecte les altérations et conserve les contenus en clair. Limitez les accès et n’exécutez aucun fichier récupéré non fiable. [Signaler un problème de sécurité en privé](SECURITY.md)
+Aucun envoi de télémétrie ou d’index distant. Les métadonnées, copies et versions restent locales. Smart Shield chiffre les nouvelles versions et leurs manifestes avec AES-256-GCM. L’index, les originaux v1 et les restaurations restent lisibles. La perte des clés peut empêcher définitivement la récupération. [Migration, clés et sauvegarde](docs/Encryption.md) · [Confidentialité](PRIVACY.md). Limitez les accès et n’exécutez aucun fichier récupéré non fiable. [Signaler un problème de sécurité en privé](SECURITY.md)
 
 La [feuille de route](docs/Roadmap.md) privilégie la validation indépendante, les formats et la préservation. [Contribuer avec des exemples fictifs](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Notes de version](RELEASE-NOTES.fr.md)
 
-Code et documentation d’origine © Ali Jamil sous [licence MIT](LICENSE). [Nom et visuels](BRAND.md) soumis à des conditions distinctes. La validation juridique du nom reste en attente. [Mentions de tiers](THIRD-PARTY-NOTICES.txt) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM source](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.6/Chronoaeris-3.0.0-rc.6-source.cdx.json)
+Code et documentation d’origine © Ali Jamil sous [licence MIT](LICENSE). [Nom et visuels](BRAND.md) soumis à des conditions distinctes. La validation juridique du nom reste en attente. [Mentions de tiers](THIRD-PARTY-NOTICES.txt) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM source](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.7/Chronoaeris-3.0.0-rc.7-source.cdx.json)

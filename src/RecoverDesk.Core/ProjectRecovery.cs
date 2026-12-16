@@ -59,7 +59,7 @@ public static class ProjectRecovery
                     string relative=Path.GetRelativePath(Path.GetPathRoot(known)!,known);
                     directory=Path.GetFullPath(Path.Combine(root,known[..1],relative));
                     if(!LocalPaths.Within(directory,root) || directory!=LocalPaths.Normalize(directory) ||
-                        directory.Split('\\').Contains(Vault.DirectoryName,LocalPaths.Comparer)) throw new IOException("Destination");
+                        Vault.ContainsVault(directory)) throw new IOException("Destination");
                 }
                 LocalPaths.CreateSafeDirectory(directory);
                 if(e.Current!=null && File.Exists(Path.Combine(directory,Path.GetFileName(e.Name))))

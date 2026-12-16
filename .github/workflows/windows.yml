@@ -17,15 +17,27 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build RecoverDesk.slnx -c Release -p:NuGetAuditMode=all
-      - run: dotnet package list --project RecoverDesk.slnx --vulnerable --include-transitive
+      - name: Audit direct and transitive packages
+        run: |
+          $audit = dotnet package list --project RecoverDesk.slnx --vulnerable --include-transitive --format json
+          if ($LASTEXITCODE -or !($audit | Out-String | ConvertFrom-Json).projects -or ($audit -match '"vulnerabilities"|"severity": "error"')) { throw 'Review NuGet audit' }
+      - name: Validate documentation, source ZIP, SHA-256 and CycloneDX inventory
+        run: ./scripts/New-SourcePackage.ps1 -Output artifacts/source
+      - name: AES-GCM, DPAPI, interrupted migration and restore
+        run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --vault
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna validation
-      - run: dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/ui
+      - name: Filesystem integration and offline WPF recovery
+        run: |
+          dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --filesystem
+          if ($LASTEXITCODE) { throw 'Filesystem integration failed' }
+          dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/ui
       - run: ./scripts/Apply-LocalUpdate.ps1 -SelfTest
       - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/qualification -Enforce
       - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/audit -Audit -Enforce
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release -p:PublicRelease=true
-      - run: ./scripts/Publish.ps1 -PublicRelease
+      - name: Build an internal Windows x64 package on the ephemeral runner
+        run: ./scripts/Publish.ps1 -PublicRelease
       - run: |
           $hash = (Get-FileHash release/Chronoaeris.exe).Hash
           $bom = Get-Content release/sbom.cdx.json -Raw | ConvertFrom-Json

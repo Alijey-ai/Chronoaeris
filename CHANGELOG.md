@@ -1,5 +1,12 @@
 # CHRONOAERIS
 
+## 3.0.0-rc.7 · 2026-12-16
+
+- Encrypt new Smart Shield records and metadata in authenticated frames. Protect independent key generations through Windows DPAPI.
+- Add resumable, read-only legacy import, explicit verification and bilingual key controls. Preserve File DNA and Time Machine reads without staging unencrypted documents.
+- Protect newly committed index and settings files. Exclude both vault names from discovery, monitoring and recovery destinations.
+- Validate the source ZIP, documentation and CycloneDX inventory in Windows CI. Keep the executable internal pending Windows qualification and distribution review.
+
 ## 3.0.0-rc.6 · First public source pre-release
 
 - Published the migration history, bilingual build and recovery guidance, source checksums and a CycloneDX source inventory.

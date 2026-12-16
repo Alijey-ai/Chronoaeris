@@ -11,3 +11,7 @@ Review changes for source writes, privacy, unbounded parsing, cancellation, acce
 Proposez vos changements sur la branche main via une demande de fusion. Les contributions originales relèvent de la licence MIT du projet. Utilisez un poste sain, des fichiers synthétiques, PowerShell 7 et un SDK .NET 10 corrigé. Consultez les [instructions de compilation](docs/Compilation.md), exécutez les deux lots de contrôle File DNA et les régressions, et documentez tout contrôle ignoré. Ne réglez jamais les seuils à partir d’un lot réservé.
 
 Mettez à jour les deux README et le journal des changements. Vérifiez les droits d’accès, l’annulation, les limites des lecteurs et la compatibilité des données. N’ajoutez aucune donnée personnelle, pièce récupérée ou clé. Utilisez une adresse GitHub noreply vérifiée et suivez la [procédure de signalement privé](SECURITY.md).
+
+## Vault and release changes
+
+Use a disposable Windows account and generated documents. Run `dotnet run --project tests/RecoverDesk.Tests -c Release -- --vault` for focused checks, then the full [build and regression procedure](docs/Installation.md). Test the public profile separately. Include interruption, loss of keys, unchanged legacy originals and rollback in changes to the storage format. Never submit actual reports, profile paths or keys. Source candidates go through a reviewed branch, Windows CI, dependency audit, documentation checks and a file-level CycloneDX manifest. Keep executable packages internal.

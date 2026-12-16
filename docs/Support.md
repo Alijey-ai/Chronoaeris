@@ -26,3 +26,7 @@ Use a read-only working image on a healthy machine. Image extraction requires an
 | Archives and generic files | Signatures where known, size, SHA-256, sampled blocks and positional changes within reader limits. No general archive restoration or execution. |
 
 A proposed relationship is reviewable. A confirmed link records a user decision for this session. Equal file hashes establish byte identity within the read scope. Neither proves authorship. Time Machine displays known or explicitly inferred events. It cannot supply a complete history without sources. Smart Shield retains versions after a stable read and may miss short-lived replacements. See [usage and limits](File-Intelligence.md).
+
+## Storage compatibility
+
+Smart Shield stores new versions on local Windows storage with ACL support. Use NTFS for the vault even when source media use another filesystem. Legacy RecoverDesk-Vault is read-only. v2 requires the Windows DPAPI profile. [Backup, migration and verification](Encryption.md). The readable index and user-selected exports have separate privacy requirements.

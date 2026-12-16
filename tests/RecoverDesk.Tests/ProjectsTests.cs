@@ -93,7 +93,7 @@ internal static partial class Program
         Check(vault.Verify(default)==(2,0));
         var version=vault.Snapshot().Candidates.OrderBy(c=>c.SavedUtc).First();
         Check(File.ReadAllText(new Recovery().Copy(version,dir,false,default))=="Phase 1");
-        using(var edit=File.OpenWrite(version.SourcePath)) { edit.Position=version.DataOffset; edit.WriteByte(0); }
+        FlipBit(version.SourcePath,version.DataOffset);
         Check(vault.Verify(default)==(1,1));
         Check(File.ReadAllText(source)=="Phase 2 révisée");
     }

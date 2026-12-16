@@ -17,6 +17,8 @@ TestResults/
 /dist/
 /publish/
 **/RecoverDesk-Vault/
+**/RecoverDesk-Vault.v2/
+*.dpapi
 **/Updates/
 **/RecoverDesk - Fichiers récupérés/
 /fixtures/
@@ -83,6 +85,7 @@ Thumbs.db
 
 # Only reviewed synthetic screenshots belong in the repository
 *.png
+!docs/screenshots/vault.png
 !/docs/screenshots/main-synthetic.png
 !/docs/screenshots/search-synthetic.png
 

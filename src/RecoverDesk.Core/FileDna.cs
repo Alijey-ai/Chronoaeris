@@ -44,9 +44,10 @@ public static class FileDna
         if (!LocalPaths.IsLocal(path) || !(item.Backup?.InVault==true ? LocalPaths.SafeExisting(path):SearchAccess.Safe(path))
             || (item.Current is {} file && !SearchAccess.Readable(file))) throw new IOException("Source");
         using var input=LocalPaths.OpenStable(path);
+        using var cipher=item.Backup is {Encrypted:true} version ? Vault.OpenEntry(version,input,out _) : null;
         long offset=item.Backup?.DataOffset??item.Offset;
         if (offset<0 || (item.Runs==null && input.Length-offset<item.Length) ||
-            (item.Hash==null && input.Length-offset!=item.Length) ||
+            (cipher==null && item.Hash==null && input.Length-offset!=item.Length) ||
             (item.Current!=null && File.GetLastWriteTimeUtc(input.SafeFileHandle)!=item.Current.Modified))
             throw new IOException("Source modifiée / changed");
         input.Position=offset;
@@ -59,7 +60,8 @@ public static class FileDna
             token.ThrowIfCancellationRequested();
             int n=(int)Math.Min(item.Length-pos,65536);
             var span=data.Length>0?data.AsSpan((int)pos,n):chunk.AsSpan(0,n);
-            item.ReadRange(input,span,pos);
+            if (cipher!=null) cipher.Read(input,span);
+            else item.ReadRange(input,span,pos);
             sha.AppendData(span);
             for(int i=0;i+1024<=n && blocks.Count<256;i+=1024)
             {

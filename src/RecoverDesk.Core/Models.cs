@@ -14,6 +14,8 @@ public sealed record Candidate(
 {
     public string Name => Path.GetFileName(Origin);
     public bool InVault => DataOffset > 0;
+    internal bool Encrypted => InVault && LocalPaths.Comparer.Equals(
+        Path.GetFileName(Path.GetDirectoryName(SourcePath)),Vault.EncryptedName);
 }
 
 public sealed record ScanRoot(string Path, string Label, DocumentKind RecoveryContext = DocumentKind.Unknown,

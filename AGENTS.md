@@ -25,7 +25,7 @@ Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, 
 
 ## GitHub et revue CTO
 
-- Seule la préversion source v3.0.0-rc.6 a reçu une autorisation de publication. Ne publier aucun binaire ni runtime. Toute autre diffusion nécessite un accord explicite. Conserver le contrôle de la marque et des droits des tiers.
+- Conserver la préversion historique v3.0.0-rc.6. La mission rc.7 autorise uniquement une préversion source après validation de la branche, de la PR et de la CI. Ne publier aucun binaire ni runtime. Toute autre diffusion nécessite un accord explicite. Conserver le contrôle de la marque et des droits des tiers.
 - Réserver la propriété GitHub à Ali Jamil, dépôt Alijey-ai/Chronoaeris. Vérifier avec lui le compte authentifié avant toute publication, sans inscrire son adresse privée dans le dépôt. Ne pas exposer les identifiants. Respecter SemVer et synchroniser versions, étiquettes, README anglais et français, architecture, guides et journal des changements après chaque évolution importante.
 - Avant toute diffusion, auditer le code, les dépendances, les licences, la redistribution autonome Windows x64 et tout l’historique Git. MIT seulement pour les éléments dont les droits le permettent. Ne pas substituer une version dépendante du runtime sans accord. Vérifier et documenter toutes les obligations Microsoft et tierces.
 - Ne jamais publier de données privées, secrets, chemins personnels, documents récupérés, DWG, images disque, bases, index, journaux, exports NTFS ou coffres. Captures et tests uniquement synthétiques. Maintenir les exclusions, la CI, le signalement privé, la détection de secrets, la protection des envois et les alertes Dependabot lorsque disponibles.
@@ -60,3 +60,8 @@ Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, 
 - Tester le profil de compilation PublicRelease avec les exports expérimentaux bloqués, y compris dans les projets. Maintenir les contrôles des destinations, les empreintes, la reprise après interruption et la qualification physique avant de lever ces restrictions. Vérifier les droits, le compte exact et l’autorisation explicite avant tout envoi.
 
 - À partir de rc.5, conserver le rejeu des 2 400 paires et exécuter également `./scripts/Measure-IndependentDna.ps1 -Output artifacts/audit -Audit -Enforce` sur le nouveau lot de 2 520 paires. Garder les deux empreintes, les résultats et les cas négatifs. Toute optimisation fondée sur ce lot impose un autre jeu inédit. Exiger les essais sur matériel dédié, un Windows vierge et les droits de diffusion documentés avant la version stable.
+
+## Coffre chiffré
+
+- Conserver v1 en lecture seule, y compris ses marqueurs. Préserver le chemin historique, le trousseau DPAPI, les imports v2, les exclusions des deux coffres et les restaurations SHA-256. Tester la reprise, la rotation et une récupération de sauvegarde dans un profil synthétique.
+- Vérifier les deux configurations, les métadonnées de version et l’absence de données personnelles dans les captures. Exécuter scripts/New-SourcePackage.ps1 sur le commit final. Contrôler le CycloneDX, le ZIP et son empreinte. Conserver l’exécutable et le SBOM Windows hors de la préversion source.

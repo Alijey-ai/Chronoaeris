@@ -28,7 +28,7 @@ Pour une sauvegarde propriétaire d’Acrobat, relancez Acrobat ou ouvrez le PDF
 ## Préserver les prochaines sauvegardes
 
 1. Dans **Paramètres**, ajoutez les dossiers de sauvegarde automatique que vous souhaitez surveiller.
-2. Vérifiez la destination, le dossier parent du coffre, la durée de conservation et le quota. Le coffre utilise le sous-dossier `RecoverDesk-Vault`. Les données y sont lisibles par les comptes qui disposent des droits Windows correspondants.
+2. Vérifiez la destination, le dossier parent du coffre, la durée de conservation et le quota. Les nouvelles versions sont chiffrées dans `RecoverDesk-Vault.v2`. Pour copier les anciennes, lancez **Chiffrer les anciennes copies**, puis **Vérifier · SHA-256**. Conservez le dossier complet et le profil Windows. [Migration et restauration](Encryption.md).
 3. Activez **Activer la protection automatique** et enregistrez. Une fois la protection activée, réduire ou fermer la fenêtre place CHRONOAERIS dans la zone de notification. Vous pouvez rouvrir la fenêtre ou quitter CHRONOAERIS depuis cette icône.
 4. Cochez séparément **Lancer CHRONOAERIS au démarrage de Windows** si vous souhaitez conserver cette protection après un redémarrage. Si vous déplacez l’exécutable, désactivez puis réactivez ce réglage depuis son nouvel emplacement.
 

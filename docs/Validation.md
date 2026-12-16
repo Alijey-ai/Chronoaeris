@@ -1,5 +1,11 @@
 # Local qualification
 
+## Source candidate 3.0.0-rc.7
+
+On Windows x64 with .NET SDK 10.0.405 the engine passed 40/40 checks in both profiles and 8/8 local synthetic integration copies matched SHA-256. WPF passed the bilingual workflow, theme checks, encrypted record verification and 40-cycle stress run. Regression coverage includes interrupted v1 migration, repeated import, rotation, missing seals, swapped frames, modified tags and a complete same-profile backup restore. The three frozen DNA runs reproduced 3,484 TP and 3,484 TN. An extra project schedule test distinguished a renamed copy, a plausible revision and a weak shared-header hint. These are synthetic cases. There is no independent field accuracy estimate.
+
+Clean Windows, SmartScreen, cross-install key recovery, physical forensic media and third-party cryptographic review are unqualified. [Procedure](Encryption.md)
+
 ## Public source candidate 3.0.0-rc.6
 
 Windows x64, .NET 10.0.405 SDK, public restrictions enabled. The engine passed 36 of 36 checks. The WPF suite passed in English and French, light and dark. See [the hosted runs](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) for independent CI status. The reference measurements below belong to the earlier build.

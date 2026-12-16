@@ -70,6 +70,10 @@ internal static partial class Program
             ("Notifications et rupture de journal", WatchChanges),
             ("Image, corbeille, USN, vérification et lecture seule", Run(Forensics)),
             ("Migration du profil RecoverDesk", Run(Migration)),
+            ("AES-GCM · intégrité, ordre, volumes, interruption", Run(AuthenticatedVault)),
+            ("DPAPI · perte, rotation et restauration de clé", Run(VaultLifecycle)),
+            ("Migration v1 · interruption, reprise, restauration", Run(VaultUpgrade)),
+            ("File DNA · variations de dossiers de projet", Run(ProjectVariations)),
             ("DWG, BAK, SV$ et extension inconnue", Run(Dwg)),
             ("Word DOCX et paquets Excel XLSX/XLSM", Run(Office)),
             ("Conteneurs OLE hérités et sauvegardes natives", Run(LegacyAndNative)),
@@ -89,6 +93,9 @@ internal static partial class Program
             ("Rétention sûre, authenticité et quota", Run(Retention)),
             ("Persistance des paramètres et validation des chemins", Run(Preferences))
         };
+        if (args is ["--vault"]) cases = cases.Where(t => t.Name.StartsWith("AES-") || t.Name.StartsWith("DPAPI") ||
+            t.Name.StartsWith("Migration v1")).ToArray();
+        if (cases.Length==0) return 1;
         int failed = 0;
         foreach (var test in cases)
         {

@@ -1,3 +1,6 @@
+using System.Security.AccessControl;
+using System.Security.Principal;
+
 namespace RecoverDesk.Core;
 
 public static class LocalPaths
@@ -47,6 +50,18 @@ public static class LocalPaths
             throw new IOException("Le dossier est inaccessible, hors connexion ou redirigé.");
         Directory.CreateDirectory(path);
         if (!SafeExisting(path)) throw new IOException("Le dossier est inaccessible ou redirigé.");
+    }
+
+    // Only the newly created file gets a private ACL. Never change an existing profile or parent.
+    internal static FileStream PrivateFile(string path)
+    {
+        Investigation.RequireWritable();
+        using var identity = WindowsIdentity.GetCurrent();
+        var acl = new FileSecurity();
+        acl.SetAccessRuleProtection(true,false);
+        acl.AddAccessRule(new FileSystemAccessRule(identity.User!,FileSystemRights.FullControl,AccessControlType.Allow));
+        return new FileInfo(path).Create(FileMode.CreateNew,FileSystemRights.FullControl,FileShare.None,65536,
+            FileOptions.None,acl);
     }
 
     internal static FileStream OpenStable(string path) =>

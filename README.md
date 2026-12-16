@@ -5,7 +5,7 @@
 
 **Find. Trace. Recover. Preserve.**
 
-[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.6](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.6) · [English](README.md) · [Français](README.fr.md)
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.7](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.7) · [English](README.md) · [Français](README.fr.md)
 
 Which drawing did you send on Friday? A week later, the name has changed and three folders contain different revisions. CHRONOAERIS searches local files, connects likely versions and shows what changed before you copy a candidate to a safe destination.
 
@@ -48,6 +48,10 @@ Stop if a command fails. Keep `PublicRelease=true` for the public build to disab
 2. Search for `*.dwg`, inspect the preview and open **Time Machine**. Compare two available versions.
 3. Copy to a new destination and verify the bytes with `Get-FileHash`. Enable **Smart Shield** explicitly if you want to keep future versions.
 
+## Keep versions safely
+
+Open **Settings** to check the DPAPI key and last integrity check. Choose **Encrypt legacy copies** to copy v1 without changing it. Back up the entire v2 folder and the original Windows profile. Verify the backup before relying on it. [Settings screenshot](docs/screenshots/vault.png) · [Installation and rollback](docs/Installation.md)
+
 ## Architecture
 
 ```mermaid
@@ -72,14 +76,14 @@ A WPF client calls the C# engine in the current user session. Internal RecoverDe
 
 ## Measurements
 
-On one Windows x64 workstation the public build passed 36 engine checks. A synthetic scan of 12,000 entries took 1.32 seconds. Median times in the same test run were 22.46 ms for a 5,000-item timeline and 4.14 ms for a 200-line comparison. Hardware, caching and data shape affect these results.
+On one Windows x64 workstation the public profile passed 40 engine checks. A synthetic scan of 12,000 entries took 1.58 seconds. Median times in that run were 23.58 ms for a 5,000-item timeline and 4.61 ms for a 200-line comparison. Hardware, caching and data shape affect these results.
 
 File DNA scored **100% precision, recall and F1 on 6,968 labelled synthetic pairs** across three sets (2,048 validation, 2,400 replay, 2,520 audit). There were 3,484 true positives and 3,484 true negatives, with zero errors in those sets. The replay includes previously known cases. Real documents can differ substantially. [Method and limitations](docs/Qualification-DNA.md)
 
 ## Privacy, contribution and terms
 
-The app has no telemetry or cloud index. Local metadata, recovered files and vault contents can be sensitive. Vault authentication detects tampering. Contents remain in plaintext. Restrict access and never execute untrusted recovered files. [Report a security issue privately](SECURITY.md).
+The app has no telemetry or cloud index. Local metadata, recovered files and vault contents can be sensitive. New Smart Shield versions and manifests use AES-256-GCM with a Windows user-bound key. The index, v1 originals and restores remain readable. Losing the keys can permanently prevent recovery. See [migration, rotation and backup](docs/Encryption.md) and [privacy](PRIVACY.md). Restrict access and never execute untrusted recovered files. [Report a security issue privately](SECURITY.md).
 
 The [roadmap](docs/Roadmap.md) prioritizes independent validation, broader document coverage and preservation safeguards. [Contribute with synthetic examples](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release notes](RELEASE-NOTES.md)
 
-Original code and documentation © Ali Jamil under [MIT](LICENSE). The [working brand and artwork](BRAND.md) have separate terms. Trademark clearance remains pending. [Notices](THIRD-PARTY-NOTICES.txt) · [License inventory](LICENSE-INVENTORY.md) · [Source SBOM](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.6/Chronoaeris-3.0.0-rc.6-source.cdx.json)
+Original code and documentation © Ali Jamil under [MIT](LICENSE). The [working brand and artwork](BRAND.md) have separate terms. Trademark clearance remains pending. [Notices](THIRD-PARTY-NOTICES.txt) · [License inventory](LICENSE-INVENTORY.md) · [Source SBOM](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.7/Chronoaeris-3.0.0-rc.7-source.cdx.json)

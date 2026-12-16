@@ -1,19 +1,21 @@
-# CHRONOAERIS 3.0.0-rc.6 — The File Time Machine
+# CHRONOAERIS 3.0.0-rc.7 — The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
-Première préversion publique en code source pour Windows x64. [Compiler et tester](README.fr.md) · [Fonctions et limites](SUPPORT.fr.md) · [Sécurité](SECURITY.md)
+Préversion publique en code source pour Windows x64. [Compiler et tester](README.fr.md) · [Fonctions et limites](SUPPORT.fr.md) · [Sécurité](SECURITY.md)
 
 ## À découvrir
 
 Explorez les dossiers choisis, comparez les révisions avec File DNA et Smart Compare, puis suivez les événements dans Time Machine. Vérifiez les relations proposées avant toute récupération de projet. Smart Shield conserve les versions futures des fichiers surveillés. Les deux thèmes et les interfaces française et anglaise sont disponibles.
+
+Smart Shield chiffre désormais les nouvelles versions et leurs métadonnées avec AES-256-GCM. Les paramètres permettent la vérification, la rotation des clés DPAPI et la migration sans écriture dans v1. Les trois imports synthétiques ont été restaurés après une interruption. Huit copies d’intégration ont conservé leurs empreintes. [Procédure et limites](docs/Encryption.md)
 
 ## Contrôle de l’archive
 
 Téléchargez le ZIP source nommé et son fichier de contrôle. Dans le répertoire des téléchargements, vérifiez l’empreinte avant extraction.
 
 ```powershell
-$zip = 'Chronoaeris-3.0.0-rc.6-source.zip'
+$zip = 'Chronoaeris-3.0.0-rc.7-source.zip'
 if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'Empreinte incorrecte' }
 ```
 
@@ -21,8 +23,8 @@ Cette empreinte vise uniquement le ZIP nommé. GitHub propose aussi ses propres 
 
 ## Validation et limites
 
-36 tests moteur sur 36 et contrôles WPF réussis en local. File DNA atteint 100 % de précision, de rappel et de F1 sur 6 968 paires synthétiques étiquetées, dont des régressions connues. Le résultat sur des documents professionnels demeure incertain.
+40 tests moteur sur 40 et contrôles WPF réussis en local. File DNA atteint 100 % de précision, de rappel et de F1 sur 6 968 paires synthétiques étiquetées, dont des régressions connues. Le résultat sur des documents professionnels demeure incertain.
 
-Les essais sur matériel dédié et Windows 11 vierge restent à faire. La compilation publique décrite désactive l’export expérimental de plages d’image. Utilisez un poste sain et des données fictives. Ne rien écrire sur le disque examiné. Les données définitivement écrasées ou éliminées par TRIM sont irrécupérables. Le coffre local conserve ses contenus en clair.
+Les essais sur matériel dédié et Windows 11 vierge restent à faire. La compilation publique décrite désactive l’export expérimental de plages d’image. Utilisez un poste sain et des données fictives. Ne rien écrire sur le disque examiné. Les données définitivement écrasées ou éliminées par TRIM sont irrécupérables. Les originaux v1, les restaurations et l’index restent lisibles. Sauvegardez le dossier v2 complet et le profil Windows. La perte des clés peut empêcher définitivement la restauration.
 
 La licence MIT couvre les contributions originales au code et à la documentation. Les visuels et les éléments tiers ont des conditions distinctes. Les vérifications de marque et de redistribution binaire se poursuivent.

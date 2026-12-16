@@ -15,7 +15,7 @@ public static class SearchAccess
     {
         if (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\?\") || path.StartsWith(@"\\.\")) return false;
         for (string? part = path; part is not null; part = Path.GetDirectoryName(part))
-            if (Path.GetFileName(part).Equals(Vault.DirectoryName, StringComparison.OrdinalIgnoreCase) ||
+            if (Vault.IsFolder(Path.GetFileName(part)) ||
                 !LocalPaths.SafeAttributes(File.GetAttributes(part))) return false;
         return true;
     }
@@ -141,7 +141,7 @@ public sealed class SearchIndex(string directory)
         var samples = new List<string>();
         void Skip(string path) { skipped++; if (samples.Count < 40) samples.Add(path); }
         bool Excluded(string path) => excluded.Any(e => LocalPaths.Within(path, e)) ||
-            Path.GetFileName(path).Equals(Vault.DirectoryName, StringComparison.OrdinalIgnoreCase) ||
+            Vault.IsFolder(Path.GetFileName(path)) ||
             Path.GetFileName(path).Equals("$Recycle.Bin", StringComparison.OrdinalIgnoreCase);
         IEnumerable<SearchItem> Enumerate()
         {
@@ -194,7 +194,7 @@ public sealed class SearchIndex(string directory)
         Coverage result;
         try
         {
-            using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 65536))
+            using (var stream = LocalPaths.PrivateFile(temp))
             using (var writer = new BinaryWriter(stream,Encoding.UTF8,true))
             using (var bytes = new MemoryStream(Block))
             using (var page = new BinaryWriter(bytes))

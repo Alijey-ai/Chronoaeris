@@ -45,8 +45,8 @@ internal static partial class Program
         var origin = WriteDwg(path, "sauvegarde.bak", 7, 10 * 1024 * 1024);
         var now = DateTime.UtcNow;
         vault.Preserve(Scan(path).Candidates.Single(), settings, now.AddDays(-2), default);
-        var intruder = Path.Combine(settings.VaultPath, Guid.NewGuid().ToString("N") + ".rdvault");
-        var tempIntruder = Path.Combine(settings.VaultPath, Guid.NewGuid().ToString("N") + ".rdstage");
+        var intruder = Path.Combine(vault.EncryptedPath, Guid.NewGuid().ToString("N") + ".rdvault");
+        var tempIntruder = Path.Combine(vault.EncryptedPath, Guid.NewGuid().ToString("N") + ".rdstage");
         File.WriteAllText(intruder, "Données tierces");
         File.WriteAllText(tempIntruder, "Autre fichier tiers");
         File.SetLastWriteTimeUtc(tempIntruder, now.AddDays(-7));
@@ -55,7 +55,7 @@ internal static partial class Program
         var a = Scan(path).Candidates.Single();
         Check(vault.Preserve(a, settings, now, default) == VaultCapture.Saved);
         Check(vault.Preserve(a, settings, now, default) == VaultCapture.Duplicate);
-        using(var damaged=File.OpenWrite(vault.Snapshot().Candidates.Single().SourcePath)){damaged.Position=damaged.Length-1; damaged.WriteByte(81);}
+        FlipBit(vault.Snapshot().Candidates.Single().SourcePath);
         Check(vault.Preserve(a,settings,now,default)==VaultCapture.Saved);
         // Existing foreign .rdvault file is flagged, never deleted.
         Check(vault.Verify(default)==(1,1) && File.ReadAllText(intruder)=="Données tierces");

@@ -27,14 +27,14 @@ public sealed record Settings
         var files = ValidatePaths(WatchFiles);
         if(files.Any(f=>Path.GetDirectoryName(f)==null || Directory.Exists(f))) throw new ArgumentException("Fichier attendu");
         var exclusions = ValidatePaths(Exclusions);
-        var vault = Path.Combine(parent, Vault.DirectoryName);
+        if (Vault.ContainsVault(parent)) throw new ArgumentException("Vault parent / parent du coffre");
         if (!LocalPaths.IsLocal(destination) || !LocalPaths.IsLocal(parent))
             throw new ArgumentException("La destination et le coffre doivent se trouver sur un lecteur local.");
-        if (LocalPaths.Within(destination, vault))
+        if (Vault.ContainsVault(destination))
             throw new ArgumentException("Choisissez une destination en dehors du coffre.");
         if (RetentionDays is < 1 or > 3650 || MaximumMiB is < 16 or > 1_048_576)
             throw new ArgumentException("Saisissez une durée de 1 à 3 650 jours et un quota de 16 à 1 048 576 Mio.");
-        if (watches.Concat(files).Any(path => LocalPaths.Within(path, vault) || LocalPaths.Within(path, LocalPaths.StateDirectory)))
+        if (watches.Concat(files).Any(path => Vault.ContainsVault(path) || LocalPaths.Within(path, LocalPaths.StateDirectory)))
             throw new ArgumentException("Retirez le coffre et les dossiers internes des emplacements surveillés.");
         if (Protection && !watches.Concat(files).Any(path => !exclusions.Any(excluded => LocalPaths.Within(path, excluded))))
             throw new ArgumentException("Activez la protection avec au moins un dossier surveillé qui ne figure pas dans les exclusions.");
@@ -82,7 +82,7 @@ public sealed class SettingsStore(string stateDirectory)
         bool created = false;
         try
         {
-            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            using (var stream = LocalPaths.PrivateFile(temporary))
             {
                 created = true;
                 JsonSerializer.Serialize(stream, settings.Validate(), CoreJson.Default.Settings);

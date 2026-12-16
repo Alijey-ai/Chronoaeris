@@ -363,10 +363,25 @@ internal static class Program
         Assert(files.ShieldSelection.Content.ToString()=="Protect","Protection EN");
         Click(main.LanguageButton);
         await Wait(()=>files.Heading.Text=="Projets");
-        var testSettings=new SettingsWindow(new Settings{VaultParent=Path.GetDirectoryName(demo)!},0){Owner=main};
+        var parent=Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(demo)!,"Security")).FullName;
+        var config=new Settings{VaultParent=parent,Destination=@"C:\Demo\Restore"};
+        var vault=new Vault(config.VaultPath);
+        var sample=Path.Combine(parent,"Vault-example.bak");
+        var payload=new byte[512];
+        "AC1032"u8.CopyTo(payload);
+        payload[100]=7;
+        File.WriteAllBytes(sample,payload);
+        var backup=new Scanner(new()).Scan([new(parent,"Vault",Recursive:false)],[],false,null,default)
+            .Candidates.Single(c=>c.Origin==sample);
+        vault.Preserve(backup,config,DateTime.UtcNow,default);
+        var testSettings=new SettingsWindow(config with {VaultParent=Path.Combine("%TEMP%",Path.GetFileName(Path.GetDirectoryName(parent)!),Path.GetFileName(parent))},
+            vault.Snapshot().Bytes){Owner=main};
         testSettings.Show();
+        await Wait(()=>testSettings.KeyLabel.Text.Contains("DPAPI"));
         Click(testSettings.VerifyVault);
-        await Wait(()=>testSettings.StorageLabel.Text.Contains("0 invalides"));
+        await Wait(()=>testSettings.StorageLabel.Text.Contains("1 vérifiée · 0 invalides"));
+        await Wait(()=>testSettings.KeyLabel.Text.Contains("Dernier contrôle"));
+        await Render(testSettings,evidence,"vault-verified",[96]);
         testSettings.Close();
         Console.WriteLine("File DNA, Time Machine, comparaison, vérification du coffre et graphe OK");
     }

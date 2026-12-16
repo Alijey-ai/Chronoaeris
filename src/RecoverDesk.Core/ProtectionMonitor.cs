@@ -146,7 +146,7 @@ public sealed class ProtectionMonitor : IAsyncDisposable
     private bool IsAllowed(string path) =>
         (_settings.WatchFiles.Contains(path,LocalPaths.Comparer) || _settings.WatchFolders.Any(f=>LocalPaths.Within(path,f))) &&
         !_skip.Any(exclusion => LocalPaths.Within(path, exclusion)) &&
-        !path.Split(Path.DirectorySeparatorChar).Contains(Vault.DirectoryName, LocalPaths.Comparer);
+        !Vault.ContainsVault(path);
 
     private void Reconcile(CancellationToken token)
     {

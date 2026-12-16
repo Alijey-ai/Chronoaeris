@@ -58,13 +58,18 @@ internal static partial class Program
         var vault = new Vault(settings.VaultPath);
         vault.Preserve(item, settings, DateTime.UtcNow, default);
         var archived = vault.Snapshot().Candidates.Single();
-        using (var output = new FileStream(archived.SourcePath, FileMode.Open, FileAccess.Write))
-        {
-            output.Position = output.Length - 1;
-            output.WriteByte(100);
-        }
+        FlipBit(archived.SourcePath);
         Throws<IOException>(() => new Recovery().Copy(archived, path, false, default));
         Check(!File.Exists(Path.Combine(path, "Plan.dwg")));
+    }
+
+    private static void FlipBit(string path, long? offset=null)
+    {
+        using var file = File.Open(path,FileMode.Open,FileAccess.ReadWrite);
+        file.Position = offset ?? file.Length-1;
+        int value = file.ReadByte();
+        file.Position--;
+        file.WriteByte((byte)(value^1));
     }
 
     private static void Locked(string path)

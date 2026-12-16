@@ -1,5 +1,10 @@
 # CHRONOAERIS 3.0 · Redistribution review
 
+This license applies to original CHRONOAERIS source code and original project
+documentation authored for CHRONOAERIS. The CHRONOAERIS brand assets, third-party
+materials, and Microsoft runtime and SDK components are covered separately.
+See LICENSE-INVENTORY.md and THIRD-PARTY-NOTICES.txt.
+
 The tables and digests below refer to the archived SaveTrace rc.5 build. CHRONOAERIS rc.6 retains the same source license scope. Its own local package includes a newly generated sbom.cdx.json and SHA256.txt. The [brand notice](BRAND.md) describes the authorized use of the artwork. This review grants no rights to ship the runtime.
 
 Windows x64 · Internal review · 15 December 2026

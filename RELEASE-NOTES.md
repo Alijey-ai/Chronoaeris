@@ -1,24 +1,30 @@
-<p align="center"><img src="docs/brand/Chronoaeris.png" width="372" alt="CHRONOAERIS — The File Time Machine"></p>
-
-# CHRONOAERIS 3.0.0-rc.6 · Windows x64
+# CHRONOAERIS 3.0.0-rc.6 — The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
-Internal evaluation only. This standalone build includes .NET 10 and WPF. Extract the complete package on a healthy workstation. Compare the SHA-256 of Chronoaeris.exe with SHA256.txt before launching. The executable has no Authenticode signature. Windows may display a reputation or publisher warning. No clean Windows 11 acceptance test or download reputation test has been completed.
+First public source pre-release for Windows x64. Start with [the build guide](https://github.com/Alijey-ai/Chronoaeris/blob/v3.0.0-rc.6/README.md) or [les instructions en français](https://github.com/Alijey-ai/Chronoaeris/blob/v3.0.0-rc.6/README.fr.md).
 
-## Changes and validation
+## What to try
 
-- Added distributed document and binary markers to File DNA. Exact matches still require a full SHA-256 and equal length. Review each proposed relationship before recovery.
-- The previous 216 misses and three incorrect links now classify as intended. A separate new synthetic test contains 1,260 positive and 1,260 negative relationships. All matched the labels on three local runs. This result does not establish accuracy on other documents.
-- 36/36 engine checks passed locally. Eight generated files were copied with matching SHA-256. During rc.5 testing, seven reopened successfully in Word, Excel or AutoCAD. The PDF received byte verification only.
-- CHRONOAERIS now uses the approved clock and orbit emblem throughout Windows, the sidebar, About dialog and Search. The managed shortcut is Chronoaeris.lnk. The old executable and shared RecoverDesk profile remain in place.
+- Search selected folders, preview a match and compare candidate versions with File DNA, Time Machine and Smart Compare.
+- Trace a project, review missing files and copy surviving versions to a safe destination.
+- Configure Smart Shield for future changes. Switch between English and French, light and dark themes.
 
-## Limitations
+## Verify the download
 
-Image tests cover selected synthetic NTFS, FAT32 and exFAT layouts. The internal build retains experimental export only to an identified separate physical disk. Public builds disable range export. Dedicated-device validation remains pending. Surviving copies may help when the original bytes were overwritten or discarded by TRIM. CHRONOAERIS cannot recreate those lost bytes. No geometry reconstruction or arbitrary filesystem repair.
+Download the named source ZIP and its SHA-256 sidecar. From PowerShell in the download directory, run the following check before extracting.
 
-Keep LICENSE, THIRD-PARTY.md, licenses/ and sbom.cdx.json together. Review the distribution conditions and account ownership before any external release.
+```powershell
+$zip = 'Chronoaeris-3.0.0-rc.6-source.zip'
+if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'Checksum mismatch' }
+```
 
-## Distribution documentation
+That digest applies only to the named ZIP. GitHub generates its own additional source archives. The CycloneDX source inventory lists each tracked file and SHA-256. The notices preserve third-party attribution. No Windows executable, installer or bundled .NET runtime is provided.
 
-The readiness package adds upstream WPF and Windows Forms notices, the [component license inventory](LICENSE-INVENTORY.md), bilingual documentation and synthetic screenshots. The rc.5 inventory remains archived. Use the SBOM and checksum supplied with this build. Keep the complete folder. See the [French release notes](RELEASE-NOTES.fr.md).
+## Validation and limits
+
+36/36 local engine checks passed along with WPF checks in both languages and themes. File DNA reached 100% precision, recall and F1 across 6,968 labelled synthetic pairs, including known regression cases. This gives no guarantee on real files.
+
+Physical media recovery and a fresh Windows 11 environment remain unqualified. The documented public build disables experimental image-range export. Use only a healthy workstation and synthetic inputs for testing. Never write to an investigated disk. Overwritten or TRIM-discarded bytes cannot be recovered. The local vault stores plaintext.
+
+Original code and documentation use MIT. Artwork and third-party terms are separate. CHRONOAERIS remains a working name pending trademark verification. Binary redistribution remains under review.

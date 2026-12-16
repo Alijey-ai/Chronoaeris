@@ -14,7 +14,7 @@ Après le déploiement, vérifier l’état retourné par le script. Une install
 
 ## Migration CHRONOAERIS
 
-Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, les identifiants du coffre, les clés et la valeur de démarrage existante. Vérifier une sauvegarde récupérable avant toute migration. Tester le lancement isolé du nouveau lien avant de retirer SaveTrace.lnk. Préserver l’ancien exécutable et le lien archivé sous Updates. Garder le dépôt et son historique locaux pendant la vérification de la marque.
+Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, les identifiants du coffre, les clés et la valeur de démarrage existante. Vérifier une sauvegarde récupérable avant toute migration. Tester le lancement isolé du nouveau lien avant de retirer SaveTrace.lnk. Préserver l’ancien exécutable et le lien archivé sous Updates. Préserver la filiation des commits publics et la branche locale de migration.
 
 ## Sécurité et périmètre permanents
 
@@ -25,8 +25,8 @@ Conserver le répertoire historique %LOCALAPPDATA%\RecoverDesk, SaveTraceIndex, 
 
 ## GitHub et revue CTO
 
-- Publication suspendue. Aucun dépôt public, envoi de code, tag distant ou release avant approbation ultérieure explicite du CTO. La copie de préparation RecoverDesk 1.0 sous artifacts est obsolète. Ne jamais la publier.
-- Réserver la propriété GitHub à Ali Jamil, dépôt prévu Alijey-ai/Chronoaeris. Vérifier avec lui le compte authentifié avant toute publication, sans inscrire son adresse privée dans le dépôt. Ne pas exposer les identifiants. Respecter SemVer et synchroniser versions, étiquettes, README anglais et français, architecture, guides et journal des changements après chaque évolution importante.
+- Seule la préversion source v3.0.0-rc.6 a reçu une autorisation de publication. Ne publier aucun binaire ni runtime. Toute autre diffusion nécessite un accord explicite. Conserver le contrôle de la marque et des droits des tiers.
+- Réserver la propriété GitHub à Ali Jamil, dépôt Alijey-ai/Chronoaeris. Vérifier avec lui le compte authentifié avant toute publication, sans inscrire son adresse privée dans le dépôt. Ne pas exposer les identifiants. Respecter SemVer et synchroniser versions, étiquettes, README anglais et français, architecture, guides et journal des changements après chaque évolution importante.
 - Avant toute diffusion, auditer le code, les dépendances, les licences, la redistribution autonome Windows x64 et tout l’historique Git. MIT seulement pour les éléments dont les droits le permettent. Ne pas substituer une version dépendante du runtime sans accord. Vérifier et documenter toutes les obligations Microsoft et tierces.
 - Ne jamais publier de données privées, secrets, chemins personnels, documents récupérés, DWG, images disque, bases, index, journaux, exports NTFS ou coffres. Captures et tests uniquement synthétiques. Maintenir les exclusions, la CI, le signalement privé, la détection de secrets, la protection des envois et les alertes Dependabot lorsque disponibles.
 - Exécuter les tests et corriger les défauts critiques avant toute publication. Ne livrer que des versions validées avec SHA-256, résultats réels, limites et notes de version. Marquer en préversion si la validation de la récupération reste partielle. Signaler tout blocage par un avis NO-GO.

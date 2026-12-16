@@ -1,65 +1,85 @@
-<p align="center"><img src="docs/brand/Chronoaeris.png" width="350" alt="CHRONOAERIS — The File Time Machine"></p>
+<p align="center"><img src="docs/brand/banner.svg" width="620" alt="CHRONOAERIS — The File Time Machine"></p>
 
-[![Local Windows x64 build](docs/brand/build.svg)](docs/Validation.md) [![Core regression tests](docs/brand/tests.svg)](docs/Validation.md)
-
-# CHRONOAERIS 3.0.0-rc.6
+# CHRONOAERIS
+## The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
-Local candidate only. Trademark review and distribution approval are pending. Use the SBOM shipped with this build. The managed shortcut Chronoaeris.lnk retains the existing RecoverDesk profile. Open Settings → About for the build number.
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.6](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.6) · [English](README.md) · [Français](README.fr.md)
 
-## Release verification
+Which drawing did you send on Friday? A week later, the name has changed and three folders contain different revisions. CHRONOAERIS searches local files, connects likely versions and shows what changed before you copy a candidate to a safe destination.
 
-[French guide](README.fr.md) · [Release notes](RELEASE-NOTES.md) · [License inventory](LICENSE-INVENTORY.md) · [Archived rc.5 SBOM](docs/rc5/sbom.cdx.json) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+> **Source-only pre-release for Windows x64.** Build with the .NET 10 SDK. No installer, executable or bundled runtime is distributed. Test first with disposable files on a healthy computer.
 
-| Area | What is covered | Qualification boundary |
-|---|---|---|
-| Search | Local metadata, filters, optional content and duplicates | Access rights apply. Refresh before relying on an older index. |
-| Recovery | Accessible source copies, backups and retained versions | No reconstruction of bytes lost after overwriting or TRIM. |
-| Time Machine | Recorded and inferred events from available sources | Missing sources leave gaps. |
-| File DNA and Smart Compare | Identity by SHA-256 and length, possible lineage by content | 100% precision, recall and F1 on 2,520 synthetic pairs only. Review working documents manually. |
-| Projects and Smart Shield | Restore selected copies and keep stable versions | Short-lived changes can be missed. Protect the plaintext vault. |
-| Offline analysis | Selected NTFS, FAT32 and exFAT layouts in isolated images | Experimental. Dedicated-device validation remains pending. |
+![The installed application in an empty workspace](docs/screenshots/installed.png)
 
-[Format and filesystem matrix](docs/Support.md) · [Test protocol](docs/Qualification-DNA.md) · [Reproduction hashes](docs/rc5/reproduction.txt)
+## From a filename to a version you can check
 
-Extract the archive only on a healthy Windows x64 machine. Check its SHA-256 against the corresponding sidecar first. Keep the notices and documentation alongside the executable. The supplied runtime is bundled. [Windows 11 acceptance without a preinstalled runtime](docs/rc5/Windows-11.md) remains pending. The original code and documentation use MIT. Publishing the branded assets and distributing the autonomous binary are separate decisions. See the [full notices](THIRD-PARTY-NOTICES.txt).
+| Workspace | What to do |
+|---|---|
+| Universal Search | Index selected folders. Filter by name, extension, size or date. Natural Search understands a limited set of English and French phrases locally. |
+| File DNA | Inspect suggested relationships across renames and edits. Exact duplicates require equal lengths and full SHA-256 matches. Review probable links yourself. |
+| Time Machine | Step through dated observations, preserved versions and recovery events. A historical record can outlive the file it describes. |
+| Project Recovery | Follow relationships in the project graph. Review missing items and copy selected files or a project into a separate destination. |
+| Smart Compare | Check text, selected document structures, metadata or byte differences side by side. Confirm the copy in a trusted native viewer. |
+| Smart Shield | Choose files or folders to monitor, set retention and quota limits, and verify the local version vault. Monitoring requires the application to be running. |
 
-Local Windows x64 candidate. File DNA made no errors on the new 2,520 synthetic pairs. Real-world accuracy remains unverified. Review each proposed relationship before restoring a project. The standalone executable is unsigned.
+| Version history | Project relationships |
+|---|---|
+| ![Dark timeline](docs/screenshots/dark-timeline.png) | ![Project graph](docs/screenshots/projects.png) |
+| **Compare revisions** | **Preview a match** |
+| ![Comparison](docs/screenshots/compare.png) | ![Preview](docs/screenshots/preview.png) |
 
-Search reuses the last verified index. Press **F5** to reconcile offline changes immediately. The automatic refresh runs after a minute when Search is visible.
+The opening screenshot shows the installed client with no indexed folders. All examples use synthetic files. [Dark mode](docs/screenshots/english-dark.png) · [Natural Search](docs/screenshots/natural-search.png) · [Smart Shield](docs/screenshots/shield.png)
 
-Find a file, trace its history and compare surviving copies on your own Windows computer. This candidate is for local evaluation only.
+## Build and run
 
-![CHRONOAERIS in English, dark mode](docs/screenshots/english-dark.png)
+Use a healthy Windows x64 machine with PowerShell 7 and a patched .NET 10 SDK. Extract the source ZIP and open PowerShell in the folder containing `RecoverDesk.slnx`. The SDK may need network access for restore. The app works offline.
 
-[Local results](docs/Validation.md) · [Supported formats](docs/Support.md) · [Design](docs/Design.md) · [Roadmap](docs/Roadmap.md) · [MIT for original source](LICENSE)
+```powershell
+dotnet build RecoverDesk.slnx -c Release -p:PublicRelease=true
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
+dotnet run --project src/RecoverDesk.App -c Release --no-build
+```
 
-For the standalone build, extract the complete package on a healthy machine. Compare `Get-FileHash .\Chronoaeris.exe` to `SHA256.txt` before opening Chronoaeris.exe.
+Stop if a command fails. Keep `PublicRelease=true` for the public build to disable experimental range export. There is no need to run the maintainer's deployment scripts. Existing installations share their historical profile. Use a disposable Windows account for an independent trial.
 
-CHRONOAERIS searches existing files and folders, inspects local recovery candidates, reads selected forensic exports, compares historical versions and protects recognized application backups. The search screen opens first. Select one or more folders to build a local metadata index. Use Ctrl+F to search or enable Ctrl+Alt+F for this session. New profiles start in English and light mode. Select **Français · FR** or **English · EN** at the bottom of the sidebar to switch languages. Use **Dark mode** or **Light mode** independently. Both preferences persist. Some legacy diagnostics can remain in French.
+1. Choose **Select folders** and add a folder containing a few synthetic revisions.
+2. Search for `*.dwg`, inspect the preview and open **Time Machine**. Compare two available versions.
+3. Copy to a new destination and verify the bytes with `Get-FileHash`. Enable **Smart Shield** explicitly if you want to keep future versions.
 
-## Investigate a file
+## Architecture
 
-1. Select a result and open **Time Machine**. Select **File DNA** to check the limited batch against your reference. Select **Related** to inspect matching content. An exact hash match indicates identical bytes, while shared passages or blocks only suggest a relationship. Confirm or reject associations for this session.
-2. Select another file to compare against the reference or Ctrl-select two versions. **Smart Compare** reads supported fields without executing the documents. It cannot interpret DWG geometry.
-3. In **Projects**, search by approximate name, `path:folder`, `after:2026-01-01` or `before:2026-12-31`. Review the graph. Restore a selection or the displayed set to a new directory. Review the SHA-256 report for skipped or missing content.
-4. In **Smart Shield**, add individual files or enable project document coverage for watched folders. Verify the vault and set a retention period and quota. A preserved version is only available after a successful stable read.
+```mermaid
+flowchart LR
+  F[Selected folders] --> I[Local index]
+  I --> S[Search and preview]
+  S --> D[File DNA]
+  D --> T[Time Machine and projects]
+  V[Smart Shield vault] --> T
+  T --> C[Smart Compare]
+  C --> R[Verified copies]
+  E[Surviving files] --> R
+```
 
-Try “Find AutoCAD drawings modified yesterday” or “Show deleted PDF files from November”. Select **Edit filters** to correct the local interpretation. Search uses available evidence and cannot infer deleted content from a filename.
+A WPF client calls the C# engine in the current user session. Internal RecoverDesk identifiers preserve existing settings and storage. See the [architecture](docs/Architecture.md) and [test procedures](docs/Validation.md).
 
-[Limits and reproducible demonstrations](docs/File-Intelligence.md) · [Timeline](docs/screenshots/time-machine.png) · [Project graph](docs/screenshots/projects.png) · [Comparison](docs/screenshots/compare.png)
+## Coverage and limits
 
-## Workspace
+- **Files** — DWG, BAK and SV$ signatures and binary evidence, selected ASCII DXF structures, DOCX, XLSX and XLSM content, limited legacy Office, PDF, image and text inspection. No CAD reconstruction, macro execution, formula recalculation or OCR.
+- **Filesystems** — Windows-accessible folders and experimental inspection of selected NTFS, FAT32 and exFAT image layouts. Dedicated physical-device qualification and clean Windows 11 validation are pending. See the [support matrix](docs/Support.md).
+- **Preservation** — Never run, install, build or store results on a disk under investigation. Work from a read-only image on a healthy machine. Recover to another physical device. Physically overwritten bytes and data discarded by TRIM cannot be reconstructed. Search for a surviving copy.
 
-Use Ctrl+B to collapse or expand navigation, Alt+P to toggle preview and Ctrl+F to focus search. Drag the preview divider or resize and reorder column headers. Right-click a result for available actions. The top-right menu restores the default search columns and preview width. Layout, theme, language and animation preferences are stored separately from recovery settings. Motion follows Windows by default.
+## Measurements
 
-**Safety.** Use a healthy workstation and a working copy. Never run Windows, extract the executable, build, index or store results on a physical disk being investigated. On the separate workstation set SAVETRACE_INVESTIGATION=1 to suspend application writes, deployment and monitoring. This flag cannot prevent OS writes. Never open an untrusted result. An entry in a journal is evidence of an event, with no guarantee of surviving bytes. Overwritten or TRIM-discarded data cannot be restored by CHRONOAERIS.
+On one Windows x64 workstation the public build passed 36 engine checks. A synthetic scan of 12,000 entries took 1.32 seconds. Median times in the same test run were 22.46 ms for a 5,000-item timeline and 4.14 ms for a 200-line comparison. Hardware, caching and data shape affect these results.
 
-Use the permanent CHRONOAERIS desktop shortcut after local validation. To build on a safe Windows development machine with PowerShell 7 and a patched .NET 10 SDK, run `./scripts/Deploy-Local.ps1`. This compiles Release, runs the core and WPF suites, publishes a self-contained Windows x64 EXE and verifies its checksum before installation. Source folders and namespaces retain the RecoverDesk name. Existing data remains under the original user profile.
+File DNA scored **100% precision, recall and F1 on 6,968 labelled synthetic pairs** across three sets (2,048 validation, 2,400 replay, 2,520 audit). There were 3,484 true positives and 3,484 true negatives, with zero errors in those sets. The replay includes previously known cases. Real documents can differ substantially. [Method and limitations](docs/Qualification-DNA.md)
 
-[Guide français](README.fr.md) · [Architecture](docs/Architecture.md) · [Build and test](docs/Compilation.md) · [Roadmap](docs/Roadmap.md)
+## Privacy, contribution and terms
 
-No public release is approved. The previous RecoverDesk publication staging area is obsolete. Standalone redistribution terms and the final privacy and licensing review remain open.
+The app has no telemetry or cloud index. Local metadata, recovered files and vault contents can be sensitive. Vault authentication detects tampering. Contents remain in plaintext. Restrict access and never execute untrusted recovered files. [Report a security issue privately](SECURITY.md).
 
-![CHRONOAERIS in English, light mode](docs/screenshots/english-light.png)
+The [roadmap](docs/Roadmap.md) prioritizes independent validation, broader document coverage and preservation safeguards. [Contribute with synthetic examples](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release notes](RELEASE-NOTES.md)
+
+Original code and documentation © Ali Jamil under [MIT](LICENSE). The [working brand and artwork](BRAND.md) have separate terms. Trademark clearance remains pending. [Notices](THIRD-PARTY-NOTICES.txt) · [License inventory](LICENSE-INVENTORY.md) · [Source SBOM](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.6/Chronoaeris-3.0.0-rc.6-source.cdx.json)

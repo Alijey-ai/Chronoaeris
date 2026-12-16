@@ -1,10 +1,16 @@
 # CHRONOAERIS
 
+## 3.0.0-rc.6 · First public source pre-release
+
+- Published the migration history, bilingual build and recovery guidance, source checksums and a CycloneDX source inventory.
+- Added pull request review guidance, dependency review and exclusions for forensic exports.
+- Kept the Windows standalone package internal pending redistribution review.
+
 ## 3.0.0-rc.6 · 2026-12-16 · Local brand migration
 
 - Applied the approved CHRONOAERIS artwork to the shell, tray, splash, About dialog and both themes. Added the embossed Search state.
 - Tested the new shortcut in isolation before retiring its predecessor. Retained the previous executable and shared profile, vault, index and startup setting.
-- Public distribution remains on hold pending trademark and distribution review.
+- Trademark review and Windows redistribution approval remain pending.
 
 ## 3.0.0-rc.5 · Repository preparation
 

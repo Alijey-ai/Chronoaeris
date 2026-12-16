@@ -1,83 +1,85 @@
-<p align="center"><img src="docs/brand/Chronoaeris.png" width="350" alt="CHRONOAERIS — The File Time Machine"></p>
+<p align="center"><img src="docs/brand/banner.svg" width="620" alt="CHRONOAERIS — The File Time Machine"></p>
 
-[![Local Windows x64 build](docs/brand/build.svg)](docs/Validation.md) [![Core regression tests](docs/brand/tests.svg)](docs/Validation.md)
-
-# CHRONOAERIS 3.0.0-rc.6
+# CHRONOAERIS
+## The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
-Préversion locale en attente de vérification de la marque et des droits de diffusion. Utilisez le SBOM livré avec cet exécutable. Le raccourci Chronoaeris.lnk conserve le profil RecoverDesk. La version est visible dans Paramètres → À propos.
+[![Windows x64](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) · [v3.0.0-rc.6](https://github.com/Alijey-ai/Chronoaeris/releases/tag/v3.0.0-rc.6) · [English](README.md) · [Français](README.fr.md)
 
-## Dossier de qualification
+Quel plan avez-vous envoyé vendredi dernier ? Le fichier a changé de nom et trois dossiers contiennent des révisions différentes. CHRONOAERIS recherche les fichiers locaux, rapproche les versions probables et montre les différences avant la copie.
 
-[Notes de version](RELEASE-NOTES.fr.md) · [Fonctions, formats et systèmes de fichiers](SUPPORT.fr.md) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM archivé rc.5](docs/rc5/sbom.cdx.json) · [Sécurité](SECURITY.md) · [Contributions](CONTRIBUTING.md)
+> **Préversion pour Windows x64 publiée en code source uniquement.** La compilation nécessite le SDK .NET 10. Aucun installateur, exécutable ou moteur .NET n’est fourni. Commencez avec des fichiers fictifs sur un poste sain.
 
-Contrôlez d’abord l’empreinte de l’archive sur un poste Windows x64 sain. Conservez toutes les notices. Le moteur .NET est intégré. La [validation sur un Windows 11 vierge](docs/rc5/Windows-11.md) reste à effectuer. La précision, le rappel et le score F1 de 100 % se rapportent uniquement au lot synthétique de 2 520 paires. Les [empreintes de reproduction](docs/rc5/reproduction.txt) permettent de contrôler le code du test et ses sorties. Les essais sur supports physiques dédiés restent à effectuer. La licence MIT couvre le code et la documentation d’origine. Les droits de publication de la marque et la redistribution du binaire Microsoft embarqué restent distincts. Voir les [mentions complètes](THIRD-PARTY-NOTICES.txt).
+![Application installée, espace de recherche vide](docs/screenshots/installed.png)
 
-Préversion locale pour Windows x64. File DNA a classé correctement les 2 520 nouvelles paires synthétiques. La précision sur documents réels reste à mesurer. Vérifiez chaque relation avant restauration. Le binaire est autonome et non signé.
+## Retrouver une version et la vérifier
 
-La recherche réutilise le dernier index vérifié. Appuyez sur **F5** pour prendre en compte immédiatement les changements effectués pendant la fermeture. La mise à jour automatique se lance après une minute si la recherche reste visible.
-
-Retrouvez un fichier, suivez les traces de ses versions et comparez les copies disponibles. Les traitements restent sur votre poste Windows. Cette version est réservée à l’évaluation locale.
-
-![Time Machine](docs/screenshots/dark-timeline.png)
-
-[Validation locale](docs/Validation.md) · [Formats et limites](docs/Support.md) · [Design](docs/Design.md) · [Roadmap](docs/Roadmap.md) · [MIT pour le code original](LICENSE)
-
-Pour tester l’exécutable autonome, extrayez le paquet complet sur un poste sain, comparez le résultat de `Get-FileHash .\Chronoaeris.exe` avec `SHA256.txt`, puis ouvrez Chronoaeris.exe.
-
-## Langue et apparence
-
-Les nouveaux profils démarrent en anglais et en thème clair. En bas du volet, **Français · FR** passe en français et **English · EN** rétablit l’anglais. Le bouton au soleil ou à la lune passe du thème clair au thème sombre. Les deux choix sont indépendants et mémorisés. Les préférences déjà enregistrées sont conservées. Certains diagnostics techniques peuvent rester en français.
-
-## Avant de commencer
-
-Utilisez le raccourci **CHRONOAERIS** du Bureau sur un disque sain. Sans index, choisissez les dossiers qui vous intéressent. Une nouvelle sélection remplace la liste précédente. L’analyse se déroule en arrière-plan. **Couverture** montre les racines, les exclusions et les surveillances actives. La commande **Effacer l’index** du menu **…** supprime les métadonnées de recherche. Les requêtes restent en mémoire pendant la session.
-
-Ne démarrez jamais Windows ou CHRONOAERIS depuis le disque physique à préserver. Même le lancement du fichier unique peut écrire dans le cache Windows. Sur une autre machine saine, travaillez sur une copie. Déclarez `$env:SAVETRACE_INVESTIGATION='1'` avant toute commande pour bloquer l’installation, les écritures applicatives et la surveillance. L’argument `--forensic` restreint la session de l’application. Il ne remplace ni un bloqueur matériel d’écriture ni un poste sain. Aucun mécanisme ne détermine seul quels supports font l’objet d’une expertise.
-
-## Enquête sur un fichier
-
-- Essayez « Retrouve mes fichiers Excel de la semaine dernière ». Le bouton **Modifier les filtres** permet de corriger la traduction locale. Une recherche de suppression exploite les traces déjà disponibles et la corbeille accessible.
-- Sélectionnez un fichier, ouvrez **Time Machine**, puis lancez **File DNA**. Filtrez par **Liens détectés**. Vérifiez les indices avant de confirmer ou de rejeter une proposition pour la session. Cliquez sur une autre version puis sur **Comparer**.
-- Dans **Projets**, filtrez par nom approché, `path:dossier`, `after:2026-01-01` ou `before:2026-12-31`. Explorez le graphe puis choisissez les lignes à restaurer. Le bouton **Restaurer le projet…** prépare une nouvelle arborescence et un compte rendu local.
-- Dans **Smart Shield**, vous pouvez ajouter des fichiers ou inclure les documents des dossiers surveillés. Le bouton de vérification contrôle le coffre sans le réparer.
-
-[Guide et limites](docs/File-Intelligence.md) · [Chronologie](docs/screenshots/time-machine.png) · [Projets](docs/screenshots/projects.png) · [Comparaison](docs/screenshots/compare.png)
-
-## Disposition
-
-- **Ctrl+B** ou le bouton du volet permet de passer de 220 à 56 unités WPF. Survolez une icône pour lire son infobulle.
-- **Alt+P** affiche ou masque l’aperçu. Faites glisser la poignée centrale pour régler sa largeur. Le texte et les métadonnées se sélectionnent et se copient. Quand la place manque, le chemin reste accessible dans l’aperçu.
-- **Ctrl+F** place le curseur dans la recherche. **F5** actualise la recherche ou la chronologie et lance une analyse rapide dans Récupération. **Échap** annule une opération. **Ctrl+C** copie le chemin de la ligne sélectionnée dans la recherche.
-- Cliquez sur un en-tête pour trier, déplacez-le pour réorganiser les colonnes ou faites glisser sa bordure pour le redimensionner. Le clic droit ouvre les actions de la sélection. Le menu **…** permet de masquer le chemin et de rétablir les colonnes de recherche et la largeur d’aperçu.
-- Les commandes du bas contrôlent la langue, le thème, les animations et le raccourci global de session. **Animations · Auto** respecte Windows. Les clics successifs sélectionnent les animations actives, le mouvement réduit, puis le mode automatique.
-
-## Recherche
-
-Utilisez Ctrl+F, puis tapez un nom, un chemin ou plusieurs critères. Le raccourci global Ctrl+Alt+F est facultatif pour la session. Un espace combine les critères. Utilisez des guillemets pour les expressions. Les résultats sont limités aux 500 premiers. Affinez la requête en cas de limite.
-
-| Requête | Fonction |
+| Espace | Utilisation |
 |---|---|
-| `projet`, `~projet`, `*.dwg` | Fragment de nom, une faute tolérée, masque |
-| `ext:pdf`, `ext:`, `type:image`, `type:folder` | Extension, sans extension, catégorie ou dossier |
-| `hidden:true path:Documents` | Éléments masqués dans un chemin contenant Documents |
-| `size:>100MB after:2026-01-01` | Plus de 100 Mio et modification depuis le 1er janvier inclus |
-| `before:2026-12-01`, `date:2026-11-30` | Date locale de modification |
-| `re:^plan[0-9]+` | Expression régulière sur le nom normalisé |
-| `content:facture` | Activez **Contenu** pour autoriser la lecture de texte compatible |
+| Recherche universelle | Indexez les dossiers choisis. Filtrez par nom, extension, taille ou date. La recherche naturelle interprète localement un ensemble limité de formulations en français et en anglais. |
+| File DNA | Examinez les liens proposés malgré les renommages ou les modifications. Les doublons exacts exigent une taille identique et la même empreinte SHA-256 complète. Confirmez les autres liens vous-même. |
+| Time Machine | Parcourez les observations datées, les versions conservées et les récupérations. Une trace peut subsister après la disparition du fichier. |
+| Récupération de projet | Suivez le graphe des relations. Vérifiez les éléments manquants et copiez une sélection ou le projet vers une destination distincte. |
+| Smart Compare | Comparez côte à côte du texte, certaines structures documentaires, les métadonnées ou les octets. Contrôlez la copie dans un logiciel de confiance. |
+| Smart Shield | Choisissez les fichiers ou dossiers surveillés, réglez la durée de rétention et le quota, puis vérifiez le coffre local. La surveillance nécessite que l’application reste ouverte. |
 
-Le contenu s’extrait à la demande dans un cache mémoire borné. Décochez **Contenu** pour le vider. Word et Excel modernes, TXT, CSV et certains PDF textuels sont pris en charge. Aucun OCR, déchiffrement, exécution de macro ou moteur Office embarqué. Les PDF avec polices encodées peuvent ne rien renvoyer. Les doublons se comparent par taille, préfixe puis SHA-256. Un lien physique déjà compté est exclu. Les octets répétés indiquent un volume logique. Aucun fichier n’est supprimé.
+| Historique des versions | Relations du projet |
+|---|---|
+| ![Chronologie sombre](docs/screenshots/dark-timeline.png) | ![Graphe du projet](docs/screenshots/projects.png) |
+| **Comparer les révisions** | **Prévisualiser un résultat** |
+| ![Comparaison](docs/screenshots/compare.png) | ![Aperçu](docs/screenshots/preview.png) |
 
-## Récupération et protection
+La première capture montre l’application installée sans dossier indexé. Les exemples utilisent des fichiers synthétiques. [Mode sombre](docs/screenshots/english-dark.png) · [Recherche naturelle](docs/screenshots/natural-search.png) · [Smart Shield](docs/screenshots/shield.png)
 
-1. **Récupération** conserve l’analyse rapide, complète ou ciblée des formats AutoCAD, Excel, Word et PDF. Sélectionnez les candidats pour voir les versions et copier vers un autre emplacement. [Guide des formats historiques](docs/Guide-utilisateur.md).
-2. **Scan avancé** examine une image brute pour rechercher des fragments contigus PDF/JPEG, un export USN v2 ou une MFT exportée compatible. Une entrée de journal ne contient pas le document. Une signature peut être un faux positif. Vérifiez les copies dans un environnement isolé.
-3. **Time Machine** regroupe la sélection courante, des résultats de l’index, la corbeille de l’utilisateur, le coffre, les résultats de récupération et les traces importées. Pour les sauvegardes automatiques, commencez par une analyse rapide. Sélectionnez un dossier File History ou un cliché déjà rendu accessible. Les correspondances de nom ne prouvent pas une filiation.
-4. **Protection** configure les emplacements surveillés, le coffre, les exclusions, la durée et le quota. Elle cible les sauvegardes reconnues des applications prises en charge. Elle ne constitue pas une sauvegarde intégrale du disque.
+## Compiler et lancer
 
-Ne lancez aucun fichier douteux. Les données physiquement écrasées ou éliminées par TRIM ne sont pas restaurables par CHRONOAERIS. [Compilation](docs/Compilation.md) · [Roadmap](docs/Roadmap.md).
+Utilisez un poste Windows x64 sain, PowerShell 7 et un SDK .NET 10 à jour. Décompressez le ZIP source et ouvrez PowerShell dans le dossier contenant `RecoverDesk.slnx`. Le SDK peut accéder au réseau pour restaurer ses composants. L’application fonctionne hors ligne.
 
-## Aperçu avec données de test
+```powershell
+dotnet build RecoverDesk.slnx -c Release -p:PublicRelease=true
+dotnet run --project tests/RecoverDesk.Tests -c Release --no-build
+dotnet run --project src/RecoverDesk.App -c Release --no-build
+```
 
-![Recherche dans un dossier synthétique. La colonne Chemin a été masquée pour la capture.](docs/screenshots/search-synthetic.png)
+Arrêtez-vous si une commande échoue. Conservez `PublicRelease=true` pour désactiver l’export expérimental de plages d’octets. Les scripts de déploiement du mainteneur ne sont pas nécessaires. Le logiciel retrouve le profil historique. Pour un essai indépendant, utilisez un compte Windows temporaire.
+
+1. Choisissez **Français** dans le volet, puis **Choisir des dossiers**. Ajoutez quelques versions fictives.
+2. Recherchez `*.dwg`, examinez l’aperçu et ouvrez **Time Machine**. Comparez deux versions disponibles.
+3. Copiez vers une nouvelle destination et vérifiez les octets avec `Get-FileHash`. Activez **Smart Shield** pour préserver les versions futures.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  F[Dossiers choisis] --> I[Index local]
+  I --> S[Recherche et aperçu]
+  S --> D[File DNA]
+  D --> T[Time Machine et projets]
+  V[Coffre Smart Shield] --> T
+  T --> C[Smart Compare]
+  C --> R[Copies vérifiées]
+  E[Fichiers subsistants] --> R
+```
+
+Le client WPF appelle le moteur C# dans la session de l’utilisateur. Les identifiants internes RecoverDesk préservent les paramètres et les emplacements historiques. [Architecture](docs/Architecture.md) · [Guide utilisateur](docs/Guide-utilisateur.md)
+
+## Formats et limites
+
+- **Fichiers** — Signatures et comparaison binaire pour DWG, BAK et SV$, certaines structures DXF ASCII, contenus DOCX, XLSX et XLSM, inspection limitée des anciens fichiers Office, PDF, images et textes. Aucun recalcul, lancement de macro, OCR ou reconstruction géométrique.
+- **Systèmes de fichiers** — Dossiers accessibles sous Windows et inspection expérimentale de certaines images NTFS, FAT32 et exFAT. Les essais sur supports physiques dédiés et sur Windows 11 vierge restent à faire. [Matrice de prise en charge](SUPPORT.fr.md)
+- **Préservation** — Ne lancez, n’installez et ne compilez rien sur un disque à examiner. Travaillez sur une image en lecture seule depuis un poste sain. Récupérez vers un autre disque physique. Les octets définitivement écrasés et les données éliminées par TRIM sont irrécupérables. Recherchez une copie encore présente.
+
+## Mesures
+
+Sur un poste Windows x64, les 36 tests du moteur ont réussi avec la configuration publique. Une analyse synthétique de 12 000 entrées a pris 1,32 s. La médiane atteignait 22,46 ms pour une chronologie de 5 000 éléments et 4,14 ms pour comparer 200 lignes. Les résultats varient selon le matériel, le cache et les documents.
+
+File DNA a obtenu **100 % de précision, de rappel et de F1 sur 6 968 paires synthétiques étiquetées** réparties en trois lots de 2 048, 2 400 et 2 520 paires. Les 3 484 relations et 3 484 contrôles négatifs ont été correctement classés. Le rejeu inclut des cas connus. Ces scores ne garantissent aucune performance sur vos documents. [Méthode et limites](docs/Qualification-DNA.md)
+
+## Confidentialité, contributions et droits
+
+Aucun envoi de télémétrie ou d’index distant. Les métadonnées, copies et versions restent locales. Le coffre détecte les altérations et conserve les contenus en clair. Limitez les accès et n’exécutez aucun fichier récupéré non fiable. [Signaler un problème de sécurité en privé](SECURITY.md)
+
+La [feuille de route](docs/Roadmap.md) privilégie la validation indépendante, les formats et la préservation. [Contribuer avec des exemples fictifs](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Notes de version](RELEASE-NOTES.fr.md)
+
+Code et documentation d’origine © Ali Jamil sous [licence MIT](LICENSE). [Nom et visuels](BRAND.md) soumis à des conditions distinctes. La validation juridique du nom reste en attente. [Mentions de tiers](THIRD-PARTY-NOTICES.txt) · [Inventaire des licences](LICENSE-INVENTORY.md) · [SBOM source](https://github.com/Alijey-ai/Chronoaeris/releases/download/v3.0.0-rc.6/Chronoaeris-3.0.0-rc.6-source.cdx.json)

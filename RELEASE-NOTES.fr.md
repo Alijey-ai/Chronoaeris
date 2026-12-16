@@ -1,27 +1,28 @@
-<p align="center"><img src="docs/brand/Chronoaeris.png" width="350" alt="CHRONOAERIS — The File Time Machine"></p>
-
-# CHRONOAERIS 3.0.0-rc.6 · Notes de version
+# CHRONOAERIS 3.0.0-rc.6 — The File Time Machine
 
 **Find. Trace. Recover. Preserve.**
 
-Cette préversion autonome pour Windows x64 est réservée à l’évaluation interne. Le moteur .NET 10 et WPF sont intégrés. L’exécutable est non signé. Windows peut afficher un avertissement de réputation ou d’éditeur inconnu. Les essais sur un Windows 11 sans runtime préinstallé et la réputation SmartScreen restent à vérifier.
+Première préversion publique en code source pour Windows x64. [Compiler et tester](README.fr.md) · [Fonctions et limites](SUPPORT.fr.md) · [Sécurité](SECURITY.md)
 
-## Installation et mise à jour
+## À découvrir
 
-1. Sur un poste sain, comparez le SHA-256 de l’archive au fichier de contrôle qui l’accompagne. Décompressez tout le dossier dans un nouvel emplacement de test.
-2. Dans ce dossier, comparez le résultat de `Get-FileHash .\Chronoaeris.exe -Algorithm SHA256` au fichier `SHA256.txt`. Ouvrez uniquement un exemplaire de confiance. La somme de contrôle ne certifie pas l’identité de l’éditeur.
-3. Pour une première évaluation, choisissez un dossier de fichiers synthétiques puis vérifiez la recherche, l’aperçu et la copie dans une autre destination vide. Comparez les empreintes source et destination.
-4. Le nouveau raccourci Chronoaeris.lnk est testé avant le retrait de l’ancien. L’outil de déploiement du projet vérifie les tests et l’empreinte, attend la fermeture du programme si nécessaire et conserve le binaire précédent. N’écrasez pas manuellement le binaire installé.
+Explorez les dossiers choisis, comparez les révisions avec File DNA et Smart Compare, puis suivez les événements dans Time Machine. Vérifiez les relations proposées avant toute récupération de projet. Smart Shield conserve les versions futures des fichiers surveillés. Les deux thèmes et les interfaces française et anglaise sont disponibles.
 
-## Changements et résultats
+## Contrôle de l’archive
 
-- File DNA compare des repères répartis dans les documents et les données binaires. Le classement « identique » impose la même longueur et la même empreinte SHA-256 complète.
-- Le rejeu de 2 400 paires corrige les 216 omissions et les trois faux liens connus. Le nouveau lot synthétique de 1 260 relations et 1 260 contrôles négatifs a donné 100 % de précision, de rappel et de F1. Ces scores ne prédisent pas la qualité sur des documents professionnels. Confirmez chaque relation proposée.
-- Les 36 tests du moteur ont réussi. Lors de l’intégration initiale de la rc.5, les huit copies de référence ont conservé leurs empreintes. Word, Excel et AutoCAD ont rouvert sept fichiers. Le PDF a été vérifié par empreinte uniquement.
-- Le cadran et son orbite identifient désormais CHRONOAERIS dans Windows, le volet latéral, la recherche et la fenêtre À propos. Le profil RecoverDesk et l’ancien exécutable restent à leur emplacement.
+Téléchargez le ZIP source nommé et son fichier de contrôle. Dans le répertoire des téléchargements, vérifiez l’empreinte avant extraction.
 
-## Limites et distribution
+```powershell
+$zip = 'Chronoaeris-3.0.0-rc.6-source.zip'
+if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'Empreinte incorrecte' }
+```
 
-La lecture d’images NTFS, FAT32 et exFAT couvre des structures synthétiques précises. Aucune validation sur deux supports physiques dédiés. Le profil de diffusion désactive l’export des plages forensiques. Le binaire interne autorise uniquement une destination physique identifiée et distincte pour ces exports expérimentaux. Les données écrasées ou rendues indisponibles par TRIM ne peuvent être recréées. Recherchez une autre copie accessible.
+Cette empreinte vise uniquement le ZIP nommé. GitHub propose aussi ses propres archives. Le SBOM CycloneDX inventorie chaque fichier source suivi et son empreinte. Les mentions de tiers sont jointes. La livraison ne contient ni exécutable Windows, ni installateur, ni runtime .NET.
 
-Consultez la [matrice de prise en charge](SUPPORT.fr.md), les [règles de sécurité](SECURITY.md), l’[inventaire](LICENSE-INVENTORY.md) et le [SBOM](docs/rc5/sbom.cdx.json). La redistribution externe reste suspendue.
+## Validation et limites
+
+36 tests moteur sur 36 et contrôles WPF réussis en local. File DNA atteint 100 % de précision, de rappel et de F1 sur 6 968 paires synthétiques étiquetées, dont des régressions connues. Le résultat sur des documents professionnels demeure incertain.
+
+Les essais sur matériel dédié et Windows 11 vierge restent à faire. La compilation publique décrite désactive l’export expérimental de plages d’image. Utilisez un poste sain et des données fictives. Ne rien écrire sur le disque examiné. Les données définitivement écrasées ou éliminées par TRIM sont irrécupérables. Le coffre local conserve ses contenus en clair.
+
+La licence MIT couvre les contributions originales au code et à la documentation. Les visuels et les éléments tiers ont des conditions distinctes. Les vérifications de marque et de redistribution binaire se poursuivent.

@@ -10,10 +10,10 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
       - run: dotnet build RecoverDesk.slnx -c Release -p:NuGetAuditMode=all
@@ -22,7 +22,7 @@ jobs:
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release --no-build -- --dna validation
       - run: dotnet run --project tests/RecoverDesk.UiChecks -c Release --no-build -- artifacts/ui
       - run: ./scripts/Apply-LocalUpdate.ps1 -SelfTest
-      - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/qualification
+      - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/qualification -Enforce
       - run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/audit -Audit -Enforce
       - run: dotnet run --project tests/RecoverDesk.Tests -c Release -p:PublicRelease=true
       - run: ./scripts/Publish.ps1 -PublicRelease
@@ -32,3 +32,16 @@ jobs:
           if ($bom.metadata.component.hashes[0].content -ne $hash) { throw 'Invalid SBOM hash' }
       - if: startsWith(github.ref, 'refs/tags/v')
         run: ./scripts/Measure-IndependentDna.ps1 -Output artifacts/gate -Enforce
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high

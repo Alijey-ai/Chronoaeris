@@ -1,4 +1,10 @@
-# Local qualification · 3.0.0-rc.5
+# Local qualification
+
+## Public source candidate 3.0.0-rc.6
+
+Windows x64, .NET 10.0.405 SDK, public restrictions enabled. The engine passed 36 of 36 checks. The WPF suite passed in English and French, light and dark. See [the hosted runs](https://github.com/Alijey-ai/Chronoaeris/actions/workflows/windows.yml) for independent CI status. The reference measurements below belong to the earlier build.
+
+## Historical qualification · 3.0.0-rc.5
 
 Local Windows x64, SDK 10.0.405, PowerShell 7, runtime packs 10.0.16. The badges reflect this computer on 2026-12-15. Hosted Actions have not run. The Release build passed 36/36 core tests and 8/8 integration copy checks on generated inputs. The WPF checks include English and French, both themes, reduced motion, resizing, preview, sorting, recovery and restored settings. Word, Excel and AutoCAD reopened the seven corresponding copies. The PDF received byte verification only.
 

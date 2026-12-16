@@ -1,6 +1,6 @@
 # Licensing review · 3.0.0-rc.5
 
-[MIT](../LICENSE) covers the original code and documentation for CHRONOAERIS. Public distribution of the brand and any bundled executable remains pending. The brand master retains its original provenance metadata. See the [component inventory](../LICENSE-INVENTORY.md) and [consolidated notices](../THIRD-PARTY-NOTICES.txt).
+[MIT](../LICENSE) covers the original code and documentation for CHRONOAERIS. See [brand scope](../BRAND.md) for source inclusion. The bundled executable remains internal. The brand master retains its original provenance metadata. See the [component inventory](../LICENSE-INVENTORY.md) and [consolidated notices](../THIRD-PARTY-NOTICES.txt).
 
 The [Microsoft Windows license map](https://github.com/dotnet/core/blob/main/license-information-windows.md) identifies three groups.
 
